@@ -220,3 +220,43 @@ export function SearchBarThumb() {
     </Thumb>
   )
 }
+
+export function RadioCardThumb() {
+  return (
+    <Thumb>
+      <Box x={28} y={44} w={88} h={62} r={8} tone="focus" />
+      <Box x={38} y={54} w={18} h={18} r={4} tone="brandSoft" />
+      <Bar x={38} y={80} w={56} />
+      <Bar x={38} y={92} w={40} tone="soft" />
+      <Box x={124} y={44} w={88} h={62} r={8} />
+      <Box x={134} y={54} w={18} h={18} r={4} tone="muted" />
+      <Bar x={134} y={80} w={56} />
+      <Bar x={134} y={92} w={40} tone="soft" />
+    </Thumb>
+  )
+}
+
+export function QuantityInputThumb() {
+  return (
+    <Thumb>
+      <Bar x={52} y={46} w={44} h={5} />
+      <Box x={52} y={58} w={136} h={32} />
+      <Bar x={150} y={71} w={10} />
+      <Bar x={164} y={71} w={10} />
+    </Thumb>
+  )
+}
+
+export function FileDropzoneThumb() {
+  return (
+    <Thumb>
+      <Box x={40} y={18} w={160} h={114} r={10} tone="dashed" />
+      <Dot cx={120} cy={46} r={12} />
+      <Stroke d="M120 52 L120 40 M115 45 L120 40 L125 45" />
+      <Bar x={88} y={68} w={64} />
+      <Bar x={96} y={80} w={48} tone="soft" />
+      <Box x={92} y={94} w={56} h={22} r={6} />
+      <Bar x={104} y={102} w={32} h={5} />
+    </Thumb>
+  )
+}

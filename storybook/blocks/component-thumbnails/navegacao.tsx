@@ -182,3 +182,20 @@ export function CommandThumb() {
     </Thumb>
   )
 }
+
+export function PageHeaderThumb() {
+  return (
+    <Thumb>
+      <Bar x={28} y={40} w={28} h={4} tone="soft" />
+      <ChevronRight x={64} y={42} />
+      <Bar x={72} y={40} w={40} h={4} tone="soft" />
+      <Bar x={28} y={58} w={88} h={10} tone="ink" />
+      <Box x={124} y={56} w={36} h={14} r={7} tone="brandSoft" />
+      <Bar x={28} y={78} w={64} h={4} tone="soft" />
+      <Box x={150} y={92} w={30} h={24} r={6} />
+      <Box x={186} y={92} w={30} h={24} r={6} tone="brand" />
+      <Bar x={193} y={101} w={16} tone="onBrand" />
+      <Bar x={157} y={101} w={16} />
+    </Thumb>
+  )
+}

@@ -1,4 +1,4 @@
-import { Bar, Box, Thumb } from "./parts"
+import { Bar, Box, Check, Chevron, Close, Thumb } from "./parts"
 
 export function ButtonThumb() {
   return (
@@ -41,6 +41,34 @@ export function ToggleGroupThumb() {
       <Box x={65} y={67} w={16} h={16} r={3} tone="line" />
       <Box x={112} y={67} w={16} h={16} r={3} tone="brand" />
       <Box x={159} y={67} w={16} h={16} r={3} tone="line" />
+    </Thumb>
+  )
+}
+
+export function SplitButtonThumb() {
+  return (
+    <Thumb>
+      <Box x={58} y={58} w={124} h={34} r={8} tone="brand" />
+      <Bar x={74} y={72} w={58} tone="onBrand" />
+      <Box x={148} y={58} w={1} h={34} r={0} tone="soft" />
+      <Chevron x={165} y={75} tone="onBrand" />
+    </Thumb>
+  )
+}
+
+export function BulkActionBarThumb() {
+  return (
+    <Thumb>
+      <Box x={24} y={56} w={192} h={38} r={8} tone="muted" />
+      <Box x={36} y={68} w={14} h={14} r={3} tone="brand" />
+      <Check x={36} y={68} />
+      <Bar x={58} y={72} w={34} tone="ink" />
+      <Box x={102} y={64} w={1} h={22} r={0} tone="soft" />
+      <Box x={112} y={63} w={38} h={24} r={6} />
+      <Bar x={120} y={72} w={22} />
+      <Box x={156} y={63} w={30} h={24} r={6} />
+      <Bar x={163} y={72} w={16} />
+      <Close x={202} y={75} />
     </Thumb>
   )
 }

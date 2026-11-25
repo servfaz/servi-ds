@@ -111,3 +111,29 @@ export function TooltipThumb() {
     </Thumb>
   )
 }
+
+export function SearchSelectDialogThumb() {
+  return (
+    <Thumb>
+      <PaginaAoFundo />
+      <Box x={44} y={16} w={152} h={118} r={10} />
+      <Bar x={56} y={28} w={58} />
+      <Close x={182} y={31} />
+      <Box x={56} y={40} w={128} h={14} r={4} />
+      <Dot cx={64} cy={47} r={2.5} tone="soft" />
+      <Box x={56} y={62} w={8} h={8} r={2} tone="brand" />
+      <Box x={70} y={60} w={12} h={12} r={3} tone="muted" />
+      <Bar x={88} y={63} w={56} h={5} />
+      <Bar x={160} y={63} w={22} h={5} tone="soft" />
+      <Box x={56} y={80} w={8} h={8} r={2} tone="brand" />
+      <Box x={70} y={78} w={12} h={12} r={3} tone="muted" />
+      <Bar x={88} y={81} w={44} h={5} />
+      <Bar x={160} y={81} w={22} h={5} tone="soft" />
+      <Box x={56} y={98} w={8} h={8} r={2} opacity={0.5} />
+      <Box x={70} y={96} w={12} h={12} r={3} tone="muted" opacity={0.5} />
+      <Bar x={88} y={99} w={50} h={5} tone="soft" />
+      <Box x={140} y={116} w={44} h={12} r={4} tone="brand" />
+      <Bar x={56} y={119} w={36} h={5} tone="soft" />
+    </Thumb>
+  )
+}
