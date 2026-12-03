@@ -10,7 +10,7 @@ const eventos: ActivityFeedItem[] = [
   {
     id: "1",
     icon: <FilePlusIcon />,
-    action: "Criou a solicitação",
+    action: "criou a solicitação",
     detail: "a partir da solicitação padrão",
     author: "Você",
     date: "18/11/2026, 9h15",
@@ -19,7 +19,7 @@ const eventos: ActivityFeedItem[] = [
   {
     id: "2",
     icon: <PencilSimpleIcon />,
-    action: "Alterou a quantidade",
+    action: "alterou a quantidade",
     detail: "de Luva de vaqueta M de 16 para 20",
     author: "Você",
     date: "18/11/2026, 9h22",
@@ -28,7 +28,7 @@ const eventos: ActivityFeedItem[] = [
   {
     id: "3",
     icon: <ArrowsClockwiseIcon />,
-    action: "Alterou o status para",
+    action: "alterou o status para",
     badge: (
       <Badge variant="light" color="indigo">
         Aguardando entrega
@@ -41,7 +41,7 @@ const eventos: ActivityFeedItem[] = [
   {
     id: "4",
     icon: <ArrowsClockwiseIcon />,
-    action: "Alterou o status para",
+    action: "alterou o status para",
     badge: (
       <Badge variant="light" color="blue">
         Em separação
@@ -55,7 +55,7 @@ const eventos: ActivityFeedItem[] = [
   {
     id: "5",
     icon: <StackIcon />,
-    action: "Alterou a solicitação padrão:",
+    action: "alterou a solicitação padrão:",
     detail: "Luva de vaqueta M de 20 para 24",
     author: "Ana Souza",
     role: "Logística",
@@ -133,6 +133,6 @@ export const TesteFiltrar: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Filtrar atividade" }))
     await userEvent.click(await screen.findByRole("menuitemradio", { name: "Mudanças de status" }))
     await expect(args.onFilterChange).toHaveBeenCalledWith("status")
-    await expect(canvas.queryByText("Criou a solicitação")).toBeNull()
+    await expect(canvas.queryByText("criou a solicitação")).toBeNull()
   },
 }

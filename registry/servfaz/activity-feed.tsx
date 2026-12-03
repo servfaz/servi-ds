@@ -18,9 +18,11 @@ import {
  * ActivityFeed - lista cronológica do que aconteceu num registro, com autor
  * e data. Só registro: não tem campo de comentário.
  * Cada evento tem um ícone num círculo de 32px, ligado ao próximo por uma
- * linha de 1px, e uma frase: ação em semibold, detalhe em muted, badge
- * opcional (ex. novo status), "por" + autor em medium, papel entre
- * parênteses e a data em itálico. A ordem é a que vier em `items`.
+ * linha de 1px, e uma frase que começa por quem fez: autor em medium, papel
+ * entre parênteses em muted, ação em semibold, detalhe em muted, badge
+ * opcional (ex. novo status) e a data em itálico. Ex.: "Você alterou o
+ * status para [Aguardando entrega]". A ação vem depois do autor, então
+ * começa em minúscula. A ordem é a que vier em `items`.
  * Com `filters`, mostra um botão de filtro no topo.
  */
 
@@ -28,7 +30,7 @@ type ActivityFeedItem = {
   id: string
   /** Ícone Phosphor do evento. Padrão: relógio. */
   icon?: React.ReactNode
-  /** Ação, em semibold: "Criou a solicitação". */
+  /** Ação, em semibold, depois do autor. Começa em minúscula: "criou a solicitação". */
   action: React.ReactNode
   /** Complemento da ação, em muted. */
   detail?: React.ReactNode
@@ -48,8 +50,6 @@ type ActivityFeedFilter = { value: string; label: string }
 
 type ActivityFeedProps = Omit<React.ComponentProps<"div">, "children"> & {
   items: ActivityFeedItem[]
-  /** Palavra antes do autor. */
-  byLabel?: string
   /** Conteúdo quando não há eventos. */
   empty?: React.ReactNode
   /** Opções do filtro. Sem elas, o botão de filtro não aparece. */
@@ -63,7 +63,6 @@ type ActivityFeedProps = Omit<React.ComponentProps<"div">, "children"> & {
 
 function ActivityFeed({
   items,
-  byLabel = "por",
   empty = "Nenhuma atividade ainda.",
   filters,
   filter,
@@ -129,16 +128,15 @@ function ActivityFeed({
                   {item.icon ?? <ClockIcon />}
                 </span>
                 <p className="m-0 min-w-0 pt-1.5 typo-sans-sm-regular text-(--color-foreground-muted) [overflow-wrap:anywhere]">
-                  <span className="font-semibold text-(--color-foreground-default)">{item.action}</span>
-                  {item.detail ? <> {item.detail}</> : null}
-                  {item.badge ? <> <span className="inline-flex align-middle">{item.badge}</span></> : null}
                   {item.author ? (
                     <>
-                      {" "}
-                      {byLabel} <span className="font-medium text-(--color-foreground-default)">{item.author}</span>
-                      {item.role ? <> ({item.role})</> : null}
+                      <span className="font-medium text-(--color-foreground-default)">{item.author}</span>
+                      {item.role ? <> ({item.role})</> : null}{" "}
                     </>
-                  ) : null}{" "}
+                  ) : null}
+                  <span className="font-semibold text-(--color-foreground-default)">{item.action}</span>
+                  {item.detail ? <> {item.detail}</> : null}
+                  {item.badge ? <> <span className="inline-flex align-middle">{item.badge}</span></> : null}{" "}
                   <time dateTime={item.dateTime} className="typo-sans-xs-regular whitespace-nowrap italic">
                     {item.date}
                   </time>
