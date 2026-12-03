@@ -201,3 +201,101 @@ export function CarouselThumb() {
     </Thumb>
   )
 }
+
+export function FilterCardThumb() {
+  return (
+    <Thumb>
+      <Box x={22} y={40} w={92} h={70} r={10} tone="focus" />
+      <Box x={23} y={41} w={90} h={68} r={9} tone="focus" />
+      <Bar x={34} y={52} w={40} h={5} tone="soft" />
+      <Box x={94} y={50} w={10} h={10} r={3} tone="line" />
+      <Bar x={34} y={70} w={28} h={12} tone="line" />
+      <Bar x={34} y={94} w={56} h={4} tone="soft" />
+      <Box x={126} y={40} w={92} h={70} r={10} />
+      <Bar x={138} y={52} w={40} h={5} tone="soft" />
+      <Box x={198} y={50} w={10} h={10} r={3} tone="line" />
+      <Bar x={138} y={70} w={20} h={12} tone="line" />
+      <Bar x={138} y={94} w={56} h={4} tone="soft" />
+    </Thumb>
+  )
+}
+
+export function ProductThumbnailThumb() {
+  return (
+    <Thumb>
+      <Box x={30} y={59} w={32} h={32} r={6} tone="muted" />
+      <Box x={76} y={51} w={48} h={48} r={6} tone="muted" />
+      <Box x={138} y={27} w={96} h={96} r={8} tone="muted" />
+      <Dot cx={164} cy={54} r={7} tone="line" />
+      <Stroke d="M146 112 L172 84 L190 102 L204 88 L226 112" tone="ink" w={2} />
+      <Stroke d="M84 90 L96 76 L104 84 L110 78 L118 90" tone="ink" w={1.5} />
+      <Stroke d="M36 84 L44 75 L49 80 L52 77 L57 84" tone="ink" w={1.25} />
+    </Thumb>
+  )
+}
+
+export function LimitMeterThumb() {
+  return (
+    <Thumb>
+      <Bar x={142} y={40} w={24} h={5} tone="line" />
+      <Box x={24} y={54} w={192} h={12} r={6} tone="muted" />
+      <Box x={24} y={54} w={70} h={12} r={6} tone="soft" />
+      <Box x={84} y={54} w={84} h={12} r={0} tone="brand" />
+      <Box x={168} y={54} w={36} h={12} r={0} tone="dashed" />
+      <Box x={168} y={50} w={2.5} h={20} r={1} tone="ink" />
+      <Dot cx={28} cy={88} r={3} tone="soft" />
+      <Bar x={36} y={85} w={50} h={5} tone="soft" />
+      <Bar x={178} y={85} w={38} h={5} tone="line" />
+      <Dot cx={28} cy={104} r={3} tone="brand" />
+      <Bar x={36} y={101} w={60} h={5} tone="soft" />
+      <Bar x={178} y={101} w={38} h={5} tone="line" />
+      <Dot cx={28} cy={120} r={3} tone="dashed" />
+      <Bar x={36} y={117} w={44} h={5} tone="soft" />
+      <Bar x={178} y={117} w={38} h={5} tone="line" />
+    </Thumb>
+  )
+}
+
+export function StatusTimelineThumb() {
+  return (
+    <Thumb>
+      <Box x={69} y={34} w={2} h={34} r={0} tone="brand" />
+      <Box x={69} y={70} w={2} h={44} r={0} tone="soft" />
+      <Dot cx={70} cy={30} r={9} tone="brand" />
+      <Stroke d="M66 30 L69 33 L74 27" tone="onBrand" w={1.75} />
+      <Dot cx={70} cy={64} r={9} tone="brand" />
+      <Stroke d="M66 64 L69 67 L74 61" tone="onBrand" w={1.75} />
+      <Dot cx={70} cy={98} r={9} tone="focus" />
+      <Dot cx={70} cy={98} r={4} tone="brand" />
+      <Dot cx={70} cy={128} r={9} tone="surface" />
+      <Bar x={90} y={27} w={70} />
+      <Bar x={90} y={61} w={84} />
+      <Bar x={90} y={95} w={64} />
+      <Bar x={90} y={125} w={76} tone="soft" />
+    </Thumb>
+  )
+}
+
+export function ActivityFeedThumb() {
+  return (
+    <Thumb>
+      <Box x={47.5} y={44} w={1} h={22} r={0} tone="soft" />
+      <Box x={47.5} y={84} w={1} h={22} r={0} tone="soft" />
+      <Dot cx={48} cy={32} r={12} tone="muted" />
+      <Box x={42} y={26} w={12} h={12} r={2} tone="line" />
+      <Dot cx={48} cy={74} r={12} tone="muted" />
+      <Box x={42} y={68} w={12} h={12} r={2} tone="line" />
+      <Dot cx={48} cy={116} r={12} tone="muted" />
+      <Box x={42} y={110} w={12} h={12} r={2} tone="line" />
+      <Bar x={70} y={26} w={56} />
+      <Bar x={130} y={26} w={44} tone="soft" />
+      <Bar x={70} y={36} w={40} h={4} tone="soft" />
+      <Bar x={70} y={68} w={60} />
+      <Box x={134} y={65} w={40} h={12} r={6} tone="brandSoft" />
+      <Bar x={70} y={78} w={48} h={4} tone="soft" />
+      <Bar x={70} y={110} w={50} />
+      <Bar x={124} y={110} w={56} tone="soft" />
+      <Bar x={70} y={120} w={36} h={4} tone="soft" />
+    </Thumb>
+  )
+}

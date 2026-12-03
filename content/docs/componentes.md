@@ -22,6 +22,14 @@ description: Todos os componentes do Servi DS, separados por categoria. Abra um 
   title: Toggle Group
   href: /docs/componentes/toggle-group
   description: Grupo de toggles de escolha única ou múltipla.
+- name: split-button
+  title: Split Button
+  href: /docs/componentes/split-button
+  description: Ação principal com seta que abre ações relacionadas.
+- name: bulk-action-bar
+  title: Bulk Action Bar
+  href: /docs/componentes/bulk-action-bar
+  description: Barra de ações em lote para as linhas selecionadas.
 ```
 
 ## Formulários
@@ -87,6 +95,18 @@ description: Todos os componentes do Servi DS, separados por categoria. Abra um 
   title: Search Bar
   href: /docs/componentes/search-bar
   description: Campo de busca com lupa e atalho de teclado.
+- name: radio-card
+  title: Radio Card
+  href: /docs/componentes/radio-card
+  description: Opção grande de escolha única com ícone, título e descrição.
+- name: quantity-input
+  title: Quantity Input
+  href: /docs/componentes/quantity-input
+  description: Campo de quantidade só com dígitos, sem setas e alinhado à direita.
+- name: file-dropzone
+  title: File Dropzone
+  href: /docs/componentes/file-dropzone
+  description: Área para arrastar ou escolher um arquivo, com progresso do envio.
 ```
 
 ## Navegação
@@ -128,6 +148,10 @@ description: Todos os componentes do Servi DS, separados por categoria. Abra um 
   title: Command
   href: /docs/componentes/command
   description: Lista filtrável por busca e paleta de comandos.
+- name: page-header
+  title: Page Header
+  href: /docs/componentes/page-header
+  description: "Cabeçalho de página: breadcrumb, título, status e ações."
 ```
 
 ## Sobreposições
@@ -161,6 +185,10 @@ description: Todos os componentes do Servi DS, separados por categoria. Abra um 
   title: Tooltip
   href: /docs/componentes/tooltip
   description: Dica curta que aparece ao passar o mouse ou focar um elemento.
+- name: search-select-dialog
+  title: Search Select Dialog
+  href: /docs/componentes/search-select-dialog
+  description: Modal de busca com seleção múltipla e contagem no rodapé.
 ```
 
 ## Feedback
@@ -235,6 +263,26 @@ description: Todos os componentes do Servi DS, separados por categoria. Abra um 
   title: Carousel
   href: /docs/componentes/carousel
   description: Carrossel de slides com setas e navegação pelo teclado.
+- name: filter-card
+  title: Filter Card
+  href: /docs/componentes/filter-card
+  description: Card de indicador que também filtra a lista.
+- name: product-thumbnail
+  title: Product Thumbnail
+  href: /docs/componentes/product-thumbnail
+  description: Miniatura de produto com prévia ampliada.
+- name: limit-meter
+  title: Limit Meter
+  href: /docs/componentes/limit-meter
+  description: Barra de consumo contra um limite, com marca do limite e excesso.
+- name: status-timeline
+  title: Status Timeline
+  href: /docs/componentes/status-timeline
+  description: Linha do tempo vertical das etapas de um status.
+- name: activity-feed
+  title: Activity Feed
+  href: /docs/componentes/activity-feed
+  description: Lista cronológica de eventos com autor, ação e data.
 ```
 
 ## Layout

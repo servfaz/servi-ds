@@ -10,6 +10,32 @@ Enquanto um release não é cortado, a coluna Versão leva `Não lançado`, e o 
 
 | Versão | Data | Categoria | Item | Descrição |
 | --- | --- | --- | --- | --- |
+| Não lançado | 27/11/2026 | Adicionado | `App Panel Layout` | Item `app-panel-layout` publicado em `registry.json`, com `dependencies` (`@phosphor-icons/react`) e arquivo `registry/servfaz/app-panel-layout.tsx`. Variação do App Shell com coluna de ícones que abre painéis laterais à direita do conteúdo. |
+<!-- nivel: MINOR -->
+| Não lançado | 25/11/2026 | Adicionado | `Split Button` | Item `split-button` publicado em `registry.json`, com `dependencies` (`@phosphor-icons/react`) e arquivo `registry/servfaz/split-button.tsx`. |
+<!-- nivel: MINOR -->
+| Não lançado | 25/11/2026 | Adicionado | `Bulk Action Bar` | Item `bulk-action-bar` publicado em `registry.json`, com `dependencies` (`@phosphor-icons/react`) e arquivo `registry/servfaz/bulk-action-bar.tsx`. |
+<!-- nivel: MINOR -->
+| Não lançado | 25/11/2026 | Adicionado | `Page Header` | Item `page-header` publicado em `registry.json`, com arquivo `registry/servfaz/page-header.tsx`. |
+<!-- nivel: MINOR -->
+| Não lançado | 25/11/2026 | Adicionado | `Search Select Dialog` | Item `search-select-dialog` publicado em `registry.json`, com `dependencies` (`@phosphor-icons/react`) e arquivo `registry/servfaz/search-select-dialog.tsx`. |
+<!-- nivel: MINOR -->
+| Não lançado | 25/11/2026 | Adicionado | `Radio Card` | Item `radio-card` publicado em `registry.json`, com `dependencies` (`@radix-ui/react-radio-group`) e arquivo `registry/servfaz/radio-card.tsx`. |
+<!-- nivel: MINOR -->
+| Não lançado | 25/11/2026 | Adicionado | `Quantity Input` | Item `quantity-input` publicado em `registry.json`, com arquivo `registry/servfaz/quantity-input.tsx`. |
+<!-- nivel: MINOR -->
+| Não lançado | 25/11/2026 | Adicionado | `File Dropzone` | Item `file-dropzone` publicado em `registry.json`, com `dependencies` (`@phosphor-icons/react`) e arquivo `registry/servfaz/file-dropzone.tsx`. |
+<!-- nivel: MINOR -->
+| Não lançado | 25/11/2026 | Adicionado | `Filter Card` | Item `filter-card` publicado em `registry.json`, com arquivo `registry/servfaz/filter-card.tsx`. |
+<!-- nivel: MINOR -->
+| Não lançado | 25/11/2026 | Adicionado | `Product Thumbnail` | Item `product-thumbnail` publicado em `registry.json`, com `dependencies` (`@phosphor-icons/react`) e arquivo `registry/servfaz/product-thumbnail.tsx`. |
+<!-- nivel: MINOR -->
+| Não lançado | 25/11/2026 | Adicionado | `Limit Meter` | Item `limit-meter` publicado em `registry.json`, com arquivo `registry/servfaz/limit-meter.tsx`. |
+<!-- nivel: MINOR -->
+| Não lançado | 25/11/2026 | Adicionado | `Status Timeline` | Item `status-timeline` publicado em `registry.json`, com `dependencies` (`@phosphor-icons/react`) e arquivo `registry/servfaz/status-timeline.tsx`. |
+<!-- nivel: MINOR -->
+| Não lançado | 25/11/2026 | Adicionado | `Activity Feed` | Item `activity-feed` publicado em `registry.json`, com `dependencies` (`@phosphor-icons/react`) e arquivo `registry/servfaz/activity-feed.tsx`. |
+<!-- nivel: MINOR -->
 | 0.3.0 | 08/11/2026 | Adicionado | `App Sidebar` | Item `app-sidebar` publicado em `registry.json`, com arquivo `registry/servfaz/app-sidebar.tsx`. |
 | 0.3.0 | 08/11/2026 | Adicionado | `App Launcher` | Item `app-launcher` publicado em `registry.json`, com arquivo `registry/servfaz/app-launcher.tsx`. |
 | 0.3.0 | 08/11/2026 | Adicionado | `App Side Panel` | Item `app-side-panel` publicado em `registry.json`, com arquivo `registry/servfaz/app-side-panel.tsx`. |

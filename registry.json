@@ -3027,6 +3027,30 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "app-panel-layout",
+      "type": "registry:ui",
+      "title": "App Panel Layout",
+      "description": "Variação do App Shell para telas de detalhe: coluna de ícones à direita do conteúdo que abre painéis laterais.",
+      "registryDependencies": [
+        "https://ds.servfaz.app/r/tokens.json",
+        "https://ds.servfaz.app/r/app-side-panel.json",
+        "https://ds.servfaz.app/r/button.json",
+        "https://ds.servfaz.app/r/sidebar.json",
+        "https://ds.servfaz.app/r/tooltip.json"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "files": [
+        {
+          "path": "registry/servfaz/app-panel-layout.tsx",
+          "target": "@ui/app-panel-layout.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "app-header",
       "type": "registry:ui",
       "title": "App Header",
@@ -3073,6 +3097,255 @@
         {
           "path": "registry/servfaz/app-shell.tsx",
           "target": "@ui/app-shell.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "split-button",
+      "type": "registry:ui",
+      "title": "Split Button",
+      "description": "Ação principal com seta que abre um menu de ações relacionadas.",
+      "registryDependencies": [
+        "https://ds.servfaz.app/r/tokens.json",
+        "https://ds.servfaz.app/r/button.json",
+        "https://ds.servfaz.app/r/button-group.json",
+        "https://ds.servfaz.app/r/dropdown-menu.json"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "files": [
+        {
+          "path": "registry/servfaz/split-button.tsx",
+          "target": "@ui/split-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "bulk-action-bar",
+      "type": "registry:ui",
+      "title": "Bulk Action Bar",
+      "description": "Barra de ações em lote com a contagem de itens selecionados e o botão de limpar a seleção.",
+      "registryDependencies": [
+        "https://ds.servfaz.app/r/tokens.json",
+        "https://ds.servfaz.app/r/button.json",
+        "https://ds.servfaz.app/r/separator.json"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "files": [
+        {
+          "path": "registry/servfaz/bulk-action-bar.tsx",
+          "target": "@ui/bulk-action-bar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "page-header",
+      "type": "registry:ui",
+      "title": "Page Header",
+      "description": "Cabeçalho de página com breadcrumb, título, status, linha de apoio e ações.",
+      "registryDependencies": [
+        "https://ds.servfaz.app/r/tokens.json"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/servfaz/page-header.tsx",
+          "target": "@ui/page-header.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "search-select-dialog",
+      "type": "registry:ui",
+      "title": "Search Select Dialog",
+      "description": "Modal de busca com seleção múltipla, itens já adicionados no fim e contagem no rodapé.",
+      "registryDependencies": [
+        "https://ds.servfaz.app/r/tokens.json",
+        "https://ds.servfaz.app/r/badge.json",
+        "https://ds.servfaz.app/r/button.json",
+        "https://ds.servfaz.app/r/checkbox.json",
+        "https://ds.servfaz.app/r/dialog.json",
+        "https://ds.servfaz.app/r/input-group.json"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "files": [
+        {
+          "path": "registry/servfaz/search-select-dialog.tsx",
+          "target": "@ui/search-select-dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "radio-card",
+      "type": "registry:ui",
+      "title": "Radio Card",
+      "description": "Opção grande de escolha única com ícone, título e descrição; opção desabilitada mostra o motivo.",
+      "registryDependencies": [
+        "https://ds.servfaz.app/r/tokens.json"
+      ],
+      "dependencies": [
+        "@radix-ui/react-radio-group@^1.5.1"
+      ],
+      "files": [
+        {
+          "path": "registry/servfaz/radio-card.tsx",
+          "target": "@ui/radio-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "quantity-input",
+      "type": "registry:ui",
+      "title": "Quantity Input",
+      "description": "Campo de quantidade sem setas, só com dígitos, alinhado à direita e com limites min e max.",
+      "registryDependencies": [
+        "https://ds.servfaz.app/r/tokens.json",
+        "https://ds.servfaz.app/r/input.json"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/servfaz/quantity-input.tsx",
+          "target": "@ui/quantity-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "file-dropzone",
+      "type": "registry:ui",
+      "title": "File Dropzone",
+      "description": "Área para arrastar ou escolher um arquivo, com bloco de progresso durante o envio.",
+      "registryDependencies": [
+        "https://ds.servfaz.app/r/tokens.json",
+        "https://ds.servfaz.app/r/button.json",
+        "https://ds.servfaz.app/r/progress.json"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "files": [
+        {
+          "path": "registry/servfaz/file-dropzone.tsx",
+          "target": "@ui/file-dropzone.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "filter-card",
+      "type": "registry:ui",
+      "title": "Filter Card",
+      "description": "Card de indicador que também filtra a lista: clicar marca, clicar de novo limpa.",
+      "registryDependencies": [
+        "https://ds.servfaz.app/r/tokens.json"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/servfaz/filter-card.tsx",
+          "target": "@ui/filter-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "product-thumbnail",
+      "type": "registry:ui",
+      "title": "Product Thumbnail",
+      "description": "Miniatura do produto em 32, 48 ou 96 px, com ícone quando não há imagem e prévia ampliada.",
+      "registryDependencies": [
+        "https://ds.servfaz.app/r/tokens.json",
+        "https://ds.servfaz.app/r/dialog.json"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "files": [
+        {
+          "path": "registry/servfaz/product-thumbnail.tsx",
+          "target": "@ui/product-thumbnail.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "limit-meter",
+      "type": "registry:ui",
+      "title": "Limit Meter",
+      "description": "Barra de consumo contra um limite, com marca do limite e excesso listrado em amarelo.",
+      "registryDependencies": [
+        "https://ds.servfaz.app/r/tokens.json",
+        "https://ds.servfaz.app/r/tooltip.json"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/servfaz/limit-meter.tsx",
+          "target": "@ui/limit-meter.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "status-timeline",
+      "type": "registry:ui",
+      "title": "Status Timeline",
+      "description": "Linha do tempo vertical de etapas: concluída, atual e atual com alerta.",
+      "registryDependencies": [
+        "https://ds.servfaz.app/r/tokens.json"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "files": [
+        {
+          "path": "registry/servfaz/status-timeline.tsx",
+          "target": "@ui/status-timeline.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "activity-feed",
+      "type": "registry:ui",
+      "title": "Activity Feed",
+      "description": "Lista cronológica de eventos com ícone, ação, autor e data, com filtro opcional.",
+      "registryDependencies": [
+        "https://ds.servfaz.app/r/tokens.json",
+        "https://ds.servfaz.app/r/button.json",
+        "https://ds.servfaz.app/r/dropdown-menu.json"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "files": [
+        {
+          "path": "registry/servfaz/activity-feed.tsx",
+          "target": "@ui/activity-feed.tsx",
           "type": "registry:ui"
         }
       ]
