@@ -10,6 +10,24 @@ Enquanto um release não é cortado, a coluna Versão leva `Não lançado`, e o 
 
 | Versão | Data | Categoria | Item | Descrição |
 | --- | --- | --- | --- | --- |
+| Não lançado | 03/12/2026 | Adicionado | `Button` | Variante `light` (fundo e borda suaves da marca), com hover, pressed, foco e desabilitado. |
+<!-- nivel: MINOR -->
+| Não lançado | 03/12/2026 | Corrigido | `Button` | `buttonVariants` usado fora do `Button` passa pelo `cn` e mantém a borda da variante `outline`. |
+<!-- nivel: PATCH -->
+| Não lançado | 03/12/2026 | Adicionado | `Split Button` | Variante `light`. |
+<!-- nivel: MINOR -->
+| Não lançado | 03/12/2026 | Adicionado | `Combobox` | Props `renderOption` e `preview`; opção aceita `media` e `description`. |
+<!-- nivel: MINOR -->
+| Não lançado | 03/12/2026 | Adicionado | `Select` | Prop `description` no `SelectItem`: segunda linha só na lista. |
+<!-- nivel: MINOR -->
+| Não lançado | 03/12/2026 | Alterado | `Dialog` | `DialogTitle` passa de lg para md. A prop `size="lg"` mantém o tamanho anterior. |
+<!-- nivel: MINOR -->
+| Não lançado | 03/12/2026 | Adicionado | `Dialog` | Prop `anchor` no `DialogContent` (`center` ou `top`). |
+<!-- nivel: MINOR -->
+| Não lançado | 03/12/2026 | Corrigido | `Popover` | `PopoverContent` limita a altura ao espaço livre da tela e rola por dentro. |
+<!-- nivel: PATCH -->
+| Não lançado | 03/12/2026 | Adicionado | `Sonner` | `toast()` exportado junto do `Toaster`, com variantes `sucesso`, `erro`, `aviso` e `info`, ação `Desfazer` e duração de 6 s com ação. |
+<!-- nivel: MINOR -->
 | Não lançado | 27/11/2026 | Adicionado | `App Panel Layout` | Item `app-panel-layout` publicado em `registry.json`, com `dependencies` (`@phosphor-icons/react`) e arquivo `registry/servfaz/app-panel-layout.tsx`. Variação do App Shell com coluna de ícones que abre painéis laterais à direita do conteúdo. |
 <!-- nivel: MINOR -->
 | Não lançado | 25/11/2026 | Adicionado | `Split Button` | Item `split-button` publicado em `registry.json`, com `dependencies` (`@phosphor-icons/react`) e arquivo `registry/servfaz/split-button.tsx`. |

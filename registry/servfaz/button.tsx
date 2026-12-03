@@ -36,7 +36,7 @@ const insetFocus =
 const disabledBox =
   "disabled:[background:var(--color-background-muted)] disabled:border-(--color-border-muted) disabled:text-(--color-foreground-subtle) disabled:shadow-none"
 
-const buttonVariants = cva(
+const buttonVariantsBase = cva(
   [
     "inline-flex shrink-0 items-center justify-center whitespace-nowrap border border-transparent",
     "transition-[color,background-color,border-color,box-shadow] duration-150 outline-none",
@@ -60,6 +60,13 @@ const buttonVariants = cva(
           "bg-(--color-background-default) border-(--color-border-default) text-(--color-foreground-emphasis) shadow-xs",
           "hover:bg-(--color-palette-olive-light)",
           "active:bg-(--color-palette-olive-light-pressed) active:shadow-[inset_0_1px_2px_0_rgb(0_0_0/0.06)]",
+          focusRing,
+          disabledBox,
+        ],
+        light: [
+          "bg-(--color-brand-light) border-(--color-brand-border) text-(--color-brand-foreground-default)",
+          "hover:bg-(--color-brand-light-hover)",
+          "active:bg-(--color-brand-light-pressed) active:shadow-[inset_0_1px_2px_0_rgb(0_0_0/0.06)]",
           focusRing,
           disabledBox,
         ],
@@ -113,6 +120,13 @@ const buttonVariants = cva(
   }
 )
 
+// buttonVariants passa pelo cn (tailwind-merge) para a borda da variante vencer
+// a border-transparent da base também quando as classes são usadas fora do
+// Button, em um <a> ou em outro componente.
+function buttonVariants(props?: Parameters<typeof buttonVariantsBase>[0]) {
+  return cn(buttonVariantsBase(props))
+}
+
 function Button({
   className,
   variant,
@@ -120,7 +134,7 @@ function Button({
   asChild = false,
   ...props
 }: React.ComponentProps<"button"> &
-  VariantProps<typeof buttonVariants> & {
+  VariantProps<typeof buttonVariantsBase> & {
     asChild?: boolean
   }) {
   const Comp = asChild ? Slot : "button"

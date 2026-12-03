@@ -8,6 +8,9 @@ import { cn } from "@/lib/utils"
 
 /*
  * Dialog - base do Dialog do shadcn com os tokens Semantic do Servi DS.
+ * Título em md por padrão (size="lg" no DialogTitle mantém o tamanho anterior).
+ * anchor="top" prende o modal perto do topo, para conteúdo que cresce (lista
+ * filtrada, por exemplo) sem o modal pular de posição.
  * Fundo atrás do modal em background/overlay. Caixa em background/default,
  * borda default, raio xl. Gerado no código; o Figma já tem Dialog Content e
  * Dialog no [SDS] Components.
@@ -50,18 +53,25 @@ function DialogContent({
   className,
   children,
   showCloseButton = true,
+  anchor = "center",
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Content> & {
   /** Mostra o botão de fechar no canto. */
   showCloseButton?: boolean
+  /** Posição vertical: centralizado ou preso perto do topo. */
+  anchor?: "center" | "top"
 }) {
   return (
     <DialogPortal>
       <DialogOverlay />
       <DialogPrimitive.Content
         data-slot="dialog-content"
+        data-anchor={anchor}
         className={cn(
-          "fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-4 sm:max-w-lg",
+          "fixed left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 gap-4 sm:max-w-lg",
+          anchor === "top"
+            ? "top-[10vh] max-h-[calc(100dvh-10vh-1rem)] overflow-y-auto"
+            : "top-1/2 -translate-y-1/2",
           "rounded-(--radius-xl) border border-(--color-border-default) bg-(--color-background-default) p-6 text-(--color-foreground-emphasis) shadow-lg outline-none",
           "font-(family-name:--typography-font-sans)",
           "duration-200 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95",
@@ -104,11 +114,23 @@ function DialogFooter({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
-function DialogTitle({ className, ...props }: React.ComponentProps<typeof DialogPrimitive.Title>) {
+function DialogTitle({
+  className,
+  size = "md",
+  ...props
+}: React.ComponentProps<typeof DialogPrimitive.Title> & {
+  /** Tamanho do título. */
+  size?: "md" | "lg"
+}) {
   return (
     <DialogPrimitive.Title
       data-slot="dialog-title"
-      className={cn("typo-sans-lg-semibold text-(--color-foreground-emphasis)", className)}
+      data-size={size}
+      className={cn(
+        size === "lg" ? "typo-sans-lg-semibold" : "typo-sans-md-semibold",
+        "text-(--color-foreground-emphasis)",
+        className
+      )}
       {...props}
     />
   )

@@ -19,6 +19,11 @@ import { Popover, PopoverContent, PopoverTrigger } from "./popover"
  * do Servi DS. Select com busca: gatilho com a caixa do Select e lista que
  * filtra enquanto a pessoa digita. `multiple` permite escolher vários.
  * O Figma já tem Combobox no [SDS] Components.
+ *
+ * Opção rica: `media` (miniatura) e `description` (segunda linha) montam a
+ * opção padrão; `renderOption` troca a opção inteira. `preview` abre um
+ * painel ao lado da lista com o conteúdo da opção em destaque (some em tela
+ * estreita).
  */
 
 type ComboboxOption = {
@@ -26,6 +31,10 @@ type ComboboxOption = {
   label: string
   /** Ícone Phosphor antes do texto. */
   icon?: React.ReactNode
+  /** Imagem ou miniatura antes do texto, como o Product Thumbnail. */
+  media?: React.ReactNode
+  /** Segunda linha, abaixo do rótulo. */
+  description?: React.ReactNode
   disabled?: boolean
 }
 
@@ -34,6 +43,10 @@ type ComboboxBaseProps = {
   placeholder?: string
   searchPlaceholder?: string
   emptyMessage?: React.ReactNode
+  /** Troca o conteúdo de cada opção. O check de selecionado continua na lista. */
+  renderOption?: (option: ComboboxOption, state: { selected: boolean }) => React.ReactNode
+  /** Painel ao lado da lista, com o conteúdo da opção em destaque. */
+  preview?: (option: ComboboxOption) => React.ReactNode
   disabled?: boolean
   className?: string
   id?: string
@@ -60,12 +73,15 @@ function Combobox(props: ComboboxProps) {
     placeholder = "Escolha uma opção",
     searchPlaceholder = "Buscar...",
     emptyMessage = "Nenhuma opção encontrada.",
+    renderOption,
+    preview,
     disabled,
     className,
     id,
     "aria-invalid": ariaInvalid,
   } = props
   const [open, setOpen] = React.useState(false)
+  const [activeValue, setActiveValue] = React.useState("")
   const [internal, setInternal] = React.useState<string[]>(() =>
     props.value === undefined ? [] : Array.isArray(props.value) ? props.value : [props.value]
   )
@@ -75,6 +91,10 @@ function Combobox(props: ComboboxProps) {
   const labels = options.filter((option) => selected.includes(option.value)).map((option) => option.label)
   const triggerLabel =
     labels.length === 0 ? placeholder : labels.length <= 2 ? labels.join(", ") : `${labels.length} selecionadas`
+
+  const previewOption = preview
+    ? options.find((option) => option.value.toLowerCase() === activeValue.toLowerCase())
+    : undefined
 
   function choose(value: string) {
     if (props.multiple) {
@@ -90,7 +110,13 @@ function Combobox(props: ComboboxProps) {
   }
 
   return (
-    <Popover open={open} onOpenChange={setOpen}>
+    <Popover
+      open={open}
+      onOpenChange={(next) => {
+        setOpen(next)
+        if (!next) setActiveValue("")
+      }}
+    >
       <PopoverTrigger asChild>
         <button
           type="button"
@@ -116,8 +142,18 @@ function Combobox(props: ComboboxProps) {
           <CaretUpDownIcon aria-hidden className="size-4 shrink-0 text-(--color-foreground-muted)" />
         </button>
       </PopoverTrigger>
-      <PopoverContent className="w-(--radix-popover-trigger-width) min-w-56 p-0" align="start">
-        <Command>
+      <PopoverContent
+        className={cn(
+          "min-w-56 p-0",
+          preview ? "w-auto max-w-[calc(100vw-2rem)]" : "w-(--radix-popover-trigger-width)"
+        )}
+        align="start"
+      >
+        <div className="flex">
+        <Command
+          className={cn(preview && "w-(--radix-popover-trigger-width) min-w-56 shrink-0")}
+          onValueChange={setActiveValue}
+        >
           <CommandInput placeholder={searchPlaceholder} />
           <CommandList>
             <CommandEmpty>{emptyMessage}</CommandEmpty>
@@ -127,13 +163,28 @@ function Combobox(props: ComboboxProps) {
                 return (
                   <CommandItem
                     key={option.value}
-                    value={option.label}
+                    value={option.value}
+                    keywords={[option.label, ...(typeof option.description === "string" ? [option.description] : [])]}
                     disabled={option.disabled}
                     onSelect={() => choose(option.value)}
                     aria-selected={isSelected}
                   >
-                    {option.icon}
-                    <span className="flex-1 truncate">{option.label}</span>
+                    {renderOption ? (
+                      <div className="min-w-0 flex-1">{renderOption(option, { selected: isSelected })}</div>
+                    ) : (
+                      <>
+                        {option.media}
+                        {option.icon}
+                        <span className="flex min-w-0 flex-1 flex-col">
+                          <span className="truncate">{option.label}</span>
+                          {option.description ? (
+                            <span className="truncate typo-sans-xs-regular text-(--color-foreground-muted)">
+                              {option.description}
+                            </span>
+                          ) : null}
+                        </span>
+                      </>
+                    )}
                     <CheckIcon
                       weight="bold"
                       className={cn(
@@ -147,6 +198,15 @@ function Combobox(props: ComboboxProps) {
             </CommandGroup>
           </CommandList>
         </Command>
+        {previewOption ? (
+          <div
+            data-slot="combobox-preview"
+            className="hidden w-72 shrink-0 overflow-y-auto border-l border-(--color-border-default) p-4 md:block"
+          >
+            {preview?.(previewOption)}
+          </div>
+        ) : null}
+        </div>
       </PopoverContent>
     </Popover>
   )

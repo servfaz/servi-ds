@@ -44,7 +44,7 @@ type SplitButtonProps = Omit<React.ComponentProps<"div">, "onClick"> & {
   label: React.ReactNode
   /** Ação principal. */
   onClick?: React.MouseEventHandler<HTMLButtonElement>
-  variant?: "default" | "outline" | "secondary"
+  variant?: "default" | "outline" | "secondary" | "light"
   size?: "default" | "sm"
   /** Ícone antes do texto da ação principal. */
   icon?: React.ReactNode
@@ -103,8 +103,11 @@ function SplitButton({
             aria-label={menuLabel}
             disabled={disabled}
             className={cn(
-              // No outline e no secondary a borda da esquerda é a divisão.
-              variant !== "default" && "border-l! border-l-(--color-border-default)!"
+              // Fora do default a borda da esquerda é a divisão.
+              variant !== "default" &&
+                (variant === "light"
+                  ? "border-l! border-l-(--color-brand-border)!"
+                  : "border-l! border-l-(--color-border-default)!")
             )}
           >
             <CaretDownIcon />

@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { Toaster as Sonner, type ToasterProps } from "sonner"
+import { toast as sonnerToast, Toaster as Sonner, type ToasterProps } from "sonner"
 import {
   CheckCircleIcon,
   InfoIcon,
@@ -12,15 +12,52 @@ import {
 
 /*
  * Toaster (Sonner) - base do Sonner do shadcn com os tokens Semantic do
- * Servi DS. Coloque um <Toaster /> na raiz e chame toast() de "sonner".
- * Caixa em background/default; ícones Phosphor na cor de feedback de cada
- * tipo. O Figma já tem Toast (6 tipos) e Toaster no [SDS] Components.
+ * Servi DS. Coloque um <Toaster /> na raiz e chame toast() deste arquivo.
+ * Caixa em background/default, 356px, no canto inferior direito; ícones
+ * Phosphor na cor de feedback de cada tipo. O Figma já tem Toast (6 tipos) e
+ * Toaster no [SDS] Components.
+ *
+ * toast("Tarefa salva", { variant: "sucesso", description, action, duration })
+ * Variantes: sucesso, erro, aviso, info (sem variante, o toast é neutro).
+ * Com `action`, o botão tem o texto "Desfazer" e o toast dura 6 s.
  */
+
+type ToastVariant = "default" | "sucesso" | "erro" | "aviso" | "info"
+
+type ToastOptions = {
+  /** Linha de apoio abaixo do título. */
+  description?: React.ReactNode
+  variant?: ToastVariant
+  /** Ação opcional. O texto padrão é "Desfazer". */
+  action?: { label?: string; onClick: () => void }
+  /** Tempo na tela, em ms. Com `action` o padrão é 6000. */
+  duration?: number
+  id?: string | number
+}
+
+const toastByVariant = {
+  default: sonnerToast,
+  sucesso: sonnerToast.success,
+  erro: sonnerToast.error,
+  aviso: sonnerToast.warning,
+  info: sonnerToast.info,
+}
+
+function toastFn(title: React.ReactNode, { variant = "default", action, duration, ...options }: ToastOptions = {}) {
+  return toastByVariant[variant](title, {
+    ...options,
+    duration: duration ?? (action ? 6000 : undefined),
+    action: action ? { label: action.label ?? "Desfazer", onClick: action.onClick } : undefined,
+  })
+}
+
+const toast = Object.assign(toastFn, { dismiss: sonnerToast.dismiss, promise: sonnerToast.promise })
 
 function Toaster({ toastOptions, ...props }: ToasterProps) {
   return (
     <Sonner
       className="toaster group"
+      position="bottom-right"
       icons={{
         success: <CheckCircleIcon weight="fill" className="size-4 text-(--color-feedback-success-foreground-default)" />,
         info: <InfoIcon weight="fill" className="size-4 text-(--color-feedback-information-foreground-default)" />,
@@ -34,6 +71,7 @@ function Toaster({ toastOptions, ...props }: ToasterProps) {
           "--normal-text": "var(--color-foreground-emphasis)",
           "--normal-border": "var(--color-border-default)",
           "--border-radius": "var(--radius-xl)",
+          "--width": "356px",
         } as React.CSSProperties
       }
       toastOptions={{
@@ -51,4 +89,5 @@ function Toaster({ toastOptions, ...props }: ToasterProps) {
   )
 }
 
-export { Toaster }
+export { Toaster, toast }
+export type { ToastOptions, ToastVariant }

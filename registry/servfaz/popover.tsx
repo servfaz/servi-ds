@@ -8,6 +8,8 @@ import { cn } from "@/lib/utils"
 /*
  * Popover - espelho do Popover do shadcn com os tokens Semantic do Servi DS.
  * Fundo color/background/raised (mesmo mapa do Figma: popover -> raised).
+ * A altura nunca passa do espaço livre da tela (variável do Radix); o que
+ * não cabe rola dentro do próprio popover.
  */
 
 function Popover({
@@ -35,7 +37,7 @@ function PopoverContent({
         align={align}
         sideOffset={sideOffset}
         className={cn(
-          "z-50 w-72 origin-(--radix-popover-content-transform-origin) rounded-(--radius-xl) border border-(--color-border-default) bg-(--color-background-default) p-4 text-(--color-foreground-emphasis) shadow-md outline-hidden",
+          "z-50 w-72 max-h-(--radix-popover-content-available-height) overflow-y-auto origin-(--radix-popover-content-transform-origin) rounded-(--radius-xl) border border-(--color-border-default) bg-(--color-background-default) p-4 text-(--color-foreground-emphasis) shadow-md outline-hidden",
           "font-(family-name:--typography-font-sans)",
           "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
           className
