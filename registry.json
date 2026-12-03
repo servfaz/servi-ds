@@ -3027,6 +3027,30 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "app-panel-layout",
+      "type": "registry:ui",
+      "title": "App Panel Layout",
+      "description": "Variação do App Shell para telas de detalhe: coluna de ícones à direita do conteúdo que abre painéis laterais.",
+      "registryDependencies": [
+        "https://ds.servfaz.app/r/tokens.json",
+        "https://ds.servfaz.app/r/app-side-panel.json",
+        "https://ds.servfaz.app/r/button.json",
+        "https://ds.servfaz.app/r/sidebar.json",
+        "https://ds.servfaz.app/r/tooltip.json"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "files": [
+        {
+          "path": "registry/servfaz/app-panel-layout.tsx",
+          "target": "@ui/app-panel-layout.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "app-header",
       "type": "registry:ui",
       "title": "App Header",

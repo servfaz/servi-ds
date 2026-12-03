@@ -10,6 +10,8 @@ Enquanto um release não é cortado, a coluna Versão leva `Não lançado`, e o 
 
 | Versão | Data | Categoria | Item | Descrição |
 | --- | --- | --- | --- | --- |
+| Não lançado | 27/11/2026 | Adicionado | `App Panel Layout` | Item `app-panel-layout` publicado em `registry.json`, com `dependencies` (`@phosphor-icons/react`) e arquivo `registry/servfaz/app-panel-layout.tsx`. Variação do App Shell com coluna de ícones que abre painéis laterais à direita do conteúdo. |
+<!-- nivel: MINOR -->
 | Não lançado | 25/11/2026 | Adicionado | `Split Button` | Item `split-button` publicado em `registry.json`, com `dependencies` (`@phosphor-icons/react`) e arquivo `registry/servfaz/split-button.tsx`. |
 <!-- nivel: MINOR -->
 | Não lançado | 25/11/2026 | Adicionado | `Bulk Action Bar` | Item `bulk-action-bar` publicado em `registry.json`, com `dependencies` (`@phosphor-icons/react`) e arquivo `registry/servfaz/bulk-action-bar.tsx`. |
