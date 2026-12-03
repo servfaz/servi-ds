@@ -36,36 +36,21 @@ Enquanto um release não é cortado, a coluna Versão leva `Não lançado`, e o 
 <!-- nivel: MINOR -->
 | Não lançado | 25/11/2026 | Adicionado | `Activity Feed` | Item `activity-feed` publicado em `registry.json`, com `dependencies` (`@phosphor-icons/react`) e arquivo `registry/servfaz/activity-feed.tsx`. |
 <!-- nivel: MINOR -->
-| Não lançado | 08/11/2026 | Adicionado | `App Sidebar` | Item `app-sidebar` publicado em `registry.json`, com arquivo `registry/servfaz/app-sidebar.tsx`. |
-<!-- nivel: MINOR -->
-| Não lançado | 08/11/2026 | Adicionado | `App Launcher` | Item `app-launcher` publicado em `registry.json`, com arquivo `registry/servfaz/app-launcher.tsx`. |
-<!-- nivel: MINOR -->
-| Não lançado | 08/11/2026 | Adicionado | `App Side Panel` | Item `app-side-panel` publicado em `registry.json`, com arquivo `registry/servfaz/app-side-panel.tsx`. |
-<!-- nivel: MINOR -->
-| Não lançado | 08/11/2026 | Adicionado | `App Header` | Item `app-header` publicado em `registry.json`, com arquivo `registry/servfaz/app-header.tsx`. |
-<!-- nivel: MINOR -->
-| Não lançado | 08/11/2026 | Alterado | `App Shell` | Item `app-shell` deixa de ser bloco e vira componente (`registry:ui`) configurado por props, com `linkComponent` e `currentPath` para o menu. A página de exemplo passa ao bloco `app-shell-exemplo`. |
-<!-- nivel: MINOR -->
-| Não lançado | 08/11/2026 | Adicionado | `Skeleton` | Item `skeleton` publicado em `registry.json` e arquivo `registry/servfaz/skeleton.tsx`. |
-<!-- nivel: MINOR -->
-| Não lançado | 08/11/2026 | Adicionado | `Tooltip` | Item `tooltip` publicado em `registry.json`, com `dependencies` (`@radix-ui/react-tooltip`) e arquivo `registry/servfaz/tooltip.tsx`. |
-<!-- nivel: MINOR -->
-| Não lançado | 08/11/2026 | Adicionado | `Sheet` | Item `sheet` publicado em `registry.json`, com `dependencies` (`@radix-ui/react-dialog`, `@phosphor-icons/react`) e arquivo `registry/servfaz/sheet.tsx`. |
-<!-- nivel: MINOR -->
-| Não lançado | 08/11/2026 | Adicionado | `Search Bar` | Item `search-bar` publicado em `registry.json`, com `dependencies` (`@phosphor-icons/react`) e arquivo `registry/servfaz/search-bar.tsx`. |
-<!-- nivel: MINOR -->
-| Não lançado | 08/11/2026 | Adicionado | `Sidebar` | Item `sidebar` publicado em `registry.json`, com `dependencies` (`@radix-ui/react-slot`, `class-variance-authority`, `@phosphor-icons/react`) e arquivo `registry/servfaz/sidebar.tsx`. |
-<!-- nivel: MINOR -->
-| Não lançado | 08/11/2026 | Adicionado | `App Shell` | Bloco `app-shell` (`registry:block`) publicado em `registry.json`, com os componentes `app-header`, `app-launcher`, `app-side-panel` e `app-sidebar` e a página em `app/app-shell/page.tsx`. Fora da propagação automática, salvo para quem pede no cadastro. |
-<!-- nivel: MINOR -->
-| Não lançado | 08/11/2026 | Corrigido | `Dependências` | Pacotes npm de todos os itens passam a levar a faixa de versão do `package.json` do Servi DS (ex. `@tanstack/react-table@^8.21.3`). |
-<!-- nivel: PATCH -->
-| Não lançado | 08/11/2026 | Adicionado | `Popover` | Item `popover` publicado em `registry.json`, com `dependencies` (`@radix-ui/react-popover`) e arquivo `registry/servfaz/popover.tsx`. |
-<!-- nivel: MINOR -->
-| Não lançado | 08/11/2026 | Adicionado | `Separator` | Item `separator` publicado em `registry.json`, com `dependencies` (`@radix-ui/react-separator`) e arquivo `registry/servfaz/separator.tsx`. |
-<!-- nivel: MINOR -->
-| Não lançado | 08/11/2026 | Alterado | `Tokens` | `--typography-font-serif` (Primitivo): família serifada de `Instrument Serif` para `Libre Baskerville`. |
-<!-- nivel: MINOR -->
+| 0.3.0 | 08/11/2026 | Adicionado | `App Sidebar` | Item `app-sidebar` publicado em `registry.json`, com arquivo `registry/servfaz/app-sidebar.tsx`. |
+| 0.3.0 | 08/11/2026 | Adicionado | `App Launcher` | Item `app-launcher` publicado em `registry.json`, com arquivo `registry/servfaz/app-launcher.tsx`. |
+| 0.3.0 | 08/11/2026 | Adicionado | `App Side Panel` | Item `app-side-panel` publicado em `registry.json`, com arquivo `registry/servfaz/app-side-panel.tsx`. |
+| 0.3.0 | 08/11/2026 | Adicionado | `App Header` | Item `app-header` publicado em `registry.json`, com arquivo `registry/servfaz/app-header.tsx`. |
+| 0.3.0 | 08/11/2026 | Alterado | `App Shell` | Item `app-shell` deixa de ser bloco e vira componente (`registry:ui`) configurado por props, com `linkComponent` e `currentPath` para o menu. A página de exemplo passa ao bloco `app-shell-exemplo`. |
+| 0.3.0 | 08/11/2026 | Adicionado | `Skeleton` | Item `skeleton` publicado em `registry.json` e arquivo `registry/servfaz/skeleton.tsx`. |
+| 0.3.0 | 08/11/2026 | Adicionado | `Tooltip` | Item `tooltip` publicado em `registry.json`, com `dependencies` (`@radix-ui/react-tooltip`) e arquivo `registry/servfaz/tooltip.tsx`. |
+| 0.3.0 | 08/11/2026 | Adicionado | `Sheet` | Item `sheet` publicado em `registry.json`, com `dependencies` (`@radix-ui/react-dialog`, `@phosphor-icons/react`) e arquivo `registry/servfaz/sheet.tsx`. |
+| 0.3.0 | 08/11/2026 | Adicionado | `Search Bar` | Item `search-bar` publicado em `registry.json`, com `dependencies` (`@phosphor-icons/react`) e arquivo `registry/servfaz/search-bar.tsx`. |
+| 0.3.0 | 08/11/2026 | Adicionado | `Sidebar` | Item `sidebar` publicado em `registry.json`, com `dependencies` (`@radix-ui/react-slot`, `class-variance-authority`, `@phosphor-icons/react`) e arquivo `registry/servfaz/sidebar.tsx`. |
+| 0.3.0 | 08/11/2026 | Adicionado | `App Shell` | Bloco `app-shell` (`registry:block`) publicado em `registry.json`, com os componentes `app-header`, `app-launcher`, `app-side-panel` e `app-sidebar` e a página em `app/app-shell/page.tsx`. Fora da propagação automática, salvo para quem pede no cadastro. |
+| 0.3.0 | 08/11/2026 | Corrigido | `Dependências` | Pacotes npm de todos os itens passam a levar a faixa de versão do `package.json` do Servi DS (ex. `@tanstack/react-table@^8.21.3`). |
+| 0.3.0 | 08/11/2026 | Adicionado | `Popover` | Item `popover` publicado em `registry.json`, com `dependencies` (`@radix-ui/react-popover`) e arquivo `registry/servfaz/popover.tsx`. |
+| 0.3.0 | 08/11/2026 | Adicionado | `Separator` | Item `separator` publicado em `registry.json`, com `dependencies` (`@radix-ui/react-separator`) e arquivo `registry/servfaz/separator.tsx`. |
+| 0.3.0 | 08/11/2026 | Alterado | `Tokens` | `--typography-font-serif` (Primitivo): família serifada de `Instrument Serif` para `Libre Baskerville`. |
 | 0.2.0 | 03/09/2026 | Adicionado | `Tokens` | Nova escala de cor primitiva `taupe` (`--color-taupe-50` a `--color-taupe-950`) em `tokens/tokens-primitives.css`. |
 | 0.2.0 | 03/09/2026 | Corrigido | [`Button`](content/docs/componentes/button.md#changelog) | `registryDependencies` apontava para o nome puro `tokens`, que colide com um item oficial de mesmo nome no registry padrão do shadcn; o CLI resolvia a dependência errada quando o consumidor não tinha namespace `servfaz` configurado. Trocado para a URL completa `https://ds.servfaz.app/r/tokens.json`. |
 | 0.2.0 | 03/09/2026 | Corrigido | [`Button`](content/docs/componentes/button.md#changelog) | Variantes `default` e `secondary` ficavam sem cor no consumidor porque `registry.json` não publicava os tokens que o Button referencia via `var(--button-*)`. Adicionado item `tokens` (`registry:theme`) com os `cssVars` das camadas Primitiva e Semântica (light/dark), e `cssVars` da camada Componente mais `registryDependencies: ["tokens"]` ao próprio item `button`. |
