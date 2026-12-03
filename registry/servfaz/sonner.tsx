@@ -51,7 +51,10 @@ function toastFn(title: React.ReactNode, { variant = "default", action, duration
   })
 }
 
-const toast = Object.assign(toastFn, { dismiss: sonnerToast.dismiss, promise: sonnerToast.promise })
+const toast: typeof toastFn & {
+  dismiss: (id?: number | string) => number | string
+  promise: (...args: Parameters<typeof sonnerToast.promise>) => unknown
+} = Object.assign(toastFn, { dismiss: sonnerToast.dismiss, promise: sonnerToast.promise })
 
 function Toaster({ toastOptions, ...props }: ToasterProps) {
   return (

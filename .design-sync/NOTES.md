@@ -19,13 +19,15 @@ Notas para a próxima sincronização com o Claude Design. Cada item: sintoma ->
 - [GENERAL] A preview tem uma margem de página em volta do card e às vezes fica mais estreita que o canvas do Storybook. Isso é enquadramento, não diferença.
 - [GENERAL] O Storybook usa `layout: "centered"` em todas as stories; a preview monta num bloco normal no canto superior esquerdo. Efeitos aceitos como enquadramento (`close`): Menubar ocupa a largura toda em vez de encolher no conteúdo; Popover e Tooltip abrem deslocados (o Radix desvia da borda, o Tooltip `side="top"` vira para baixo). Conteúdo e estilo são idênticos. Não há correção por config sem colocar um wrapper falso no bundle.
 - [GENERAL] Sidebar e AppSidebar têm altura de viewport (`h-svh`): a margem de 24px da preview corta a base na captura de 700px. Enquadramento.
-- [GENERAL] Overlays: o lado Storybook da folha é recortado em `#storybook-root`, então conteúdo em portal (popover, tooltip, toast aberto) não aparece no PNG. Para avaliar, tire uma captura de viewport inteira do iframe do `sb-reference`.
+- [GENERAL] Overlays: o lado Storybook da folha é recortado em `#storybook-root`, então conteúdo em portal (popover, tooltip, toast aberto) não aparece no PNG. Para avaliar, sirva o `sb-reference` com `.ds-sync/storybook/http-serve.mjs` e capture a viewport inteira (900x700) de `iframe.html?id=<story-id>&viewMode=story` cerca de 2,5 s depois de carregar, para o `play()` terminar. Em 03/12/2026 popover, tooltip, toast e dialog ancorado bateram com a preview assim, sem preview própria.
 - [GENERAL] InputOTP voltava `sb-error` "no storybook root content" nas 3 stories, mas elas renderizam: o `input-otp` põe um `<noscript>` como primeiro filho de `#storybook-root` e o `compare.mjs` esperava por ele. -> Correção local na cópia `.ds-sync/storybook/compare.mjs` (linha do `SB_CONTENT`): incluir `noscript` na lista excluída. Nunca usar `skip` aqui: os componentes renderizam.
 - Field: a story "Estados" tem 748px de altura -> `cfg.overrides.Field.viewport: "900x900"`.
 - ChartContainer: a animação de entrada do Recharts (JavaScript, 1,5 s) ignora o congelamento de animações da captura, e as séries saíam pela metade, num ponto diferente a cada execução. -> Preview própria em `.design-sync/previews/ChartContainer.tsx` que desliga `isAnimationActive` em `Area`, `Bar` e `Line` na hora de renderizar. Os imports do Recharts têm alias (`RArea` etc.) porque o wrapper já exporta uma story chamada `Area`, que sombreava o import. O lado Storybook ainda pode sair no meio da animação: avaliar pela forma, cor e eixos.
 - TableGroup: stories com cerca de 790px de altura e 868px de largura -> `cfg.overrides.TableGroup.viewport: "960x900"`.
 - DatePicker e ResizablePanelGroup: o `layout: "centered"` encolhe o componente no Storybook e a preview usa a largura toda. Enquadramento.
 - Carousel: as setas ficam 48px para fora do carrossel; o recorte do Storybook as esconde e a margem da preview corta a da esquerda. Enquadramento.
+- BulkActionBar: a story "Teste: some sem seleção" (`count: 0`) não desenha nada por definição e volta `sb-error`. -> `cfg.overrides.BulkActionBar.skip` com o id `componentes-bulk-action-bar--teste-sem-selecao`.
+- Sync de 03/12/2026 (13 componentes da Solicitação de material e 18 alterados): todos bateram com as previews geradas, sem preview própria. As únicas diferenças foram nas stories "Teste: ...", avaliadas como `close`.
 - Fora o ChartContainer, nenhum componente das ondas precisou de preview própria (`.design-sync/previews/` vazio): as previews geradas a partir das stories bateram com o Storybook.
 
 ## Avisos já avaliados
@@ -34,6 +36,16 @@ Notas para a próxima sincronização com o Claude Design. Cada item: sintoma ->
 - `[TOKENS_MISSING]` com `--button-container-*`, `--button-content-*`, `--button-border-*`: vêm de classes antigas que o Tailwind ainda gera ao varrer o repositório. Nenhum componente atual usa esses tokens.
 - `[FONT_REMOTE]` Figtree, Geist Mono e Libre Baskerville: vêm do Google Fonts por `@import` remoto.
 - `[RENDER_THIN]` em AlertDialog, AppLauncher, ContextMenu, Sheet e Toaster: as stories mostram só o gatilho fechado, então as variantes ficam iguais no card.
+
+## Destino
+
+- Desde 03/12/2026 a sync publica no artefato Design System "Servi DS | Oficial" (`.design-sync/artifact.json`), compartilhado com a organização. O projeto antigo do claude.ai/design (`projectId` no config) foi movido para o Claude; o artefato apontado pela mudança não abria, e a designer escolheu este.
+- `.git/info/exclude` desta máquina ignora `.design-sync/` inteiro: arquivo novo da pasta só entra no Git com `git add -f`.
+
+## Antes de cada build
+
+- [GENERAL] Depois de copiar os scripts para `.ds-sync/`: rodar `.design-sync/otimizar-build.sh` (modo produção e minificado) e reaplicar a correção do `noscript` no `compare.mjs`. Os dois vivem só na cópia local.
+- [GENERAL] O `tsc` do `buildCmd` precisa terminar sem erro: com erro de declaração ele não regrava o `.d.ts` daquele arquivo, e a API publicada fica velha sem aviso. Em 03/12/2026 o `toast` do Sonner (export sem tipo nomeável) deixou o `sonner.d.ts` desatualizado. -> Tipo explícito em `const toast` no `registry/servfaz/sonner.tsx`.
 
 ## Re-sync risks
 

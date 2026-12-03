@@ -4,7 +4,7 @@ Servi DS é o design system da Servfaz: componentes React (base shadcn/ui + Radi
 
 ## Montagem
 
-- Carregue `styles.css` uma vez. Ele traz os tokens, as fontes (Figtree, Libre Baskerville, Geist Mono, via Google Fonts) e o CSS de todos os componentes. Sem ele, tudo renderiza sem estilo.
+- Carregue `components/bundle.css` uma vez. Ele traz os tokens, as fontes (Figtree, Libre Baskerville, Geist Mono, via Google Fonts) e o CSS de todos os componentes. Sem ele, tudo renderiza sem estilo.
 - Componentes ficam em `window.ServiDS.*`. Não há provider global obrigatório.
 - Tema escuro: coloque a classe `dark` no `<html>`. Os tokens semânticos já trocam sozinhos; nunca escreva cor condicional por tema.
 - Layout de sistema (cabeçalho, rail de módulos, sidebar, painéis de IA e notificações): use `AppShell`. Ele já inclui o `SidebarProvider`. Use `Sidebar` solto só dentro de um `SidebarProvider`.
@@ -32,8 +32,8 @@ Sempre Phosphor, pelos nomes `*Icon` em `window.ServiDS` (por exemplo `PlusIcon`
 
 ## Onde ler
 
-- `styles.css` e `_ds_bundle.css`: os tokens e as classes que existem de fato.
-- `components/componentes/<Nome>/<Nome>.prompt.md`: props e exemplos de cada componente. Ignore as variantes chamadas `Teste: ...` (são testes de interação).
+- `components/bundle.css` e `tokens.css`: os tokens e as classes que existem de fato. `tokens.json` traz os mesmos tokens em JSON.
+- `components/<Nome>/README.md`: props e exemplos de cada componente. `components/index.d.ts` traz as props de todos. Ignore as variantes chamadas `Teste: ...` (são testes de interação).
 
 ## Exemplo
 
