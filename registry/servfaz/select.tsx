@@ -11,6 +11,8 @@ import { menuContentClasses } from "./dropdown-menu"
  * Select - base do Select do shadcn com os tokens Semantic do Servi DS.
  * Gatilho com a mesma caixa do Input (40px no default, 32px no sm, raio lg).
  * Lista com a caixa dos menus e check do Phosphor no item escolhido.
+ * SelectItem aceita `description`: segunda linha só na lista, nunca no valor
+ * mostrado no gatilho.
  * O Figma já tem Select no [SDS] Components.
  */
 
@@ -109,7 +111,15 @@ function SelectLabel({ className, ...props }: React.ComponentProps<typeof Select
   )
 }
 
-function SelectItem({ className, children, ...props }: React.ComponentProps<typeof SelectPrimitive.Item>) {
+function SelectItem({
+  className,
+  children,
+  description,
+  ...props
+}: React.ComponentProps<typeof SelectPrimitive.Item> & {
+  /** Segunda linha, abaixo do texto. Não aparece no valor escolhido. */
+  description?: React.ReactNode
+}) {
   return (
     <SelectPrimitive.Item
       data-slot="select-item"
@@ -129,7 +139,16 @@ function SelectItem({ className, children, ...props }: React.ComponentProps<type
           <CheckIcon weight="bold" className="size-3.5 text-(--color-brand-foreground-default)" />
         </SelectPrimitive.ItemIndicator>
       </span>
-      <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
+      {description ? (
+        <div className="flex min-w-0 flex-col">
+          <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
+          <span data-slot="select-item-description" className="typo-sans-xs-regular text-(--color-foreground-muted)">
+            {description}
+          </span>
+        </div>
+      ) : (
+        <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
+      )}
     </SelectPrimitive.Item>
   )
 }

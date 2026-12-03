@@ -1,13 +1,14 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, fn } from "storybook/test"
 import { ArrowRightIcon, PlusIcon } from "@phosphor-icons/react"
-import { Button } from "@/registry/servfaz/button"
+import { Button, buttonVariants } from "@/registry/servfaz/button"
 
 const variants = [
   "default",
   "secondary",
   "destructive",
   "outline",
+  "light",
   "ghost",
   "link",
 ] as const
@@ -154,5 +155,30 @@ export const TesteComoLink: Story = {
       "href",
       "#como-link-aschild"
     )
+  },
+}
+
+/** `buttonVariants` aplica o estilo do botão em outro elemento, mantendo a borda da variante. */
+export const ForaDoButton: Story = {
+  name: "Fora do Button",
+  render: () => (
+    <div className="flex flex-wrap items-center gap-3">
+      <a href="#pedidos" className={buttonVariants({ variant: "outline" })}>
+        outline
+      </a>
+      <a href="#pedidos" className={buttonVariants({ variant: "light" })}>
+        light
+      </a>
+    </div>
+  ),
+}
+
+export const TesteBordaForaDoButton: Story = {
+  name: "Teste: borda fora do Button",
+  tags: ["!autodocs"],
+  render: ForaDoButton.render,
+  play: async ({ canvas }) => {
+    const link = canvas.getByRole("link", { name: "outline" })
+    await expect(getComputedStyle(link).borderTopColor).not.toBe("rgba(0, 0, 0, 0)")
   },
 }

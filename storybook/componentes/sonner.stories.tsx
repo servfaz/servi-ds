@@ -1,9 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
-import { toast } from "sonner"
 import { expect, within } from "storybook/test"
 
 import { Button } from "@/registry/servfaz/button"
-import { Toaster } from "@/registry/servfaz/sonner"
+import { Toaster, toast } from "@/registry/servfaz/sonner"
 
 const meta = {
   title: "Componentes/Sonner",
@@ -30,22 +29,22 @@ export const Playground: Story = {
         onClick={() =>
           toast("Cliente cadastrado", {
             description: "Ana Ribeiro já pode entrar no sistema.",
-            action: { label: "Desfazer", onClick: () => {} },
+            action: { onClick: () => {} },
           })
         }
       >
         Padrão
       </Button>
-      <Button variant="outline" onClick={() => toast.success("Alterações salvas")}>
+      <Button variant="outline" onClick={() => toast("Alterações salvas", { variant: "sucesso" })}>
         Sucesso
       </Button>
-      <Button variant="outline" onClick={() => toast.info("Nova versão disponível")}>
+      <Button variant="outline" onClick={() => toast("Nova versão disponível", { variant: "info" })}>
         Informação
       </Button>
-      <Button variant="outline" onClick={() => toast.warning("Sua sessão expira em 5 minutos")}>
+      <Button variant="outline" onClick={() => toast("Sua sessão expira em 5 minutos", { variant: "aviso" })}>
         Aviso
       </Button>
-      <Button variant="outline" onClick={() => toast.error("Não foi possível salvar")}>
+      <Button variant="outline" onClick={() => toast("Não foi possível salvar", { variant: "erro" })}>
         Erro
       </Button>
       <Button
@@ -72,5 +71,16 @@ export const TesteMostrar: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Sucesso" }))
     const body = within(canvasElement.ownerDocument.body)
     await expect(await body.findByText("Alterações salvas")).toBeVisible()
+  },
+}
+
+export const TesteAcaoDesfazer: Story = {
+  name: "Teste: ação Desfazer",
+  tags: ["!autodocs"],
+  render: Playground.render,
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Padrão" }))
+    const body = within(canvasElement.ownerDocument.body)
+    await expect(await body.findByRole("button", { name: "Desfazer" })).toBeVisible()
   },
 }

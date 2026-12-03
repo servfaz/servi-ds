@@ -89,3 +89,41 @@ export const TesteEscolher: Story = {
     await expect(canvas.getByRole("combobox", { name: "Unidade" })).toHaveTextContent("Unidade Jóquei")
   },
 }
+
+/** `description` põe uma segunda linha no item. No gatilho aparece só o texto principal. */
+export const ComDescricao: Story = {
+  name: "Com descrição",
+  render: () => (
+    <Select>
+      <SelectTrigger className="w-64" aria-label="Posto">
+        <SelectValue placeholder="Escolha um posto" />
+      </SelectTrigger>
+      <SelectContent>
+        <SelectItem value="centro" description="Teresina, Piauí">
+          Posto Centro
+        </SelectItem>
+        <SelectItem value="joquei" description="Teresina, Piauí">
+          Posto Jóquei
+        </SelectItem>
+        <SelectItem value="parnaiba" description="Parnaíba, Piauí">
+          Posto Parnaíba
+        </SelectItem>
+      </SelectContent>
+    </Select>
+  ),
+}
+
+export const TesteDescricao: Story = {
+  name: "Teste: descrição só na lista",
+  tags: ["!autodocs"],
+  render: ComDescricao.render,
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    await userEvent.click(canvas.getByRole("combobox", { name: "Posto" }))
+    const body = within(canvasElement.ownerDocument.body)
+    await expect((await body.findAllByText("Parnaíba, Piauí"))[0]).toBeVisible()
+    await userEvent.click(body.getByRole("option", { name: /Posto Parnaíba/ }))
+    const gatilho = canvas.getByRole("combobox", { name: "Posto" })
+    await expect(gatilho).toHaveTextContent("Posto Parnaíba")
+    await expect(gatilho).not.toHaveTextContent("Parnaíba, Piauí")
+  },
+}

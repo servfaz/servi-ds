@@ -60,3 +60,36 @@ export const TesteAbrirFechar: Story = {
     await waitFor(() => expect(screen.getByText("Conteúdo livre do popover.")).toBeVisible())
   },
 }
+
+/** Com pouco espaço na tela, o popover limita a altura e rola por dentro. */
+export const AlturaLimitada: Story = {
+  name: "Altura limitada",
+  render: () => (
+    <Popover defaultOpen>
+      <PopoverTrigger asChild>
+        <Button variant="outline">Abrir</Button>
+      </PopoverTrigger>
+      <PopoverContent>
+        <ul className="flex flex-col gap-2">
+          {Array.from({ length: 60 }, (_, index) => (
+            <li key={index} className="text-sm text-(--color-foreground-default)">
+              Item {index + 1}
+            </li>
+          ))}
+        </ul>
+      </PopoverContent>
+    </Popover>
+  ),
+}
+
+export const TesteAlturaLimitada: Story = {
+  name: "Teste: altura limitada pela tela",
+  tags: ["!autodocs"],
+  render: AlturaLimitada.render,
+  play: async () => {
+    await waitFor(() => expect(screen.getByText("Item 1")).toBeVisible())
+    const conteudo = document.querySelector('[data-slot="popover-content"]') as HTMLElement
+    await expect(conteudo.getBoundingClientRect().bottom).toBeLessThanOrEqual(window.innerHeight)
+    await expect(conteudo.scrollHeight).toBeGreaterThan(conteudo.clientHeight)
+  },
+}

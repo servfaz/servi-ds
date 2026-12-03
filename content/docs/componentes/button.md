@@ -38,6 +38,7 @@ A prop `variant` define o estilo visual. O padrão é `default`.
 - `secondary`: fundo neutro com borda, para ações de apoio.
 - `destructive`: fundo na cor de perigo, para ações que excluem ou não têm volta.
 - `outline`: fundo da superfície com borda; ganha fundo neutro no hover.
+- `light`: fundo e borda suaves da cor da marca, para ações de apoio que pedem mais destaque que o `outline`.
 - `ghost`: sem fundo e com texto na cor da marca; ganha fundo suave da marca no hover.
 - `link`: sem fundo e com texto na cor da marca, que escurece no hover.
 
@@ -51,6 +52,7 @@ export function Demo() {
       <Button variant="secondary">secondary</Button>
       <Button variant="destructive">destructive</Button>
       <Button variant="outline">outline</Button>
+      <Button variant="light">light</Button>
       <Button variant="ghost">ghost</Button>
       <Button variant="link">link</Button>
     </>
@@ -116,7 +118,7 @@ export function Demo() {
 
 ## Desabilitado
 
-Com `disabled`, o botão deixa de receber clique e foco. Nas variantes com caixa (`default`, `secondary`, `destructive` e `outline`), fundo, borda e texto passam para os tokens neutros de desabilitado e a sombra some. Em `ghost` e `link`, só o texto muda.
+Com `disabled`, o botão deixa de receber clique e foco. Nas variantes com caixa (`default`, `secondary`, `destructive`, `outline` e `light`), fundo, borda e texto passam para os tokens neutros de desabilitado e a sombra some. Em `ghost` e `link`, só o texto muda.
 
 ```tsx demo=Desabilitado
 import { Button } from "@/components/ui/button"
@@ -128,6 +130,7 @@ export function Demo() {
       <Button variant="secondary" disabled>secondary</Button>
       <Button variant="destructive" disabled>destructive</Button>
       <Button variant="outline" disabled>outline</Button>
+      <Button variant="light" disabled>light</Button>
       <Button variant="ghost" disabled>ghost</Button>
       <Button variant="link" disabled>link</Button>
     </>
@@ -169,7 +172,7 @@ Para aplicar os estilos do botão em um componente que não aceita filhos dessa 
 
 | Prop | Tipo | Padrão | Descrição |
 | --- | --- | --- | --- |
-| `variant` | `"default"` \| `"secondary"` \| `"destructive"` \| `"outline"` \| `"ghost"` \| `"link"` | `"default"` | Estilo visual do botão. |
+| `variant` | `"default"` \| `"secondary"` \| `"destructive"` \| `"outline"` \| `"light"` \| `"ghost"` \| `"link"` | `"default"` | Estilo visual do botão. |
 | `size` | `"default"` \| `"xs"` \| `"sm"` \| `"lg"` \| `"icon"` \| `"icon-xs"` \| `"icon-sm"` \| `"icon-lg"` | `"default"` | Tamanho. Os tamanhos `icon*` geram um botão quadrado para conter só um ícone. |
 | `asChild` | `boolean` | `false` | Repassa estilos e props para o elemento filho em vez de renderizar um `<button>`. |
 | `className` | `string` | | Classes extras, mescladas às classes da variante. |
