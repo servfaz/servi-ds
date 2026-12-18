@@ -13,9 +13,9 @@
  *
  * O que não é repetido aqui:
  * - Coleção "Tailwind" do Figma (escalas red, blue, emerald etc.): é cópia do
- *   tema padrão do Tailwind v4, que já define --color-red-700 e afins. A escala
- *   "gray" dessa coleção tem os valores do "neutral" do Tailwind e por isso
- *   aponta para --color-neutral-* na camada Semantic.
+ *   tema padrão do Tailwind v4, que já define --color-red-700 e afins. A
+ *   exceção é a escala "gray": ela tem valores próprios do Servi DS e por isso
+ *   é definida aqui, sobrescrevendo o gray do Tailwind.
  * - "spacing/*" da Global: é a mesma escala do Tailwind v4
  *   (calc(var(--spacing) * n)); use as classes do Tailwind (gap-2, px-3).
  *
@@ -31,19 +31,6 @@
   --color-black: #000000;
   --color-white: #FFFFFF;
 
-  /* Cod Gray */
-  --color-cod-gray-50: #F9FAF9;
-  --color-cod-gray-100: #F4F5F4;
-  --color-cod-gray-200: #E6E6E5;
-  --color-cod-gray-300: #D5D5D2;
-  --color-cod-gray-400: #A5A5A1;
-  --color-cod-gray-500: #747470;
-  --color-cod-gray-600: #545451;
-  --color-cod-gray-700: #42423E;
-  --color-cod-gray-800: #282725;
-  --color-cod-gray-900: #1A1A18;
-  --color-cod-gray-950: #0B0B0A;
-
   /* Bourbon */
   --color-bourbon-50: #FDFAED;
   --color-bourbon-100: #F9F1CC;
@@ -58,17 +45,30 @@
   --color-bourbon-950: #3F1D09;
 
   /* Green Pea (cor principal da marca) */
-  --color-green-pea-50: #F1F7F4;
-  --color-green-pea-100: #D7E8DF;
-  --color-green-pea-200: #AFD4C2;
-  --color-green-pea-300: #85BFA2;
-  --color-green-pea-400: #5BAA84;
-  --color-green-pea-500: #35966B;
-  --color-green-pea-600: #1B8B67;
+  --color-green-pea-50: #EFFAF5;
+  --color-green-pea-100: #DBF1E8;
+  --color-green-pea-200: #BAE4D3;
+  --color-green-pea-300: #91D3BA;
+  --color-green-pea-400: #69BEA1;
+  --color-green-pea-500: #3DA685;
+  --color-green-pea-600: #219373;
   --color-green-pea-700: #008062;
-  --color-green-pea-800: #04614B;
-  --color-green-pea-900: #084537;
-  --color-green-pea-950: #07271F;
+  --color-green-pea-800: #0C614A;
+  --color-green-pea-900: #044634;
+  --color-green-pea-950: #02291E;
+
+  /* Gray (coleção "Tailwind" do Figma, valores próprios do Servi DS) */
+  --color-gray-50: #F9FAFA;
+  --color-gray-100: #F4F6F5;
+  --color-gray-200: #E3E6E4;
+  --color-gray-300: #D1D5D3;
+  --color-gray-400: #9CA3A0;
+  --color-gray-500: #6E7572;
+  --color-gray-600: #4E5451;
+  --color-gray-700: #3C413F;
+  --color-gray-800: #232725;
+  --color-gray-900: #151817;
+  --color-gray-950: #090B0A;
 
   /* Derby */
   --color-derby-50: #FCF7F0;
