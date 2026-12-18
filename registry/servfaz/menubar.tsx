@@ -50,7 +50,7 @@ function MenubarTrigger({ className, ...props }: React.ComponentProps<typeof Men
       className={cn(
         "flex items-center rounded-(--radius-md) px-2 py-1 outline-hidden select-none",
         "typo-sans-sm-medium text-(--color-foreground-emphasis)",
-        "focus:bg-(--color-palette-olive-light) data-[state=open]:bg-(--color-palette-olive-light)",
+        "focus:bg-(--color-palette-neutral-light) data-[state=open]:bg-(--color-palette-neutral-light)",
         className
       )}
       {...props}

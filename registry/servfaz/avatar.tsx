@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils"
 /*
  * Avatar - base do Avatar do shadcn com os tokens Semantic do Servi DS.
  * Imagem redonda com fallback (iniciais ou ícone Phosphor) no fundo
- * palette/olive subtle. AvatarGroup empilha avatares com anel no fundo da
+ * palette/neutral subtle. AvatarGroup empilha avatares com anel no fundo da
  * página e mostra "+N" quando passa de `max`.
  * Nasceu no código (colunas de pessoas no Data Table); Figma depois.
  */
@@ -68,7 +68,7 @@ function AvatarFallback({
       data-slot="avatar-fallback"
       className={cn(
         "flex size-full items-center justify-center rounded-full",
-        "bg-(--color-palette-olive-subtle) text-(--color-foreground-default)",
+        "bg-(--color-palette-neutral-subtle) text-(--color-foreground-default)",
         className
       )}
       {...props}

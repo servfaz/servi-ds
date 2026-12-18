@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils"
  * Variants do shadcn (default, secondary, destructive, outline, ghost, link)
  * somados aos do Mantine (filled, light, dot, white), com a propriedade
  * `color` em todas as cores da camada Semantic: brand, as 17 cores cromáticas
- * da palette e neutral (palette/olive; "slate" no Figma).
+ * da palette e neutral (palette/neutral; "slate" no Figma).
  * Ícone: passe um ícone Phosphor como filho (12px). No variant link o ícone
  * vai depois do texto, como no Figma.
  *
@@ -48,7 +48,7 @@ const badgeVariants = cva(
         white: "bg-(--color-background-default) text-(--badge-default)",
         link: "bg-transparent text-(--badge-emphasis) [a&]:hover:underline",
         secondary:
-          "bg-(--color-palette-olive-subtle) text-(--color-foreground-emphasis)",
+          "bg-(--color-palette-neutral-subtle) text-(--color-foreground-emphasis)",
         destructive:
           "bg-(--color-feedback-danger-subtle) text-(--color-feedback-danger-foreground-default)",
         outline:
@@ -58,7 +58,7 @@ const badgeVariants = cva(
         brand:
           "[--badge-filled:var(--color-brand-filled)] [--badge-on-filled:var(--color-brand-foreground-on-filled)] [--badge-light:var(--color-brand-light)] [--badge-emphasis:var(--color-brand-foreground-emphasis)] [--badge-default:var(--color-brand-foreground-default)]",
         neutral:
-          "[--badge-filled:var(--color-palette-olive-filled)] [--badge-on-filled:var(--color-palette-olive-foreground-on-filled)] [--badge-light:var(--color-palette-olive-light)] [--badge-emphasis:var(--color-palette-olive-foreground-emphasis)] [--badge-default:var(--color-palette-olive-foreground-default)]",
+          "[--badge-filled:var(--color-palette-neutral-filled)] [--badge-on-filled:var(--color-palette-neutral-foreground-on-filled)] [--badge-light:var(--color-palette-neutral-light)] [--badge-emphasis:var(--color-palette-neutral-foreground-emphasis)] [--badge-default:var(--color-palette-neutral-foreground-default)]",
         red:
           "[--badge-filled:var(--color-palette-red-filled)] [--badge-on-filled:var(--color-palette-red-foreground-on-filled)] [--badge-light:var(--color-palette-red-light)] [--badge-emphasis:var(--color-palette-red-foreground-emphasis)] [--badge-default:var(--color-palette-red-foreground-default)]",
         orange:

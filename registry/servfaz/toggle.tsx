@@ -17,7 +17,7 @@ const toggleVariants = cva(
     "inline-flex items-center justify-center gap-2 rounded-(--radius-lg) whitespace-nowrap outline-none",
     "typo-sans-sm-medium text-(--color-foreground-default)",
     "transition-[color,background-color,box-shadow] duration-150",
-    "hover:bg-(--color-palette-olive-light) hover:text-(--color-foreground-emphasis)",
+    "hover:bg-(--color-palette-neutral-light) hover:text-(--color-foreground-emphasis)",
     "data-[state=on]:bg-(--color-brand-selected) data-[state=on]:text-(--color-brand-foreground-emphasis)",
     "focus-visible:shadow-[0_0_0_1px_var(--color-brand-border-focus),0_0_0_4px_var(--color-brand-light-pressed)]",
     "disabled:pointer-events-none disabled:text-(--color-foreground-subtle)",

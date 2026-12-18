@@ -305,7 +305,7 @@ function SidebarTrigger({
       variant="ghost"
       size="icon-sm"
       className={cn(
-        "text-(--color-foreground-muted) hover:bg-(--color-palette-olive-light-hover) hover:text-(--color-foreground-default) active:bg-(--color-palette-olive-light-pressed)",
+        "text-(--color-foreground-muted) hover:bg-(--color-palette-neutral-light-hover) hover:text-(--color-foreground-default) active:bg-(--color-palette-neutral-light-pressed)",
         className
       )}
       onClick={(event) => {
@@ -477,7 +477,7 @@ function SidebarGroupAction({
       data-slot="sidebar-group-action"
       data-sidebar="group-action"
       className={cn(
-        "absolute top-3.5 right-3 flex aspect-square w-5 items-center justify-center rounded-(--radius-md) p-0 text-(--color-foreground-default) transition-transform hover:bg-(--color-palette-olive-subtle-hover) [&>svg]:size-4 [&>svg]:shrink-0",
+        "absolute top-3.5 right-3 flex aspect-square w-5 items-center justify-center rounded-(--radius-md) p-0 text-(--color-foreground-default) transition-transform hover:bg-(--color-palette-neutral-subtle-hover) [&>svg]:size-4 [&>svg]:shrink-0",
         insetFocus,
         // Aumenta a área de toque no celular.
         "after:absolute after:-inset-2 md:after:hidden",
@@ -622,7 +622,7 @@ function SidebarMenuAction({
       data-slot="sidebar-menu-action"
       data-sidebar="menu-action"
       className={cn(
-        "absolute top-1.5 right-1 flex aspect-square w-5 items-center justify-center rounded-(--radius-md) p-0 text-(--color-foreground-muted) transition-transform hover:bg-(--color-palette-olive-subtle-hover) hover:text-(--color-foreground-default) peer-hover/menu-button:text-(--color-foreground-default) [&>svg]:size-4 [&>svg]:shrink-0",
+        "absolute top-1.5 right-1 flex aspect-square w-5 items-center justify-center rounded-(--radius-md) p-0 text-(--color-foreground-muted) transition-transform hover:bg-(--color-palette-neutral-subtle-hover) hover:text-(--color-foreground-default) peer-hover/menu-button:text-(--color-foreground-default) [&>svg]:size-4 [&>svg]:shrink-0",
         insetFocus,
         // Aumenta a área de toque no celular.
         "after:absolute after:-inset-2 md:after:hidden",
@@ -750,10 +750,10 @@ function SidebarMenuSubButton({
       data-size={size}
       data-active={isActive}
       className={cn(
-        "flex h-7 min-w-0 -translate-x-px items-center gap-2 overflow-hidden rounded-(--radius-lg) px-2 text-(--color-foreground-emphasis) hover:bg-(--color-palette-olive-subtle-hover) active:bg-(--color-palette-olive-subtle-pressed) [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-(--color-foreground-default)",
+        "flex h-7 min-w-0 -translate-x-px items-center gap-2 overflow-hidden rounded-(--radius-lg) px-2 text-(--color-foreground-emphasis) hover:bg-(--color-palette-neutral-subtle-hover) active:bg-(--color-palette-neutral-subtle-pressed) [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-(--color-foreground-default)",
         insetFocus,
         "aria-disabled:pointer-events-none aria-disabled:text-(--color-foreground-subtle)",
-        "data-[active=true]:bg-(--color-palette-olive-subtle-hover) data-[active=true]:typo-sans-sm-medium",
+        "data-[active=true]:bg-(--color-palette-neutral-subtle-hover) data-[active=true]:typo-sans-sm-medium",
         size === "sm" && "typo-sans-xs-regular",
         size === "md" && "typo-sans-sm-regular",
         "group-data-[collapsible=icon]:hidden",

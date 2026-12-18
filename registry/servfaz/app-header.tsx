@@ -73,7 +73,7 @@ function initials(name: string) {
 
 // Ações de ícone do cabeçalho: ghost com ícone neutro e hover neutro.
 const headerAction =
-  "text-(--color-foreground-default) hover:bg-(--color-palette-olive-light-hover) active:bg-(--color-palette-olive-light-pressed)"
+  "text-(--color-foreground-default) hover:bg-(--color-palette-neutral-light-hover) active:bg-(--color-palette-neutral-light-pressed)"
 
 function AppHeader({
   className,
@@ -149,7 +149,7 @@ function AppHeader({
                 data-slot="app-header-ai"
                 aria-expanded={aiActive}
                 data-active={aiActive || undefined}
-                className="data-active:bg-(--color-palette-olive-subtle-pressed)"
+                className="data-active:bg-(--color-palette-neutral-subtle-pressed)"
                 onClick={onAiClick}
               >
                 {aiIcon ?? <RobotIcon weight="fill" />}
@@ -183,7 +183,7 @@ function AppHeader({
           data-slot="app-header-notifications"
           aria-expanded={notificationsActive}
           data-active={notificationsActive || undefined}
-          className={cn("relative data-active:bg-(--color-palette-olive-light-pressed)", headerAction)}
+          className={cn("relative data-active:bg-(--color-palette-neutral-light-pressed)", headerAction)}
           onClick={onNotificationsClick}
         >
           <BellIcon />

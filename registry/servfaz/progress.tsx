@@ -25,7 +25,7 @@ const progressVariants = cva(
       },
       color: {
         brand: "[--progress-fill:var(--color-brand-filled)]",
-        neutral: "[--progress-fill:var(--color-palette-olive-filled)]",
+        neutral: "[--progress-fill:var(--color-palette-neutral-filled)]",
         success: "[--progress-fill:var(--color-feedback-success-filled)]",
         warning: "[--progress-fill:var(--color-feedback-warning-filled)]",
         danger: "[--progress-fill:var(--color-feedback-danger-filled)]",

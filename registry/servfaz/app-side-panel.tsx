@@ -97,7 +97,7 @@ function AppSidePanel({
             size="icon-sm"
             aria-label={closeLabel}
             title={closeLabel}
-            className="text-(--color-foreground-muted) hover:bg-(--color-palette-olive-light-hover) hover:text-(--color-foreground-default) active:bg-(--color-palette-olive-light-pressed)"
+            className="text-(--color-foreground-muted) hover:bg-(--color-palette-neutral-light-hover) hover:text-(--color-foreground-default) active:bg-(--color-palette-neutral-light-pressed)"
             onClick={() => onOpenChange(false)}
           >
             <XIcon />
