@@ -137,6 +137,8 @@ function CalendarDayButton({
   className,
   day,
   modifiers,
+  // O atributo HTML color não vai para o Button, que usa color para a cor do DS.
+  color: _color,
   ...props
 }: React.ComponentProps<typeof DayButton>) {
   const defaultClassNames = getDefaultClassNames()
@@ -159,7 +161,7 @@ function CalendarDayButton({
       data-range-middle={modifiers.range_middle}
       className={cn(
         "flex aspect-square size-auto w-full min-w-(--cell-size) flex-col gap-1 rounded-(--radius-md) border-0",
-        "typo-sans-sm-regular text-(--color-foreground-emphasis) hover:bg-(--color-palette-olive-light) hover:text-(--color-foreground-emphasis)",
+        "typo-sans-sm-regular text-(--color-foreground-emphasis) hover:bg-(--color-palette-neutral-light) hover:text-(--color-foreground-emphasis)",
         "data-[selected-single=true]:bg-(--color-brand-filled) data-[selected-single=true]:text-(--color-brand-foreground-on-filled)",
         "data-[range-middle=true]:rounded-none data-[range-middle=true]:bg-(--color-brand-selected) data-[range-middle=true]:text-(--color-brand-foreground-emphasis)",
         "data-[range-start=true]:rounded-(--radius-md) data-[range-start=true]:bg-(--color-brand-filled) data-[range-start=true]:text-(--color-brand-foreground-on-filled)",
