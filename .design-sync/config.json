@@ -82,6 +82,20 @@
     },
     "TableGroup": {
       "viewport": "960x900"
+    },
+    "BulkActionBar": {
+      "skip": [
+        "componentes-bulk-action-bar--teste-sem-selecao"
+      ]
+    },
+    "ActivityFeed": {
+      "cardMode": "column"
+    },
+    "AppPanelLayout": {
+      "cardMode": "column"
+    },
+    "FilterCard": {
+      "cardMode": "column"
     }
   },
   "readmeHeader": ".design-sync/conventions.md"

@@ -6,29 +6,30 @@ import { cn } from "@/lib/utils"
 
 /*
  * Button - espelho do component set "Button" do Figma ([SDS] Components).
- * Cores vêm só da camada Semantic, tipografia dos estilos de texto (typo-*),
+ * Propriedades do Figma: platform (desktop, mobile), color (brand, danger),
+ * variant (default, outline, ghost), size e state.
+ * Cores vêm da camada Semantic, tipografia dos estilos de texto (typo-*),
  * espaçamentos e raios das escalas Global/Tailwind.
  *
+ * platform="mobile": botão redondo (radius/full) e mais alto (44px no
+ * default), para toque.
+ *
+ * Variants legados, fora do Figma, mantidos para não quebrar quem já usa:
+ * - destructive: use color="danger" (variant default).
+ * - light, secondary: sem equivalente no Figma.
+ * - link: o Link passou a ser componente próprio no Figma.
+ *
  * Valores sem variável no Figma (pendentes de variável):
- * - sombras de profundidade e brilho (rgb solto, igual ao Figma)
+ * - borda em degradê do default brand começa em color/green-pea/600 (primitivo)
  * - estilo de efeito focus-ring/default usa hex fixo no Figma; aqui o anel usa
  *   brand/border-focus (1px) e brand/light-pressed (4px)
  */
-
-// Fundo e borda em degradê do variant default (filled da marca).
-const brandGradient = {
-  rest: "[background:linear-gradient(var(--color-brand-filled-hover),var(--color-brand-filled))_padding-box,linear-gradient(var(--color-brand-foreground-subtle),var(--color-brand-filled))_border-box]",
-  hover:
-    "hover:[background:linear-gradient(var(--color-brand-filled-pressed),var(--color-brand-filled-hover))_padding-box,linear-gradient(var(--color-brand-filled),var(--color-brand-filled-hover))_border-box]",
-  pressed:
-    "active:[background:linear-gradient(var(--color-brand-filled-pressed),var(--color-brand-filled-pressed))_padding-box,linear-gradient(var(--color-brand-filled-pressed),var(--color-brand-filled-hover))_border-box]",
-}
 
 // Anel de foco dos variants com caixa (estilo de efeito focus-ring/default).
 const focusRing =
   "focus-visible:shadow-[0_0_0_1px_var(--color-brand-border-focus),0_0_0_4px_var(--color-brand-light-pressed)]"
 
-// Foco dos variants sem caixa (ghost e link): borda interna de 2px.
+// Foco do ghost: borda interna de 2px (brand/border-focus).
 const insetFocus =
   "focus-visible:shadow-[inset_0_0_0_2px_var(--color-brand-border-focus)]"
 
@@ -46,23 +47,28 @@ const buttonVariantsBase = cva(
   {
     variants: {
       variant: {
-        default: [
-          "text-(--color-brand-foreground-on-filled)",
-          brandGradient.rest,
-          brandGradient.hover,
-          brandGradient.pressed,
-          "shadow-[0_0_0_1px_var(--color-brand-filled-pressed),0_2px_4px_0_rgb(0_0_0/0.1)]",
-          "active:shadow-[inset_0_1px_2px_0_rgb(0_0_0/0.2),0_0_0_1px_var(--color-brand-filled-pressed)]",
-          "focus-visible:shadow-[0_0_0_1px_var(--color-brand-filled-pressed),0_2px_4px_0_rgb(0_0_0/0.1),0_0_0_2px_var(--color-background-default),0_0_0_4px_var(--color-brand-border-focus)]",
-          disabledBox,
-        ],
+        default: ["shadow-xs active:shadow-xs", focusRing, disabledBox],
         outline: [
-          "bg-(--color-background-default) border-(--color-border-default) text-(--color-foreground-emphasis) shadow-xs",
-          "hover:bg-(--color-palette-olive-light)",
-          "active:bg-(--color-palette-olive-light-pressed) active:shadow-[inset_0_1px_2px_0_rgb(0_0_0/0.06)]",
+          "bg-(--color-control-subtle) border-(--color-control-outline) shadow-xs",
+          "hover:bg-(--color-control-subtle-hover) hover:border-(--color-control-outline-hover)",
+          "active:bg-(--color-control-subtle-pressed) active:border-(--color-control-outline-pressed)",
           focusRing,
           disabledBox,
         ],
+        ghost: [
+          "bg-transparent",
+          insetFocus,
+          "disabled:bg-transparent disabled:text-(--color-foreground-subtle)",
+        ],
+        /** @deprecated use color="danger". */
+        destructive: [
+          "bg-(--color-feedback-danger-filled) border-(--color-feedback-danger-filled-hover) text-(--color-feedback-danger-foreground-on-filled) shadow-xs",
+          "hover:bg-(--color-feedback-danger-filled-hover)",
+          "active:bg-(--color-feedback-danger-filled-pressed)",
+          focusRing,
+          disabledBox,
+        ],
+        /** @deprecated fora do Figma. */
         light: [
           "bg-(--color-brand-light) border-(--color-brand-border) text-(--color-brand-foreground-default)",
           "hover:bg-(--color-brand-light-hover)",
@@ -70,33 +76,29 @@ const buttonVariantsBase = cva(
           focusRing,
           disabledBox,
         ],
+        /** @deprecated fora do Figma. */
         secondary: [
-          "bg-(--color-palette-olive-subtle) border-(--color-border-default) text-(--color-foreground-emphasis)",
-          "hover:bg-(--color-palette-olive-subtle-hover)",
-          "active:bg-(--color-palette-olive-subtle-pressed) active:shadow-[inset_0_1px_2px_0_rgb(0_0_0/0.06)]",
+          "bg-(--color-palette-neutral-subtle) border-(--color-border-default) text-(--color-foreground-emphasis)",
+          "hover:bg-(--color-palette-neutral-subtle-hover)",
+          "active:bg-(--color-palette-neutral-subtle-pressed) active:shadow-[inset_0_1px_2px_0_rgb(0_0_0/0.06)]",
           focusRing,
           disabledBox,
         ],
-        ghost: [
-          "bg-transparent text-(--color-brand-foreground-default)",
-          "hover:bg-(--color-brand-subtle) active:bg-(--color-brand-subtle-pressed)",
-          insetFocus,
-          "disabled:bg-transparent disabled:text-(--color-foreground-subtle)",
-        ],
-        destructive: [
-          "bg-(--color-feedback-danger-filled) border-(--color-feedback-danger-outline) text-(--color-feedback-danger-foreground-on-filled)",
-          "shadow-[inset_0_1px_0_0_rgb(255_255_255/0.18),0_1px_2px_0_rgb(10_10_10/0.12)]",
-          "hover:bg-(--color-feedback-danger-filled-hover) hover:shadow-[inset_0_1px_0_0_rgb(255_255_255/0.14),0_1px_2px_0_rgb(10_10_10/0.14)]",
-          "active:bg-(--color-feedback-danger-filled-pressed) active:shadow-[inset_0_1px_2px_0_rgb(0_0_0/0.2)]",
-          focusRing,
-          disabledBox,
-        ],
+        /** @deprecated o Link é componente próprio no Figma. */
         link: [
           "bg-transparent text-(--color-brand-foreground-default)",
           "hover:text-(--color-brand-foreground-emphasis) active:text-(--color-brand-foreground-emphasis)",
           insetFocus,
           "disabled:text-(--color-foreground-subtle)",
         ],
+      },
+      color: {
+        brand: "",
+        danger: "",
+      },
+      platform: {
+        desktop: "",
+        mobile: "rounded-(--radius-full)",
       },
       size: {
         default:
@@ -113,8 +115,64 @@ const buttonVariantsBase = cva(
           "size-10 rounded-(--radius-lg) [&_svg:not([class*='size-'])]:size-5",
       },
     },
+    compoundVariants: [
+      // default + brand: borda em degradê (green-pea/600 para brand/filled).
+      {
+        variant: "default",
+        color: "brand",
+        className: [
+          "text-(--color-brand-foreground-on-filled)",
+          "[background:linear-gradient(var(--color-brand-filled),var(--color-brand-filled))_padding-box,linear-gradient(var(--color-green-pea-600),var(--color-brand-filled))_border-box]",
+          "hover:[background:linear-gradient(var(--color-brand-filled-hover),var(--color-brand-filled-hover))_padding-box,linear-gradient(var(--color-brand-filled-pressed),var(--color-brand-filled-pressed))_border-box]",
+          "active:[background:var(--color-brand-filled-pressed)]",
+          "focus-visible:[background:var(--color-brand-filled)]",
+        ],
+      },
+      {
+        variant: "default",
+        color: "danger",
+        className: [
+          "bg-(--color-feedback-danger-filled) border-(--color-feedback-danger-filled-hover) text-(--color-feedback-danger-foreground-on-filled)",
+          "hover:bg-(--color-feedback-danger-filled-hover)",
+          "active:bg-(--color-feedback-danger-filled-pressed)",
+        ],
+      },
+      {
+        variant: "outline",
+        color: "brand",
+        className: "text-(--color-control-foreground-default)",
+      },
+      {
+        variant: "outline",
+        color: "danger",
+        className: "text-(--color-feedback-danger-foreground-default)",
+      },
+      {
+        variant: "ghost",
+        color: "brand",
+        className:
+          "text-(--color-brand-foreground-default) hover:bg-(--color-brand-light) active:bg-(--color-brand-light-pressed)",
+      },
+      {
+        variant: "ghost",
+        color: "danger",
+        className:
+          "text-(--color-feedback-danger-foreground-default) hover:bg-(--color-background-subtle) active:bg-(--color-background-muted)",
+      },
+      // Mobile: alturas e paddings maiores, raio cheio.
+      { platform: "mobile", size: "default", className: "h-11 px-5 rounded-(--radius-full)" },
+      { platform: "mobile", size: "xs", className: "h-8 px-3 rounded-(--radius-full)" },
+      { platform: "mobile", size: "sm", className: "h-9 px-3 rounded-(--radius-full)" },
+      { platform: "mobile", size: "lg", className: "h-12 px-6 rounded-(--radius-full)" },
+      { platform: "mobile", size: "icon", className: "size-11 rounded-(--radius-full)" },
+      { platform: "mobile", size: "icon-xs", className: "size-8 rounded-(--radius-full)" },
+      { platform: "mobile", size: "icon-sm", className: "size-9 rounded-(--radius-full)" },
+      { platform: "mobile", size: "icon-lg", className: "size-12 rounded-(--radius-full)" },
+    ],
     defaultVariants: {
       variant: "default",
+      color: "brand",
+      platform: "desktop",
       size: "default",
     },
   }
@@ -127,27 +185,34 @@ function buttonVariants(props?: Parameters<typeof buttonVariantsBase>[0]) {
   return cn(buttonVariantsBase(props))
 }
 
+type ButtonProps = Omit<React.ComponentProps<"button">, "color"> &
+  VariantProps<typeof buttonVariantsBase> & {
+    asChild?: boolean
+  }
+
 function Button({
   className,
   variant,
+  color,
+  platform,
   size,
   asChild = false,
   ...props
-}: React.ComponentProps<"button"> &
-  VariantProps<typeof buttonVariantsBase> & {
-    asChild?: boolean
-  }) {
+}: ButtonProps) {
   const Comp = asChild ? Slot : "button"
 
   return (
     <Comp
       data-slot="button"
       data-variant={variant ?? "default"}
+      data-color={color ?? "brand"}
+      data-platform={platform ?? "desktop"}
       data-size={size ?? "default"}
-      className={cn(buttonVariants({ variant, size, className }))}
+      className={cn(buttonVariants({ variant, color, platform, size, className }))}
       {...props}
     />
   )
 }
 
 export { Button, buttonVariants }
+export type { ButtonProps }

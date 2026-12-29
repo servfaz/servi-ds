@@ -12,7 +12,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "./popover"
  * Launcher Item" do Figma ([SDS] Components, seção CUSTOM). Lista outros
  * sistemas (não módulos deste sistema) em grade de 3 colunas.
  * Item: logo de 40px e nome em Sans/xs/regular; hover em
- * palette/olive/light-hover; aplicação atual em brand/selected com o nome em
+ * palette/neutral/light-hover; aplicação atual em brand/selected com o nome em
  * Sans/xs/medium.
  * A lista de aplicações chega pela prop `apps`.
  */
@@ -76,7 +76,7 @@ function AppLauncher({
           title={label}
           data-slot="app-launcher-trigger"
           className={cn(
-            "text-(--color-foreground-default) hover:bg-(--color-palette-olive-light-hover) active:bg-(--color-palette-olive-light-pressed) data-[state=open]:bg-(--color-palette-olive-light-hover)",
+            "text-(--color-foreground-default) hover:bg-(--color-palette-neutral-light-hover) active:bg-(--color-palette-neutral-light-pressed) data-[state=open]:bg-(--color-palette-neutral-light-hover)",
             className
           )}
         >
@@ -105,7 +105,7 @@ function AppLauncher({
                     "flex flex-col items-center gap-2 rounded-(--radius-lg) px-2 py-1 text-center outline-none",
                     "typo-sans-xs-regular text-(--color-foreground-emphasis)",
                     "transition-[background-color,box-shadow] duration-150",
-                    "hover:bg-(--color-palette-olive-light-hover)",
+                    "hover:bg-(--color-palette-neutral-light-hover)",
                     "focus-visible:shadow-[inset_0_0_0_2px_var(--color-brand-border-focus)]",
                     "aria-[current=page]:bg-(--color-brand-selected) aria-[current=page]:typo-sans-xs-medium aria-[current=page]:hover:bg-(--color-brand-selected-hover)"
                   )}

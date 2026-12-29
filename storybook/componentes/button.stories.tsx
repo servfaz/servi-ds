@@ -3,15 +3,11 @@ import { expect, fn } from "storybook/test"
 import { ArrowRightIcon, PlusIcon } from "@phosphor-icons/react"
 import { Button, buttonVariants } from "@/registry/servfaz/button"
 
-const variants = [
-  "default",
-  "secondary",
-  "destructive",
-  "outline",
-  "light",
-  "ghost",
-  "link",
-] as const
+const variants = ["default", "outline", "ghost"] as const
+
+const colors = ["brand", "danger"] as const
+
+const platforms = ["desktop", "mobile"] as const
 
 const sizes = ["xs", "sm", "default", "lg"] as const
 
@@ -27,11 +23,15 @@ const meta = {
   args: {
     children: "Button",
     variant: "default",
+    color: "brand",
+    platform: "desktop",
     size: "default",
     disabled: false,
   },
   argTypes: {
     variant: { control: "select", options: variants },
+    color: { control: "inline-radio", options: colors },
+    platform: { control: "inline-radio", options: platforms },
     size: { control: "select", options: [...sizes, ...iconSizes] },
     asChild: { control: false },
   },
@@ -45,11 +45,35 @@ export const Playground: Story = {}
 
 export const Variantes: Story = {
   render: (args) => (
-    <div className="flex flex-wrap items-center gap-3">
-      {variants.map((variant) => (
-        <Button key={variant} {...args} variant={variant}>
-          {variant}
-        </Button>
+    <div className="flex flex-col gap-3">
+      {colors.map((color) => (
+        <div key={color} className="flex flex-wrap items-center gap-3">
+          {variants.map((variant) => (
+            <Button key={variant} {...args} color={color} variant={variant}>
+              {variant}
+            </Button>
+          ))}
+        </div>
+      ))}
+    </div>
+  ),
+}
+
+/** `platform="mobile"`: botão redondo e mais alto, para toque. */
+export const Plataformas: Story = {
+  render: (args) => (
+    <div className="flex flex-col gap-3">
+      {platforms.map((platform) => (
+        <div key={platform} className="flex flex-wrap items-center gap-3">
+          {sizes.map((size) => (
+            <Button key={size} {...args} platform={platform} size={size}>
+              {size}
+            </Button>
+          ))}
+          <Button {...args} platform={platform} size="icon" aria-label="Adicionar">
+            <PlusIcon />
+          </Button>
+        </div>
       ))}
     </div>
   ),
@@ -92,7 +116,7 @@ export const ComIcone: Story = {
         <PlusIcon />
         Novo pedido
       </Button>
-      <Button {...args} variant="secondary">
+      <Button {...args} variant="outline">
         Continuar
         <ArrowRightIcon />
       </Button>
@@ -166,8 +190,8 @@ export const ForaDoButton: Story = {
       <a href="#pedidos" className={buttonVariants({ variant: "outline" })}>
         outline
       </a>
-      <a href="#pedidos" className={buttonVariants({ variant: "light" })}>
-        light
+      <a href="#pedidos" className={buttonVariants({ variant: "ghost" })}>
+        ghost
       </a>
     </div>
   ),

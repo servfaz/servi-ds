@@ -126,7 +126,7 @@ function SelectItem({
       className={cn(
         "relative flex w-full cursor-default items-center gap-2 rounded-(--radius-md) py-1.5 pr-8 pl-2 outline-hidden select-none",
         "typo-sans-sm-regular text-(--color-foreground-emphasis)",
-        "focus:bg-(--color-palette-olive-light)",
+        "focus:bg-(--color-palette-neutral-light)",
         "data-[disabled]:pointer-events-none data-[disabled]:text-(--color-foreground-subtle)",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-(--color-foreground-muted)",
         "*:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",

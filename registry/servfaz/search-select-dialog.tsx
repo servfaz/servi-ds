@@ -202,7 +202,7 @@ function SearchSelectDialog<T extends SearchSelectItem>({
                     }}
                     className={cn(
                       "flex items-center gap-3 border-b border-(--color-border-muted) px-6 py-3 last:border-b-0",
-                      locked ? "cursor-default" : "cursor-pointer hover:bg-(--color-palette-olive-light)",
+                      locked ? "cursor-default" : "cursor-pointer hover:bg-(--color-palette-neutral-light)",
                       isSelected && "bg-(--color-brand-light)",
                       present && "opacity-60"
                     )}

@@ -67,8 +67,8 @@ const navigationMenuTriggerStyle = cva([
   "group inline-flex h-9 w-max items-center justify-center rounded-(--radius-lg) px-3 py-2 outline-none",
   "typo-sans-sm-medium text-(--color-foreground-emphasis) bg-(--color-background-default)",
   "transition-[color,background-color,box-shadow] duration-150",
-  "hover:bg-(--color-palette-olive-light) focus:bg-(--color-palette-olive-light)",
-  "data-[state=open]:bg-(--color-palette-olive-light) data-[active=true]:bg-(--color-brand-selected) data-[active=true]:text-(--color-brand-foreground-emphasis)",
+  "hover:bg-(--color-palette-neutral-light) focus:bg-(--color-palette-neutral-light)",
+  "data-[state=open]:bg-(--color-palette-neutral-light) data-[active=true]:bg-(--color-brand-selected) data-[active=true]:text-(--color-brand-foreground-emphasis)",
   "focus-visible:shadow-[inset_0_0_0_2px_var(--color-brand-border-focus)]",
   "disabled:pointer-events-none disabled:text-(--color-foreground-subtle)",
 ])
@@ -142,7 +142,7 @@ function NavigationMenuLink({
       className={cn(
         "flex flex-col gap-1 rounded-(--radius-md) p-2 outline-none transition-[color,background-color,box-shadow] duration-150",
         "typo-sans-sm-regular text-(--color-foreground-emphasis)",
-        "hover:bg-(--color-palette-olive-light) focus:bg-(--color-palette-olive-light)",
+        "hover:bg-(--color-palette-neutral-light) focus:bg-(--color-palette-neutral-light)",
         "data-[active=true]:bg-(--color-brand-selected)",
         "focus-visible:shadow-[inset_0_0_0_2px_var(--color-brand-border-focus)]",
         "[&_svg:not([class*='size-'])]:size-4 [&_svg]:text-(--color-foreground-muted)",

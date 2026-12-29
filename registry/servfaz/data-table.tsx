@@ -152,7 +152,7 @@ function DataTableColumnHeader<TData, TValue>({
       className={cn(
         "-mx-1.5 inline-flex h-7 items-center gap-1 rounded-(--radius-md) px-1.5 outline-none",
         "transition-[color,background-color,box-shadow] duration-150",
-        "hover:bg-(--color-palette-olive-light) hover:text-(--color-foreground-default)",
+        "hover:bg-(--color-palette-neutral-light) hover:text-(--color-foreground-default)",
         sorted && "text-(--color-foreground-emphasis)",
         insetFocus,
         className
@@ -277,7 +277,7 @@ function DataTableFilters<TData>({
                   return (
                     <div
                       key={option.value}
-                      className="flex items-center gap-2 rounded-(--radius-md) px-2 py-1.5 transition-colors duration-150 hover:bg-(--color-palette-olive-light)"
+                      className="flex items-center gap-2 rounded-(--radius-md) px-2 py-1.5 transition-colors duration-150 hover:bg-(--color-palette-neutral-light)"
                     >
                       <Checkbox
                         id={id}
@@ -412,7 +412,7 @@ function expandColumn<TData>(): ColumnDef<TData> {
             aria-label={row.getIsExpanded() ? "Recolher linha" : "Expandir linha"}
             aria-expanded={row.getIsExpanded()}
             onClick={row.getToggleExpandedHandler()}
-            className="text-(--color-foreground-muted) hover:bg-(--color-palette-olive-light) active:bg-(--color-palette-olive-light-pressed)"
+            className="text-(--color-foreground-muted) hover:bg-(--color-palette-neutral-light) active:bg-(--color-palette-neutral-light-pressed)"
           >
             <CaretDownIcon
               aria-hidden

@@ -91,7 +91,7 @@ function LimitMeter({
       className={cn("relative w-full", isMini ? "h-1.5" : "h-3")}
     >
       <div className="absolute inset-0 flex overflow-hidden rounded-full bg-(--color-background-muted)">
-        <div className="h-full bg-(--color-palette-olive-light-pressed)" style={{ width: pct(used, scale) }} />
+        <div className="h-full bg-(--color-palette-neutral-light-pressed)" style={{ width: pct(used, scale) }} />
         <div className="h-full bg-(--color-brand-filled)" style={{ width: pct(current, scale) }} />
       </div>
       {excess > 0 ? (
@@ -148,7 +148,7 @@ function LimitMeter({
   }
 
   const rows: { key: string; label: string; value: number; swatch?: string; warning?: boolean }[] = [
-    { key: "used", label: labels.used, value: used, swatch: "bg-(--color-palette-olive-light-pressed)" },
+    { key: "used", label: labels.used, value: used, swatch: "bg-(--color-palette-neutral-light-pressed)" },
     { key: "current", label: labels.current, value: current, swatch: "bg-(--color-brand-filled)" },
   ]
   if (excess > 0) {

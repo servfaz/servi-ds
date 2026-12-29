@@ -131,7 +131,7 @@ function AppPanelLayout({
                 size="icon-sm"
                 aria-label={closeLabel}
                 title={closeLabel}
-                className="text-(--color-foreground-muted) hover:bg-(--color-palette-olive-light-hover) hover:text-(--color-foreground-default) active:bg-(--color-palette-olive-light-pressed)"
+                className="text-(--color-foreground-muted) hover:bg-(--color-palette-neutral-light-hover) hover:text-(--color-foreground-default) active:bg-(--color-palette-neutral-light-pressed)"
                 onClick={() => changePanel(null)}
               >
                 <XIcon />
@@ -160,7 +160,7 @@ function AppPanelLayout({
                     aria-label={item.title}
                     aria-pressed={isOpen}
                     disabled={item.disabled}
-                    className="text-(--color-foreground-muted) hover:bg-(--color-palette-olive-light-hover) hover:text-(--color-foreground-default) active:bg-(--color-palette-olive-light-pressed) aria-pressed:text-(--color-foreground-emphasis)"
+                    className="text-(--color-foreground-muted) hover:bg-(--color-palette-neutral-light-hover) hover:text-(--color-foreground-default) active:bg-(--color-palette-neutral-light-pressed) aria-pressed:text-(--color-foreground-emphasis)"
                     onClick={() => changePanel(isOpen ? null : item.id)}
                   >
                     <PanelIcon weight={isOpen ? "fill" : "light"} />

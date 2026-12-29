@@ -43,7 +43,7 @@ function PaginationLink({ className, isActive, size = "icon", ...props }: Pagina
       data-active={isActive}
       className={cn(
         buttonVariants({ variant: isActive ? "outline" : "ghost", size }),
-        !isActive && "text-(--color-foreground-default) hover:bg-(--color-palette-olive-light) hover:text-(--color-foreground-emphasis) active:bg-(--color-palette-olive-light-pressed)",
+        !isActive && "text-(--color-foreground-default) hover:bg-(--color-palette-neutral-light) hover:text-(--color-foreground-emphasis) active:bg-(--color-palette-neutral-light-pressed)",
         isActive && "typo-sans-sm-semibold",
         size === "icon" && "typo-sans-sm-medium",
         className

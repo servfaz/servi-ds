@@ -83,7 +83,7 @@ function DialogContent({
         {showCloseButton ? (
           <DialogPrimitive.Close
             data-slot="dialog-close"
-            className="absolute top-4 right-4 flex size-6 items-center justify-center rounded-(--radius-md) text-(--color-foreground-muted) transition-colors outline-none hover:bg-(--color-palette-olive-light-hover) hover:text-(--color-foreground-default) focus-visible:shadow-[inset_0_0_0_2px_var(--color-brand-border-focus)] disabled:pointer-events-none [&_svg]:size-4"
+            className="absolute top-4 right-4 flex size-6 items-center justify-center rounded-(--radius-md) text-(--color-foreground-muted) transition-colors outline-none hover:bg-(--color-palette-neutral-light-hover) hover:text-(--color-foreground-default) focus-visible:shadow-[inset_0_0_0_2px_var(--color-brand-border-focus)] disabled:pointer-events-none [&_svg]:size-4"
           >
             <XIcon />
             <span className="sr-only">Fechar</span>

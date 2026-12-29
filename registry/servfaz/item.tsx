@@ -25,7 +25,7 @@ const itemVariants = cva(
     "font-(family-name:--typography-font-sans) typo-sans-sm-regular text-(--color-foreground-emphasis)",
     "transition-[color,background-color,box-shadow] duration-100",
     "focus-visible:shadow-[0_0_0_1px_var(--color-brand-border-focus),0_0_0_4px_var(--color-brand-light-pressed)]",
-    "[a]:transition-colors [a]:hover:bg-(--color-palette-olive-light)",
+    "[a]:transition-colors [a]:hover:bg-(--color-palette-neutral-light)",
   ],
   {
     variants: {

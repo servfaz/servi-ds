@@ -148,11 +148,11 @@
   --popover-foreground: var(--color-foreground-emphasis);
   --primary: var(--color-brand-filled);
   --primary-foreground: var(--color-brand-foreground-on-filled);
-  --secondary: var(--color-palette-olive-subtle);
+  --secondary: var(--color-palette-neutral-subtle);
   --secondary-foreground: var(--color-foreground-emphasis);
   --muted: var(--color-background-muted);
   --muted-foreground: var(--color-foreground-muted);
-  --accent: var(--color-palette-olive-light-hover);
+  --accent: var(--color-palette-neutral-light-hover);
   --accent-foreground: var(--color-foreground-emphasis);
   --destructive: var(--color-feedback-danger-filled);
   --border: var(--color-border-default);

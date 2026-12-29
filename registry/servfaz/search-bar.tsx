@@ -181,7 +181,7 @@ function SearchBar({
           ? "cursor-not-allowed border-(--color-border-muted) bg-(--color-background-muted)"
           : cn(
               "border-(--color-border-default) bg-(--color-background-default)",
-              "hover:not-focus-within:border-(--color-border-strong) hover:not-focus-within:bg-(--color-palette-olive-light-hover)",
+              "hover:not-focus-within:border-(--color-border-strong) hover:not-focus-within:bg-(--color-palette-neutral-light-hover)",
               "focus-within:border-(--color-brand-border-focus)"
             ),
         className
@@ -270,7 +270,7 @@ function SearchBar({
           size="icon-xs"
           aria-label="Limpar busca"
           data-slot="search-bar-clear"
-          className="text-(--color-foreground-muted) hover:bg-(--color-palette-olive-light-hover) active:bg-(--color-palette-olive-light-pressed)"
+          className="text-(--color-foreground-muted) hover:bg-(--color-palette-neutral-light-hover) active:bg-(--color-palette-neutral-light-pressed)"
           onClick={handleClear}
         >
           <XIcon aria-hidden />
