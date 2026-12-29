@@ -51,6 +51,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: ${{ matrix.consumer.repo }}
+          # Sem "branch" no cadastro, usa a branch padrão. A PR abre contra a mesma branch.
+          ref: ${{ matrix.consumer.branch }}
           token: ${{ steps.app-token.outputs.token }}
       - uses: actions/setup-node@v4
         with:
@@ -115,6 +117,8 @@ jobs:
           branch: chore/update-servfaz-ds
           delete-branch: true
 
+  # Campo opcional só do GitHub: "branch" (branch que recebe a PR; padrão: a branch
+  # padrão do repositório).
   # Consumidores no GitLab: { "repo": "grupo/projeto", "platform": "gitlab" }.
   # Campos opcionais: "host" (padrão gitlab.com), "token_secret"
   # (nome do secret com o token daquele projeto; padrão SERVFAZ_DS_GITLAB_TOKEN)
