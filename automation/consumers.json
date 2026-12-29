@@ -1,5 +1,5 @@
 [
-  { "repo": "servfaz/servauth_frontend" },
+  { "repo": "servfaz/servauth_frontend", "branch": "dev" },
   { "repo": "servfaz/central_dados_front" },
   { "repo": "pi-gov-tech/servlog/servlog-frontend", "platform": "gitlab" }
 ]
