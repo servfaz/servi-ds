@@ -1,6 +1,5 @@
 [
-  { "repo": "servfaz/faturamento_front-pr-teste" },
-  { "repo": "servfaz/sgs_auth_front-test" },
-  { "repo": "pi-gov-tech/servlog/servlog-frontend", "platform": "gitlab" },
-  { "repo": "milenarduarte/servi-ds-teste", "platform": "gitlab", "blocos": ["app-shell-exemplo"] }
+  { "repo": "servfaz/servauth_frontend" },
+  { "repo": "servfaz/central_dados_front" },
+  { "repo": "pi-gov-tech/servlog/servlog-frontend", "platform": "gitlab" }
 ]
