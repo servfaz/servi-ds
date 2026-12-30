@@ -11,6 +11,9 @@ import { cn } from "@/lib/utils"
  * Cores vêm da camada Semantic, tipografia dos estilos de texto (typo-*),
  * espaçamentos e raios das escalas Global/Tailwind.
  *
+ * Ícones: 16px nos botões com texto (12px no xs). Nos botões só de ícone,
+ * 20px em icon e icon-lg, 16px em icon-xs e icon-sm.
+ *
  * platform="mobile": botão redondo (radius/full) e mais alto (44px no
  * default), para toque.
  *
@@ -106,11 +109,11 @@ const buttonVariantsBase = cva(
         xs: "h-6 gap-1 rounded-(--radius-md) px-2 typo-sans-xs-semibold [&_svg:not([class*='size-'])]:size-3",
         sm: "h-8 gap-2 rounded-(--radius-lg) px-2 typo-sans-sm-semibold [&_svg:not([class*='size-'])]:size-4",
         lg: "h-10 gap-2 rounded-(--radius-lg) px-4 typo-sans-md-semibold [&_svg:not([class*='size-'])]:size-4",
-        icon: "size-9 rounded-(--radius-lg) [&_svg:not([class*='size-'])]:size-4",
+        icon: "size-9 rounded-(--radius-lg) [&_svg:not([class*='size-'])]:size-5",
         "icon-xs":
-          "size-6 rounded-(--radius-md) [&_svg:not([class*='size-'])]:size-3",
+          "size-6 rounded-(--radius-md) [&_svg:not([class*='size-'])]:size-4",
         "icon-sm":
-          "size-8 rounded-(--radius-lg) [&_svg:not([class*='size-'])]:size-3.5",
+          "size-8 rounded-(--radius-lg) [&_svg:not([class*='size-'])]:size-4",
         "icon-lg":
           "size-10 rounded-(--radius-lg) [&_svg:not([class*='size-'])]:size-5",
       },

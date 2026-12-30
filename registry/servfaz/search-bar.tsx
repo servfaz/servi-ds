@@ -14,8 +14,15 @@ import { Button } from "./button"
  * atalho dá lugar ao botão de limpar.
  * O botão "Chat com GAIA" fica fora da barra, no App Header.
  *
- * Valor sem variável no Figma (pendente): raio de 10px da caixa. Aqui usa
- * radius/lg (8px) até a variável existir.
+ * Medidas do Figma: 40px de altura e 320px de largura no App Header (aqui a
+ * caixa ocupa a largura do contêiner). Padding 10px à esquerda e 6px à
+ * direita, ícone de 20px e gap de 8px entre a área do texto e o atalho.
+ * Borda control/outline-hover, hover em control/subtle-hover e foco em
+ * brand/border-focus.
+ *
+ * Diferenças internas do Figma que o código unifica: o placeholder é semibold
+ * no default e medium no hover e no typing (aqui medium nos três), e o atalho
+ * tem 22px de altura no default e 24px nos outros estados (aqui 24px).
  */
 
 type SearchBarProps = Omit<
@@ -175,92 +182,94 @@ function SearchBar({
       data-disabled={disabled ? true : undefined}
       data-filled={filled}
       className={cn(
-        "flex h-10 w-full items-center gap-2 rounded-(--radius-lg) border pr-1.5 pl-3",
+        "flex h-10 w-full items-center gap-2 rounded-(--radius-lg) border py-0.5 pr-1.5 pl-2.5",
         "transition-[border-color,background-color] duration-150",
         disabled
           ? "cursor-not-allowed border-(--color-border-muted) bg-(--color-background-muted)"
           : cn(
-              "border-(--color-border-default) bg-(--color-background-default)",
-              "hover:not-focus-within:border-(--color-border-strong) hover:not-focus-within:bg-(--color-palette-neutral-light-hover)",
+              "border-(--color-control-outline-hover) bg-(--color-background-default)",
+              "hover:not-focus-within:bg-(--color-control-subtle-hover)",
               "focus-within:border-(--color-brand-border-focus)"
             ),
         className
       )}
     >
-      <span
-        data-slot="search-bar-icon"
-        className={cn(
-          "flex shrink-0 items-center [&_svg]:size-4",
-          disabled
-            ? "text-(--color-foreground-subtle)"
-            : "text-(--color-foreground-muted)"
-        )}
-      >
-        <MagnifyingGlassIcon aria-hidden weight="light" />
-      </span>
-
-      <div data-slot="search-bar-field" className="relative h-5 min-w-0 flex-1">
-        <input
-          ref={setRefs}
-          type="search"
-          data-slot="search-bar-input"
-          enterKeyHint="search"
-          autoComplete="off"
-          disabled={disabled}
-          value={value}
-          defaultValue={defaultValue}
-          aria-label={ariaLabel ?? currentPlaceholder}
-          aria-keyshortcuts={shortcutKey ? `Control+${shortcutKey.toUpperCase()}` : undefined}
-          onChange={(event) => {
-            setFilledUncontrolled(event.currentTarget.value.length > 0)
-            onChange?.(event)
-          }}
-          onKeyDown={(event) => {
-            if (event.key === "Enter") onSearch?.(event.currentTarget.value)
-            if (event.key === "Escape" && filled) handleClear()
-            onKeyDown?.(event)
-          }}
-          onFocus={(event) => {
-            setFocused(true)
-            onFocus?.(event)
-          }}
-          onBlur={(event) => {
-            setFocused(false)
-            onBlur?.(event)
-          }}
+      <div className="flex min-w-0 flex-1 items-center gap-1.5">
+        <span
+          data-slot="search-bar-icon"
           className={cn(
-            "absolute inset-0 size-full bg-transparent p-0 outline-none",
-            "typo-sans-sm-medium text-(--color-foreground-emphasis) caret-(--color-foreground-emphasis)",
-            "disabled:cursor-not-allowed disabled:text-(--color-foreground-subtle)",
-            "[&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none",
-            inputClassName
+            "flex shrink-0 items-center [&_svg]:size-5",
+            disabled
+              ? "text-(--color-foreground-subtle)"
+              : "text-(--color-foreground-muted)"
           )}
-          {...props}
-        />
-        {!filled ? (
-          <span
-            key={index}
-            ref={placeholderRef}
-            aria-hidden
-            data-slot="search-bar-placeholder"
+        >
+          <MagnifyingGlassIcon aria-hidden weight="light" />
+        </span>
+
+        <div data-slot="search-bar-field" className="relative h-5 min-w-0 flex-1">
+          <input
+            ref={setRefs}
+            type="search"
+            data-slot="search-bar-input"
+            enterKeyHint="search"
+            autoComplete="off"
+            disabled={disabled}
+            value={value}
+            defaultValue={defaultValue}
+            aria-label={ariaLabel ?? currentPlaceholder}
+            aria-keyshortcuts={shortcutKey ? `Control+${shortcutKey.toUpperCase()}` : undefined}
+            onChange={(event) => {
+              setFilledUncontrolled(event.currentTarget.value.length > 0)
+              onChange?.(event)
+            }}
+            onKeyDown={(event) => {
+              if (event.key === "Enter") onSearch?.(event.currentTarget.value)
+              if (event.key === "Escape" && filled) handleClear()
+              onKeyDown?.(event)
+            }}
+            onFocus={(event) => {
+              setFocused(true)
+              onFocus?.(event)
+            }}
+            onBlur={(event) => {
+              setFocused(false)
+              onBlur?.(event)
+            }}
             className={cn(
-              "pointer-events-none absolute inset-0 truncate typo-sans-sm-medium",
-              animated
-                ? "bg-clip-text text-transparent"
-                : "text-(--color-foreground-subtle)"
+              "absolute inset-0 size-full bg-transparent p-0 outline-none",
+              "typo-sans-sm-medium text-(--color-foreground-emphasis) caret-(--color-foreground-emphasis)",
+              "disabled:cursor-not-allowed disabled:text-(--color-foreground-subtle)",
+              "[&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none",
+              inputClassName
             )}
-            style={
-              animated
-                ? {
-                    backgroundImage: `linear-gradient(90deg, ${placeholderGradient})`,
-                    backgroundSize: "200% 100%",
-                  }
-                : undefined
-            }
-          >
-            {currentPlaceholder}
-          </span>
-        ) : null}
+            {...props}
+          />
+          {!filled ? (
+            <span
+              key={index}
+              ref={placeholderRef}
+              aria-hidden
+              data-slot="search-bar-placeholder"
+              className={cn(
+                "pointer-events-none absolute inset-0 truncate typo-sans-sm-medium",
+                animated
+                  ? "bg-clip-text text-transparent"
+                  : "text-(--color-foreground-subtle)"
+              )}
+              style={
+                animated
+                  ? {
+                      backgroundImage: `linear-gradient(90deg, ${placeholderGradient})`,
+                      backgroundSize: "200% 100%",
+                    }
+                  : undefined
+              }
+            >
+              {currentPlaceholder}
+            </span>
+          ) : null}
+        </div>
       </div>
 
       {filled && !disabled ? (
@@ -278,7 +287,7 @@ function SearchBar({
       ) : shortcutKey ? (
         <kbd
           data-slot="search-bar-shortcut"
-          className="flex h-6 shrink-0 items-center gap-1 rounded-(--radius-md) bg-(--color-background-muted) px-2 typo-sans-xs-semibold text-(--color-foreground-subtle)"
+          className="flex h-6 shrink-0 items-center gap-1 rounded-(--radius-sm) bg-(--color-background-muted) px-2 typo-sans-xs-semibold text-(--color-foreground-subtle)"
         >
           {shortcutLabel}
         </kbd>

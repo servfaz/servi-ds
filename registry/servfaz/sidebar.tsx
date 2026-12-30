@@ -527,13 +527,13 @@ function SidebarMenuItem({ className, ...props }: React.ComponentProps<"li">) {
 
 const sidebarMenuButtonVariants = cva(
   [
-    "peer/menu-button flex w-full items-center gap-2 overflow-hidden rounded-(--radius-lg) px-2 py-1.5 text-left typo-sans-sm-regular text-(--color-foreground-default)",
+    "peer/menu-button flex w-full items-center gap-2 overflow-hidden rounded-(--radius-lg) px-2 py-1.5 text-left typo-sans-sm-medium text-(--color-foreground-default)",
     "transition-[width,height,padding,background-color,box-shadow,color] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-10! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-2!",
-    "hover:bg-(--color-brand-light-hover) active:bg-(--color-brand-light-pressed) active:text-(--color-brand-foreground-emphasis) active:[&>svg]:text-(--color-brand-foreground-emphasis)",
+    "hover:bg-(--color-background-default) active:bg-(--color-brand-light-pressed) active:text-(--color-brand-foreground-emphasis) active:[&>svg]:text-(--color-brand-foreground-emphasis)",
     insetFocus,
     "disabled:pointer-events-none disabled:text-(--color-foreground-subtle) disabled:[&>svg]:text-(--color-foreground-subtle) aria-disabled:pointer-events-none aria-disabled:text-(--color-foreground-subtle) aria-disabled:[&>svg]:text-(--color-foreground-subtle)",
-    "data-[active=true]:bg-(--color-background-default) data-[active=true]:hover:bg-(--color-background-default) data-[active=true]:typo-sans-sm-medium data-[active=true]:text-(--color-brand-foreground-emphasis) data-[active=true]:shadow-[inset_0_0_0_1px_var(--color-border-default),0_1px_2px_0_rgb(0_0_0/0.05)] data-[active=true]:[&>svg]:text-(--color-brand-foreground-default)",
-    "data-[state=open]:hover:bg-(--color-brand-light-hover)",
+    "data-[active=true]:bg-(--color-palette-neutral-light) data-[active=true]:hover:bg-(--color-palette-neutral-light) data-[active=true]:text-(--color-foreground-emphasis) data-[active=true]:[&>svg]:text-(--color-brand-foreground-default)",
+    "data-[state=open]:hover:bg-(--color-background-default)",
     "[&>span:last-child]:truncate [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-(--color-foreground-default)",
   ],
   {
