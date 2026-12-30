@@ -54,3 +54,6 @@ debug-storybook.log
 ds-bundle/
 .design-sync/pkg/types/
 .design-sync/*.out
+
+# registry gerado pelo shadcn build (a Vercel gera no deploy)
+/public/r/
