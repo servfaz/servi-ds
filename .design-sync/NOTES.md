@@ -30,12 +30,19 @@ Notas para a próxima sincronização com o Claude Design. Cada item: sintoma ->
 - Sync de 03/12/2026 (13 componentes da Solicitação de material e 18 alterados): todos bateram com as previews geradas, sem preview própria. As únicas diferenças foram nas stories "Teste: ...", avaliadas como `close`.
 - Fora o ChartContainer, nenhum componente das ondas precisou de preview própria (`.design-sync/previews/` vazio): as previews geradas a partir das stories bateram com o Storybook.
 
+- [GENERAL] Com a máquina carregada (Figma, Adobe), a captura completa leva cerca de 20 min e páginas pesadas voltam `sb-error` ou `unpaired` por tempo esgotado. Em 30/12/2026 foi assim com Item, Spinner, Table, TableGroup e Toaster: rodar o `compare.mjs` só com esses nomes resolveu. Recapturar antes de mexer em `skip` ou `titleMap`.
+- Sync de 30/12/2026 (Servi Icons, escala neutral, Link e Profile novos): os 77 componentes foram reavaliados. Diferenças só de enquadramento e nas stories "Teste: ...".
+
 ## Avisos já avaliados
 
 - `! preview decorator bundle failed: Could not resolve "tailwindcss"`: o `.storybook/preview.tsx` importa o CSS global com `@import "tailwindcss"`. O único decorator é a troca de tema por classe, e o padrão é claro, então as previews não precisam dele. O CSS chega pelo `[CSS_FROM_STORYBOOK]`.
 - `[TOKENS_MISSING]` com `--button-container-*`, `--button-content-*`, `--button-border-*`: vêm de classes antigas que o Tailwind ainda gera ao varrer o repositório. Nenhum componente atual usa esses tokens.
 - `[FONT_REMOTE]` Figtree, Geist Mono e Libre Baskerville: vêm do Google Fonts por `@import` remoto.
-- `[RENDER_THIN]` em AlertDialog, AppLauncher, ContextMenu, Sheet e Toaster: as stories mostram só o gatilho fechado, então as variantes ficam iguais no card.
+- `[RENDER_THIN]` em AlertDialog, AppLauncher, ContextMenu, SearchSelectDialog, Sheet e Toaster: as stories mostram só o gatilho fechado, então as variantes ficam iguais no card.
+
+- `[TITLE_UNMAPPED] Login`: é um bloco (`registry:block`), não um componente exportado. Fica fora do artefato por definição.
+- `[PORTAL?] ChartContainer`: falso positivo da preview própria; as stories cabem na célula.
+- `[THEME_SKIPPED]` nas classes `[--badge-light:...]`: variáveis locais do Badge, não são temas.
 
 ## Destino
 
@@ -44,7 +51,7 @@ Notas para a próxima sincronização com o Claude Design. Cada item: sintoma ->
 
 ## Antes de cada build
 
-- [GENERAL] Depois de copiar os scripts para `.ds-sync/`: rodar `.design-sync/otimizar-build.sh` (modo produção e minificado) e reaplicar a correção do `noscript` no `compare.mjs`. Os dois vivem só na cópia local.
+- [GENERAL] Depois de copiar os scripts para `.ds-sync/`: rodar `.design-sync/otimizar-build.sh` (modo produção, minificado, a correção do `noscript` no `compare.mjs` e a espera pela montagem no `package-validate.mjs`, que dava `[RENDER] root empty` falso, em componentes diferentes a cada rodada, com a máquina sem memória). Os ajustes vivem só na cópia local. Em 30/12/2026 o script foi recriado aqui, em versão que roda no macOS: antes só existia na branch `feat/claude-design`.
 - [GENERAL] O `tsc` do `buildCmd` precisa terminar sem erro: com erro de declaração ele não regrava o `.d.ts` daquele arquivo, e a API publicada fica velha sem aviso. Em 03/12/2026 o `toast` do Sonner (export sem tipo nomeável) deixou o `sonner.d.ts` desatualizado. -> Tipo explícito em `const toast` no `registry/servfaz/sonner.tsx`.
 
 ## Re-sync risks
@@ -52,6 +59,6 @@ Notas para a próxima sincronização com o Claude Design. Cada item: sintoma ->
 - A lista de ícones em `icons.ts` é curada: ícone novo em componente ou story precisa ser acrescentado à mão.
 - `index.ts` do pacote sintético lista os arquivos do registry: componente novo precisa de uma linha nova.
 - `tsconfig.paths.json` duplica os aliases do `tsconfig.json` da raiz.
-- A correção do `noscript` no `compare.mjs` vive só na cópia local em `.ds-sync/`. Depois de copiar os scripts de novo, reaplicar, senão o InputOTP volta a dar `sb-error` falso.
+- A correção do `noscript` no `compare.mjs` vem do `otimizar-build.sh`. Sem ele, o InputOTP volta a dar `sb-error` falso.
 - O teto de 6 stories por componente deixou sem avaliação a 7ª story de SearchBar e Field, e as últimas de Button (10), AppShell (8) e DataTable (9).
 - O `sb-reference` precisa ser recompilado junto com qualquer mudança em componente ou story (`buildCmd`).
