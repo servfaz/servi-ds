@@ -19,8 +19,7 @@
  * Referências:
  * - Global::color/x/n vira var(--color-x-n), de tokens-primitives.css.
  * - Tailwind::color/x/n vira var(--color-x-n), do tema padrão do Tailwind v4.
- *   A exceção é a escala "gray", com valores próprios definidos em
- *   tokens-primitives.css. palette/neutral aponta para essa escala.
+ *   A escala neutra é a "neutral" do Tailwind. palette/neutral aponta para ela.
  * - Cor com opacidade (tratamento light, background/overlay) vira
  *   color-mix(in srgb, cor var(--opacity-n), transparent), referenciando o
  *   token de opacidade da Global, nunca uma porcentagem solta.
@@ -35,33 +34,33 @@
 
   /* Background */
   --color-background-default: var(--color-white);
-  --color-background-subtle: var(--color-gray-50);
-  --color-background-muted: var(--color-gray-100);
-  --color-background-inverse: var(--color-gray-950);
-  --color-background-overlay: color-mix(in srgb, var(--color-gray-950) var(--opacity-8), transparent);
+  --color-background-subtle: var(--color-neutral-50);
+  --color-background-muted: var(--color-neutral-100);
+  --color-background-inverse: var(--color-neutral-950);
+  --color-background-overlay: color-mix(in srgb, var(--color-neutral-950) var(--opacity-8), transparent);
 
   /* Foreground */
-  --color-foreground-emphasis: var(--color-gray-950);
-  --color-foreground-default: var(--color-gray-600);
-  --color-foreground-muted: var(--color-gray-500);
-  --color-foreground-subtle: var(--color-gray-400);
+  --color-foreground-emphasis: var(--color-neutral-950);
+  --color-foreground-default: var(--color-neutral-600);
+  --color-foreground-muted: var(--color-neutral-500);
+  --color-foreground-subtle: var(--color-neutral-400);
   --color-foreground-inverse: var(--color-white);
 
   /* Border */
-  --color-border-default: var(--color-gray-300);
-  --color-border-muted: var(--color-gray-200);
-  --color-border-strong: var(--color-gray-500);
-  --color-border-focus: var(--color-gray-700);
+  --color-border-default: var(--color-neutral-300);
+  --color-border-muted: var(--color-neutral-200);
+  --color-border-strong: var(--color-neutral-500);
+  --color-border-focus: var(--color-neutral-700);
 
   /* Control (fundo, borda e texto de controles neutros, como o Button outline) */
   --color-control-subtle: var(--color-white);
-  --color-control-subtle-hover: var(--color-gray-50);
-  --color-control-subtle-pressed: var(--color-gray-100);
-  --color-control-outline: var(--color-gray-200);
-  --color-control-outline-hover: var(--color-gray-300);
-  --color-control-outline-pressed: var(--color-gray-300);
-  --color-control-foreground-default: var(--color-gray-800);
-  --color-control-foreground-muted: var(--color-gray-600);
+  --color-control-subtle-hover: var(--color-neutral-50);
+  --color-control-subtle-pressed: var(--color-neutral-100);
+  --color-control-outline: var(--color-neutral-200);
+  --color-control-outline-hover: var(--color-neutral-300);
+  --color-control-outline-pressed: var(--color-neutral-300);
+  --color-control-foreground-default: var(--color-neutral-800);
+  --color-control-foreground-muted: var(--color-neutral-600);
 
   /* Brand */
   --color-brand-filled: var(--color-green-pea-700);
@@ -549,56 +548,56 @@
   --color-palette-rose-foreground-on-filled: var(--color-white);
 
   /* Palette / neutral */
-  --color-palette-neutral-filled: var(--color-gray-500);
-  --color-palette-neutral-filled-hover: var(--color-gray-600);
-  --color-palette-neutral-filled-pressed: var(--color-gray-400);
-  --color-palette-neutral-subtle: var(--color-gray-100);
-  --color-palette-neutral-subtle-hover: var(--color-gray-200);
-  --color-palette-neutral-subtle-pressed: var(--color-gray-50);
-  --color-palette-neutral-light: color-mix(in srgb, var(--color-gray-500) var(--opacity-4), transparent);
-  --color-palette-neutral-light-hover: color-mix(in srgb, var(--color-gray-500) var(--opacity-5), transparent);
-  --color-palette-neutral-light-pressed: color-mix(in srgb, var(--color-gray-500) var(--opacity-6), transparent);
-  --color-palette-neutral-outline: var(--color-gray-500);
-  --color-palette-neutral-outline-hover: var(--color-gray-600);
-  --color-palette-neutral-outline-pressed: var(--color-gray-400);
-  --color-palette-neutral-border: var(--color-gray-200);
-  --color-palette-neutral-border-focus: var(--color-gray-500);
-  --color-palette-neutral-foreground-emphasis: var(--color-gray-900);
-  --color-palette-neutral-foreground-default: var(--color-gray-600);
-  --color-palette-neutral-foreground-muted: var(--color-gray-500);
-  --color-palette-neutral-foreground-subtle: var(--color-gray-400);
+  --color-palette-neutral-filled: var(--color-neutral-500);
+  --color-palette-neutral-filled-hover: var(--color-neutral-600);
+  --color-palette-neutral-filled-pressed: var(--color-neutral-400);
+  --color-palette-neutral-subtle: var(--color-neutral-100);
+  --color-palette-neutral-subtle-hover: var(--color-neutral-200);
+  --color-palette-neutral-subtle-pressed: var(--color-neutral-50);
+  --color-palette-neutral-light: color-mix(in srgb, var(--color-neutral-500) var(--opacity-4), transparent);
+  --color-palette-neutral-light-hover: color-mix(in srgb, var(--color-neutral-500) var(--opacity-5), transparent);
+  --color-palette-neutral-light-pressed: color-mix(in srgb, var(--color-neutral-500) var(--opacity-6), transparent);
+  --color-palette-neutral-outline: var(--color-neutral-500);
+  --color-palette-neutral-outline-hover: var(--color-neutral-600);
+  --color-palette-neutral-outline-pressed: var(--color-neutral-400);
+  --color-palette-neutral-border: var(--color-neutral-200);
+  --color-palette-neutral-border-focus: var(--color-neutral-500);
+  --color-palette-neutral-foreground-emphasis: var(--color-neutral-900);
+  --color-palette-neutral-foreground-default: var(--color-neutral-600);
+  --color-palette-neutral-foreground-muted: var(--color-neutral-500);
+  --color-palette-neutral-foreground-subtle: var(--color-neutral-400);
   --color-palette-neutral-foreground-on-filled: var(--color-white);
 }
 
 .dark {
 
   /* Background */
-  --color-background-default: var(--color-gray-800);
-  --color-background-subtle: var(--color-gray-900);
-  --color-background-muted: var(--color-gray-950);
-  --color-background-inverse: var(--color-gray-50);
-  --color-background-overlay: color-mix(in srgb, var(--color-gray-950) var(--opacity-9), transparent);
+  --color-background-default: var(--color-neutral-800);
+  --color-background-subtle: var(--color-neutral-900);
+  --color-background-muted: var(--color-neutral-950);
+  --color-background-inverse: var(--color-neutral-50);
+  --color-background-overlay: color-mix(in srgb, var(--color-neutral-950) var(--opacity-9), transparent);
 
   /* Foreground */
-  --color-foreground-emphasis: var(--color-gray-50);
-  --color-foreground-default: var(--color-gray-300);
-  --color-foreground-subtle: var(--color-gray-600);
-  --color-foreground-inverse: var(--color-gray-950);
+  --color-foreground-emphasis: var(--color-neutral-50);
+  --color-foreground-default: var(--color-neutral-300);
+  --color-foreground-subtle: var(--color-neutral-600);
+  --color-foreground-inverse: var(--color-neutral-950);
 
   /* Border */
-  --color-border-default: var(--color-gray-700);
-  --color-border-muted: var(--color-gray-800);
-  --color-border-focus: var(--color-gray-300);
+  --color-border-default: var(--color-neutral-700);
+  --color-border-muted: var(--color-neutral-800);
+  --color-border-focus: var(--color-neutral-300);
 
   /* Control (fundo, borda e texto de controles neutros, como o Button outline) */
-  --color-control-subtle: var(--color-gray-800);
-  --color-control-subtle-hover: var(--color-gray-700);
-  --color-control-subtle-pressed: var(--color-gray-600);
-  --color-control-outline: var(--color-gray-700);
-  --color-control-outline-hover: var(--color-gray-600);
-  --color-control-outline-pressed: var(--color-gray-500);
-  --color-control-foreground-default: var(--color-gray-100);
-  --color-control-foreground-muted: var(--color-gray-400);
+  --color-control-subtle: var(--color-neutral-800);
+  --color-control-subtle-hover: var(--color-neutral-700);
+  --color-control-subtle-pressed: var(--color-neutral-600);
+  --color-control-outline: var(--color-neutral-700);
+  --color-control-outline-hover: var(--color-neutral-600);
+  --color-control-outline-pressed: var(--color-neutral-500);
+  --color-control-foreground-default: var(--color-neutral-100);
+  --color-control-foreground-muted: var(--color-neutral-400);
 
   /* Brand */
   --color-brand-filled-hover: var(--color-green-pea-600);
@@ -1062,22 +1061,22 @@
   --color-palette-rose-foreground-subtle: var(--color-rose-500);
 
   /* Palette / neutral */
-  --color-palette-neutral-filled: var(--color-gray-600);
-  --color-palette-neutral-filled-hover: var(--color-gray-500);
-  --color-palette-neutral-filled-pressed: var(--color-gray-700);
-  --color-palette-neutral-subtle: var(--color-gray-950);
-  --color-palette-neutral-subtle-hover: var(--color-gray-900);
-  --color-palette-neutral-subtle-pressed: var(--color-gray-800);
-  --color-palette-neutral-light: color-mix(in srgb, var(--color-gray-500) var(--opacity-5), transparent);
-  --color-palette-neutral-light-hover: color-mix(in srgb, var(--color-gray-500) var(--opacity-6), transparent);
-  --color-palette-neutral-light-pressed: color-mix(in srgb, var(--color-gray-500) var(--opacity-7), transparent);
-  --color-palette-neutral-outline: var(--color-gray-400);
-  --color-palette-neutral-outline-hover: var(--color-gray-300);
-  --color-palette-neutral-outline-pressed: var(--color-gray-200);
-  --color-palette-neutral-border: var(--color-gray-800);
-  --color-palette-neutral-border-focus: var(--color-gray-400);
-  --color-palette-neutral-foreground-emphasis: var(--color-gray-100);
-  --color-palette-neutral-foreground-default: var(--color-gray-200);
-  --color-palette-neutral-foreground-muted: var(--color-gray-400);
-  --color-palette-neutral-foreground-subtle: var(--color-gray-500);
+  --color-palette-neutral-filled: var(--color-neutral-600);
+  --color-palette-neutral-filled-hover: var(--color-neutral-500);
+  --color-palette-neutral-filled-pressed: var(--color-neutral-700);
+  --color-palette-neutral-subtle: var(--color-neutral-950);
+  --color-palette-neutral-subtle-hover: var(--color-neutral-900);
+  --color-palette-neutral-subtle-pressed: var(--color-neutral-800);
+  --color-palette-neutral-light: color-mix(in srgb, var(--color-neutral-500) var(--opacity-5), transparent);
+  --color-palette-neutral-light-hover: color-mix(in srgb, var(--color-neutral-500) var(--opacity-6), transparent);
+  --color-palette-neutral-light-pressed: color-mix(in srgb, var(--color-neutral-500) var(--opacity-7), transparent);
+  --color-palette-neutral-outline: var(--color-neutral-400);
+  --color-palette-neutral-outline-hover: var(--color-neutral-300);
+  --color-palette-neutral-outline-pressed: var(--color-neutral-200);
+  --color-palette-neutral-border: var(--color-neutral-800);
+  --color-palette-neutral-border-focus: var(--color-neutral-400);
+  --color-palette-neutral-foreground-emphasis: var(--color-neutral-100);
+  --color-palette-neutral-foreground-default: var(--color-neutral-200);
+  --color-palette-neutral-foreground-muted: var(--color-neutral-400);
+  --color-palette-neutral-foreground-subtle: var(--color-neutral-500);
 }

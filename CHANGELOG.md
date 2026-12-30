@@ -10,6 +10,8 @@ Enquanto um release não é cortado, a coluna Versão leva `Não lançado`, e o 
 
 | Versão | Data | Categoria | Item | Descrição |
 | --- | --- | --- | --- | --- |
+| Não lançado | 30/12/2026 | Alterado | `Tokens` | Escala neutra Primitiva: `gray` (valores próprios do Servi DS) é removida e os tokens Semânticos passam a referenciar `neutral`, do tema padrão do Tailwind. `--color-gray-*` deixa de existir: quem usa direto precisa trocar por `--color-neutral-*`. |
+<!-- nivel: MAJOR -->
 | Não lançado | 30/12/2026 | Alterado | `Button` | O traço dos ícones em stroke passa de 1.5 para 1.75. |
 <!-- nivel: PATCH -->
 | Não lançado | 30/12/2026 | Alterado | `App Sidebar` | Ícones dos módulos (rail e rodapé do celular) e dos itens de navegação passam de `variant="solid"` para `variant="stroke"`, com `strokeWidth` 1.75. |
