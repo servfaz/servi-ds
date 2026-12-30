@@ -13,6 +13,7 @@ import {
   isPathActive,
   type AppLinkComponent,
   type AppModule,
+  type AppSidebarItem,
 } from "./app-sidebar"
 import type { SearchBarProps } from "./search-bar"
 
@@ -26,6 +27,20 @@ import type { SearchBarProps } from "./search-bar"
  * O sistema usa o AppShell no layout das telas logadas e passa por props o
  * que é dele (marca, usuário, módulos, menus, rotas, conteúdo dos painéis).
  * Não edita este arquivo: assim cada atualização do Servi DS chega inteira.
+ *
+ * Variantes do Figma (propriedade `side panel`) e como chegam no código:
+ * - none: sem painel lateral. O AppShell com `panel` fechado.
+ * - card: painel em card à direita do conteúdo. O AppShell com `panel`
+ *   aberto (AppSidePanel), pelo chat com a IA ou pelas notificações.
+ * - rail: painel acoplado com a coluna de ícones. O AppPanelLayout, dentro
+ *   do conteúdo do AppShell.
+ * Slots do Figma: `inset` é o `children` do AppShell, `side-panel` é o
+ * `content` de cada painel e `rail` é a lista `panels` do AppPanelLayout.
+ *
+ * Ao clicar num módulo do rail, o primeiro item disponível da sidebar já vem
+ * selecionado (e `onModuleSelect` recebe esse item para o sistema navegar).
+ * Sem painel aberto, o conteúdo tem 8px de respiro à direita, borda e canto
+ * superior direito arredondado de 12px (`flush` desliga, para o rail).
  *
  * Medidas do layout (pendentes de variável): cabeçalho 56px, rail 56px,
  * sidebar 256px, bloco da direita 352px.
@@ -50,9 +65,16 @@ type AppShellProps = {
   modules: AppModule[][]
   /** Módulos no pé do rail, como Configurações. */
   railFooter?: AppModule[]
+  /** Itens fixos no rodapé da sidebar aberta, como Configurações. */
+  sidebarFooter?: AppSidebarItem[]
   /** Título do módulo ativo. Sem a prop, o AppShell controla a troca de módulo. */
   activeModule?: string
-  onModuleSelect?: (module: AppModule) => void
+  /**
+   * Chamado ao clicar num módulo do rail. `firstItem` é o primeiro item
+   * disponível da sidebar do módulo, que já fica selecionado: use a `url` dele
+   * para navegar.
+   */
+  onModuleSelect?: (module: AppModule, firstItem?: AppSidebarItem) => void
   /** Rota atual (ex.: `usePathname()` do Next.js): marca o item e o módulo ativos. */
   currentPath?: string
   /** Componente de link, como o `Link` do Next.js. Padrão: `a`. */
@@ -75,6 +97,13 @@ type AppShellProps = {
   defaultPanel?: AppShellPanelName | null
   onPanelChange?: (panel: AppShellPanelName | null) => void
   onAccountClick?: React.MouseEventHandler<HTMLButtonElement>
+  /** Ações da conta no Profile aberto pelo avatar do cabeçalho. */
+  accountActions?: React.ReactNode
+  /**
+   * Conteúdo encostado na borda direita da tela, sem respiro nem canto
+   * arredondado. Para telas com AppPanelLayout (`side panel=rail` do Figma).
+   */
+  flush?: boolean
   /** Texto dos itens indisponíveis na sidebar. */
   soonLabel?: string
 }
@@ -85,6 +114,15 @@ const defaultPanels: Record<AppShellPanelName, Required<Pick<AppShellPanel, "tit
 }
 
 /** Módulo que contém a rota atual; sem rota, o primeiro marcado ou o primeiro da lista. */
+/** Primeiro item da sidebar do módulo que não está indisponível. */
+function firstAvailableItem(module: AppModule) {
+  for (const group of module.groups ?? []) {
+    const item = group.items.find((candidate) => !candidate.disabled)
+    if (item) return item
+  }
+  return undefined
+}
+
 function findActiveModule(modules: AppModule[], currentPath?: string) {
   return (
     modules.find((module) =>
@@ -103,6 +141,7 @@ function AppShell({
   user,
   modules,
   railFooter = [],
+  sidebarFooter,
   activeModule,
   onModuleSelect,
   currentPath,
@@ -118,6 +157,8 @@ function AppShell({
   defaultPanel = null,
   onPanelChange,
   onAccountClick,
+  accountActions,
+  flush = false,
   soonLabel,
 }: AppShellProps) {
   const allModules = React.useMemo(() => [...modules.flat(), ...railFooter], [modules, railFooter])
@@ -133,14 +174,40 @@ function AppShell({
     setSelectedTitle(undefined)
   }, [currentPath])
 
+  // Ao clicar num módulo, o primeiro item disponível da sidebar já vem
+  // selecionado. Vale até a rota mudar.
+  const [picked, setPicked] = React.useState<{ module: string; item: string } | null>(null)
+  React.useEffect(() => {
+    setPicked(null)
+  }, [currentPath])
+
   function selectModule(module: AppModule) {
     if (module.disabled) return
     if (activeModule === undefined) setSelectedTitle(module.title)
-    onModuleSelect?.(module)
+    const firstItem = firstAvailableItem(module)
+    setPicked(firstItem ? { module: module.title, item: firstItem.title } : null)
+    onModuleSelect?.(module, firstItem)
   }
 
+  // Logo e nome do sistema levam à página inicial: a sidebar volta ao módulo da rota.
+  function goHome() {
+    setSelectedTitle(undefined)
+    setPicked(null)
+  }
+
+  const withPickedItem = (module: AppModule): AppModule =>
+    picked && picked.module === module.title && module.groups
+      ? {
+          ...module,
+          groups: module.groups.map((group) => ({
+            ...group,
+            items: group.items.map((item) => ({ ...item, isActive: item.title === picked.item })),
+          })),
+        }
+      : module
+
   const markActive = (module: AppModule): AppModule => ({
-    ...module,
+    ...withPickedItem(module),
     isActive: module.title === current?.title,
   })
 
@@ -173,7 +240,7 @@ function AppShell({
     <div
       data-slot="app-shell"
       className={cn(
-        "[--header-height:calc(var(--spacing)*14)] [--rail-width:calc(var(--spacing)*14)] [--side-panel-width:calc(var(--spacing)*88)]",
+        "[--header-height:calc(var(--spacing)*14)] [--rail-width:calc(var(--spacing)*14)] [--side-panel-width:calc(var(--spacing)*90)] [--side-panel-min-width:calc(var(--spacing)*90)] [--side-panel-max-width:calc(var(--spacing)*120)]",
         className
       )}
     >
@@ -185,6 +252,7 @@ function AppShell({
           brand={brand}
           user={user}
           linkComponent={linkComponent}
+          onBrandClick={goHome}
           apps={apps}
           search={search}
           showSearch={showSearch}
@@ -198,8 +266,9 @@ function AppShell({
           notificationsActive={panel === "notifications"}
           onNotificationsClick={() => togglePanel("notifications")}
           onAccountClick={onAccountClick}
+          accountActions={accountActions}
         />
-        <div className="flex flex-1">
+        <div className={cn("flex flex-1", !flush && !openPanel && "md:pr-2")}>
           <AppRail
             modules={modules.map((group) => group.map(markActive))}
             footer={railFooter.map(markActive)}
@@ -207,7 +276,8 @@ function AppShell({
           />
           <AppSidebar
             title={current?.title ?? ""}
-            groups={current?.groups ?? []}
+            groups={current ? withPickedItem(current).groups ?? [] : []}
+            footer={sidebarFooter}
             currentPath={currentPath}
             linkComponent={linkComponent}
             mobileModules={allModules.map(markActive)}
@@ -218,8 +288,9 @@ function AppShell({
           <SidebarInset
             className={cn(
               "min-w-0 border-t border-(--color-border-default) peer-data-[state=collapsed]:rounded-tl-(--radius-xl) peer-data-[state=collapsed]:border-l",
-              // Com o bloco da direita aberto, o conteúdo fecha a borda e arredonda o canto.
-              openPanel && "md:rounded-tr-(--radius-xl) md:border-r"
+              // Como no Figma (`side panel=none` e `card`), o conteúdo fecha a borda
+              // à direita e arredonda o canto, com 8px de respiro até a tela.
+              !flush && "md:rounded-tr-(--radius-xl) md:border-r"
             )}
           >
             {children}

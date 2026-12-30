@@ -11,14 +11,23 @@ import {
   LifebuoyIcon,
   PackageIcon,
   ShoppingCartIcon,
+  MoonIcon,
+  SignOutIcon,
+  SunIcon,
   TagIcon,
   TruckIcon,
   UsersIcon,
   UsersThreeIcon,
   WrenchIcon,
 } from "@phosphor-icons/react"
+import * as React from "react"
+import { addons } from "storybook/preview-api"
+import { UPDATE_GLOBALS } from "storybook/internal/core-events"
+import { DARK_THEME, LIGHT_THEME, THEME_GLOBAL } from "../frame/docs-themes"
+import { trocarTemaEmGota } from "./tema-em-gota"
 import type { AppLauncherApp } from "@/registry/servfaz/app-launcher"
-import type { AppModule } from "@/registry/servfaz/app-sidebar"
+import type { AppModule, AppSidebarItem } from "@/registry/servfaz/app-sidebar"
+import { SidebarMenu, SidebarMenuButton, SidebarMenuItem } from "@/registry/servfaz/sidebar"
 
 /*
  * Dados fictícios das stories do App Shell e das partes dele. Ficam só no
@@ -73,6 +82,61 @@ export const modulos: AppModule[][] = [
 ]
 
 export const rodapeDoRail: AppModule[] = [{ title: "Configurações", icon: GearIcon }]
+
+/*
+ * Botão de tema das ações da conta. Mostra o tema atual (Tema claro com o sol,
+ * Tema escuro com a lua) e, ao clicar, troca. Em um sistema real, a troca
+ * fica a cargo do tema do próprio sistema; aqui alterna a classe .dark no
+ * <html>, como o DS espera, em gota a partir do clique, e avisa o seletor de
+ * tema do Storybook.
+ */
+function useModoEscuro() {
+  const [escuro, setEscuro] = React.useState(() =>
+    document.documentElement.classList.contains("dark")
+  )
+  React.useEffect(() => {
+    const raiz = document.documentElement
+    const observador = new MutationObserver(() => setEscuro(raiz.classList.contains("dark")))
+    observador.observe(raiz, { attributes: true, attributeFilter: ["class"] })
+    return () => observador.disconnect()
+  }, [])
+  return escuro
+}
+
+function BotaoTema() {
+  const escuro = useModoEscuro()
+  const trocar = (evento: React.MouseEvent<HTMLElement>) => {
+    const proximo = !escuro
+    // A troca aparece em gota, a partir do ponto do clique.
+    trocarTemaEmGota(evento, () => {
+      document.documentElement.classList.toggle("dark", proximo)
+    })
+    addons
+      .getChannel()
+      .emit(UPDATE_GLOBALS, { globals: { [THEME_GLOBAL]: proximo ? DARK_THEME : LIGHT_THEME } })
+  }
+  return (
+    <SidebarMenuButton onClick={trocar}>
+      {escuro ? <MoonIcon /> : <SunIcon />}
+      <span>{escuro ? "Tema escuro" : "Tema claro"}</span>
+    </SidebarMenuButton>
+  )
+}
+
+/** Ações da conta no Profile aberto pelo avatar do cabeçalho. */
+export const acoesDaConta = (
+  <SidebarMenu>
+    <SidebarMenuItem>
+      <BotaoTema />
+    </SidebarMenuItem>
+    <SidebarMenuItem>
+      <SidebarMenuButton>
+        <SignOutIcon />
+        <span>Sair da conta</span>
+      </SidebarMenuButton>
+    </SidebarMenuItem>
+  </SidebarMenu>
+)
 
 export const aplicacoes: AppLauncherApp[] = [
   { name: "Conecta", url: "#", icon: ChatsCircleIcon, current: true },

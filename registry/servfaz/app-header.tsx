@@ -4,7 +4,10 @@ import * as React from "react"
 import { BellIcon, MagnifyingGlassIcon, RobotIcon } from "@phosphor-icons/react"
 
 import { cn } from "@/lib/utils"
+import { Avatar, AvatarFallback, AvatarImage } from "./avatar"
 import { Button } from "./button"
+import { Popover, PopoverContent, PopoverTrigger } from "./popover"
+import { Profile } from "./profile"
 import { SearchBar, type SearchBarProps } from "./search-bar"
 import { SidebarTrigger } from "./sidebar"
 import { Tooltip, TooltipContent, TooltipTrigger } from "./tooltip"
@@ -16,13 +19,19 @@ import type { AppLinkComponent } from "./app-sidebar"
  * Shell). Fica fora do painel e por cima das sidebars, no modelo do GitLab:
  * logo e nome do sistema à esquerda; busca e botão "Chat com GAIA" no centro;
  * notificações, hub de aplicações (modelo do Google) e avatar à direita.
+ * O logo e o nome do sistema levam à página inicial (`brand.url`, padrão `/`).
  * O chat e as notificações abrem o AppSidePanel (bloco da direita).
  * Fundo background/muted, 56px de altura (--header-height, definida no
- * AppShell).
+ * AppShell), padding de 12px à esquerda e 16px à direita. Logo de 32px, busca
+ * de 40px e botões de ação (chat, notificações, hub) e avatar de 40px; os
+ * botões são Button ghost icon-lg.
+ * O avatar abre o Profile em um Popover, com nome, e-mail e as ações da conta
+ * (prop `accountActions`, como tema e sair da conta).
  */
 
 type AppHeaderBrand = {
   name: string
+  /** Página inicial do sistema, aberta ao clicar no logo e no nome. Padrão: `/`. */
   url?: string
   /** Logo do sistema (24px). Sem logo, mostra as iniciais do nome. */
   logo?: React.ReactNode
@@ -32,12 +41,22 @@ type AppHeaderUser = {
   name: string
   /** Imagem do avatar. Sem imagem, mostra as iniciais. */
   avatar?: React.ReactNode
+  /** E-mail mostrado no Profile. */
+  email?: string
+  /** Foto do avatar no Profile. Sem foto, mostra as iniciais. */
+  avatarSrc?: string
+  /** Imagem do banner do Profile. Sem imagem, o banner fica na cor da marca. */
+  bannerSrc?: string
 }
 
 type AppHeaderProps = React.ComponentProps<"header"> & {
   brand: AppHeaderBrand
   /** Componente de link do logo, como o `Link` do Next.js. Padrão: `a`. */
   linkComponent?: AppLinkComponent
+  /** Chamado ao clicar no logo ou no nome do sistema, que levam à página inicial. */
+  onBrandClick?: React.MouseEventHandler<HTMLAnchorElement>
+  /** Nome acessível do link da marca. */
+  homeLabel?: string
   /** Props repassadas ao Search Bar. */
   search?: SearchBarProps
   showSearch?: boolean
@@ -61,6 +80,8 @@ type AppHeaderProps = React.ComponentProps<"header"> & {
   appsLabel?: string
   user: AppHeaderUser
   accountLabel?: string
+  /** Ações da conta no rodapé do Profile: SidebarMenuButton dentro de um SidebarMenu. */
+  accountActions?: React.ReactNode
   onAccountClick?: React.MouseEventHandler<HTMLButtonElement>
 }
 
@@ -79,6 +100,8 @@ function AppHeader({
   className,
   brand,
   linkComponent: LinkComponent = "a",
+  onBrandClick,
+  homeLabel = "Ir para o início",
   search,
   showSearch = true,
   onMobileSearchClick,
@@ -96,6 +119,7 @@ function AppHeader({
   appsLabel,
   user,
   accountLabel = "Abrir menu da conta",
+  accountActions,
   onAccountClick,
   ...props
 }: AppHeaderProps) {
@@ -108,7 +132,7 @@ function AppHeader({
     <header
       data-slot="app-header"
       className={cn(
-        "sticky top-0 z-50 flex h-(--header-height) w-full shrink-0 items-center gap-4 bg-(--color-background-muted) px-4",
+        "sticky top-0 z-50 flex h-(--header-height) w-full shrink-0 items-center gap-4 bg-(--color-background-muted) pr-4 pl-3",
         className
       )}
       {...props}
@@ -118,16 +142,18 @@ function AppHeader({
 
       <LinkComponent
         href={brand.url ?? "/"}
+        aria-label={`${homeLabel}: ${brand.name}`}
+        onClick={onBrandClick}
         data-slot="app-header-brand"
-        className="flex shrink-0 items-center gap-1 rounded-(--radius-lg) outline-none focus-visible:shadow-[0_0_0_2px_var(--color-brand-border-focus)]"
+        className="flex shrink-0 items-center gap-1.5 rounded-(--radius-lg) outline-none focus-visible:shadow-[0_0_0_2px_var(--color-brand-border-focus)]"
       >
         <span
           aria-hidden
-          className="flex size-6 shrink-0 items-center justify-center overflow-hidden rounded-(--radius-md) bg-(--color-brand-filled) typo-sans-xxs-bold text-(--color-brand-foreground-on-filled)"
+          className="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-(--radius-md) bg-(--color-brand-filled) typo-sans-xs-bold text-(--color-brand-foreground-on-filled)"
         >
           {brand.logo ?? initials(brand.name)}
         </span>
-        <span className="hidden typo-sans-sm-semibold text-(--color-foreground-emphasis) lg:inline">
+        <span className="hidden typo-sans-md-semibold text-(--color-foreground-emphasis) lg:inline">
           {brand.name}
         </span>
       </LinkComponent>
@@ -143,13 +169,13 @@ function AppHeader({
           <Tooltip>
             <TooltipTrigger asChild>
               <Button
-                variant="secondary"
+                variant="ghost"
                 size="icon-lg"
                 aria-label={aiLabel}
                 data-slot="app-header-ai"
                 aria-expanded={aiActive}
                 data-active={aiActive || undefined}
-                className="data-active:bg-(--color-palette-neutral-subtle-pressed)"
+                className={cn("data-active:bg-(--color-palette-neutral-light-pressed)", headerAction)}
                 onClick={onAiClick}
               >
                 {aiIcon ?? <RobotIcon weight="fill" />}
@@ -162,7 +188,7 @@ function AppHeader({
       <div className="flex-1 sm:hidden" />
 
       {/* Ações à direita nunca encolhem: quem diminui é a busca. */}
-      <div className="flex shrink-0 items-center gap-1">
+      <div className="flex shrink-0 items-center gap-2">
         {showSearch ? (
           <Button
             variant="ghost"
@@ -190,7 +216,7 @@ function AppHeader({
           {notifications > 0 ? (
             <span
               aria-hidden
-              className="absolute -top-0.5 -right-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-(--color-feedback-danger-filled) px-1 typo-sans-xs-medium text-(--color-feedback-danger-foreground-on-filled) ring-2 ring-(--color-border-muted)"
+              className="absolute -top-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-(--color-feedback-danger-filled) px-1 typo-sans-xs-medium text-(--color-feedback-danger-foreground-on-filled) ring-2 ring-(--color-border-muted)"
             >
               {notifications > 9 ? "9+" : notifications}
             </span>
@@ -201,16 +227,39 @@ function AppHeader({
           <AppLauncher apps={apps} label={appsLabel} />
         ) : null}
 
-        <button
-          type="button"
-          data-slot="app-header-account"
-          aria-label={`${accountLabel}: ${user.name}`}
-          title={user.name}
-          className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-(--color-border-default) bg-(--color-brand-filled) typo-sans-sm-semibold text-(--color-brand-foreground-on-filled) outline-none focus-visible:shadow-[0_0_0_1px_var(--color-brand-border-focus),0_0_0_4px_var(--color-brand-light-pressed)]"
-          onClick={onAccountClick}
-        >
-          {user.avatar ?? initials(user.name)}
-        </button>
+        <Popover>
+          <PopoverTrigger asChild>
+            <button
+              type="button"
+              data-slot="app-header-account"
+              aria-label={`${accountLabel}: ${user.name}`}
+              title={user.name}
+              className="shrink-0 rounded-full outline-none focus-visible:shadow-[0_0_0_1px_var(--color-brand-border-focus),0_0_0_4px_var(--color-brand-light-pressed)]"
+              onClick={onAccountClick}
+            >
+              <Avatar size="default" className="border border-(--color-border-default)">
+                {user.avatarSrc ? <AvatarImage src={user.avatarSrc} alt="" /> : null}
+                <AvatarFallback className="bg-(--color-brand-filled) text-(--color-brand-foreground-on-filled)">
+                  {user.avatar ?? initials(user.name)}
+                </AvatarFallback>
+              </Avatar>
+            </button>
+          </PopoverTrigger>
+          <PopoverContent
+            align="end"
+            sideOffset={8}
+            data-slot="app-header-profile"
+            className="w-auto overflow-visible border-0 bg-transparent p-0 shadow-none"
+          >
+            <Profile
+              name={user.name}
+              email={user.email}
+              avatarSrc={user.avatarSrc}
+              bannerSrc={user.bannerSrc}
+              actions={accountActions}
+            />
+          </PopoverContent>
+        </Popover>
       </div>
     </header>
   )

@@ -3181,7 +3181,10 @@
         "https://ds.servfaz.app/r/sidebar.json",
         "https://ds.servfaz.app/r/tooltip.json",
         "https://ds.servfaz.app/r/app-launcher.json",
-        "https://ds.servfaz.app/r/app-sidebar.json"
+        "https://ds.servfaz.app/r/app-sidebar.json",
+        "https://ds.servfaz.app/r/popover.json",
+        "https://ds.servfaz.app/r/profile.json",
+        "https://ds.servfaz.app/r/avatar.json"
       ],
       "dependencies": [
         "@phosphor-icons/react@^2.1.10"

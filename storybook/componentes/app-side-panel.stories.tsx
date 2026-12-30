@@ -10,7 +10,7 @@ type Args = { title: string; description: string }
 function Exemplo({ title, description }: Args) {
   const [open, setOpen] = React.useState(true)
   return (
-    <div className="[--header-height:0px] [--side-panel-width:calc(var(--spacing)*88)]">
+    <div className="[--header-height:0px] [--side-panel-width:calc(var(--spacing)*90)] [--side-panel-min-width:calc(var(--spacing)*90)] [--side-panel-max-width:calc(var(--spacing)*120)]">
       <SidebarProvider className="justify-end bg-(--color-background-muted) pt-2">
         <AppSidePanel open={open} onOpenChange={setOpen} title={title} description={description}>
           <Vazio texto="Conteúdo do painel." />

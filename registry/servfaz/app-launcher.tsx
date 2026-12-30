@@ -80,7 +80,7 @@ function AppLauncher({
             className
           )}
         >
-          <DotsNineCustomIcon />
+          <DotsNineCustomIcon className="size-5" />
         </Button>
       </PopoverTrigger>
       <PopoverContent

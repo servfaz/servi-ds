@@ -1,7 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, waitFor, within } from "storybook/test"
+import { ChatsCircleIcon, FileTextIcon } from "@phosphor-icons/react"
+import { AppPanelLayout } from "@/registry/servfaz/app-panel-layout"
 import { AppShell } from "@/registry/servfaz/app-shell"
-import { ConteudoDeExemplo, Vazio, aplicacoes, modulos, rodapeDoRail } from "./app-shell.dados"
+import { ConteudoDeExemplo, Vazio, acoesDaConta, aplicacoes, modulos, rodapeDoRail } from "./app-shell.dados"
 
 const meta = {
   title: "Componentes/App Shell",
@@ -9,7 +11,8 @@ const meta = {
   parameters: { layout: "fullscreen" },
   args: {
     brand: { name: "Conecta", url: "#" },
-    user: { name: "Nome Sobrenome" },
+    user: { name: "Nome Sobrenome", email: "voce@exemplo.com" },
+    accountActions: acoesDaConta,
     modules: modulos,
     railFooter: rodapeDoRail,
     currentPath: "/inicio",
@@ -39,16 +42,44 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-/** Exemplo editável pelos controles abaixo. */
+/** Exemplo editável pelos controles abaixo. Variante `side panel=none` do Figma. */
 export const Playground: Story = {}
 
-/** Bloco da direita aberto pelo botão "Chat com GAIA". */
+/** Bloco da direita aberto pelo botão "Chat com GAIA". Variante `side panel=card` do Figma. */
 export const ChatAberto: Story = { name: "Chat aberto", args: { defaultPanel: "ai" } }
 
 /** Bloco da direita aberto pelo sino de notificações. */
 export const NotificacoesAbertas: Story = {
   name: "Notificações abertas",
   args: { defaultPanel: "notifications" },
+}
+
+/** Coluna de ícones que abre painéis ao lado do conteúdo. Variante `side panel=rail` do Figma. */
+export const PainelComRail: Story = {
+  name: "Painel lateral com rail",
+  args: {
+    flush: true,
+    children: (
+      <AppPanelLayout
+        panels={[
+          {
+            id: "comentarios",
+            title: "Comentários",
+            icon: ChatsCircleIcon,
+            content: <Vazio texto="Lista de comentários." />,
+          },
+          {
+            id: "arquivos",
+            title: "Arquivos",
+            icon: FileTextIcon,
+            content: <Vazio texto="Lista de arquivos." />,
+          },
+        ]}
+      >
+        <ConteudoDeExemplo />
+      </AppPanelLayout>
+    ),
+  },
 }
 
 /** Sistema sem chat com IA e sem hub de aplicações. */
@@ -79,6 +110,9 @@ export const TesteTrocarModulo: Story = {
     await userEvent.click(rail.getByRole("button", { name: "Compras" }))
     await waitFor(() => expect(canvas.getByRole("link", { name: "Pedidos de compra" })).toBeVisible())
     await expect(rail.getByRole("button", { name: "Compras" })).toHaveAttribute("aria-current", "page")
+    // O primeiro item da sidebar do módulo já vem selecionado.
+    await expect(canvas.getByRole("link", { name: "Pedidos de compra" })).toHaveAttribute("aria-current", "page")
+    await expect(canvas.getByRole("link", { name: "Fornecedores" })).not.toHaveAttribute("aria-current")
   },
 }
 

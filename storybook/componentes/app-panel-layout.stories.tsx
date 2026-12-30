@@ -43,7 +43,7 @@ const meta = {
   },
   decorators: [
     (Story) => (
-      <SidebarProvider className="[--header-height:calc(var(--spacing)*0)] [--side-panel-width:calc(var(--spacing)*88)]">
+      <SidebarProvider className="[--header-height:calc(var(--spacing)*0)] [--side-panel-width:calc(var(--spacing)*90)] [--side-panel-min-width:calc(var(--spacing)*90)] [--side-panel-max-width:calc(var(--spacing)*120)]">
         <Story />
       </SidebarProvider>
     ),
