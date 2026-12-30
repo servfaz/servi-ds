@@ -10,6 +10,10 @@ description: Todos os componentes do Servi DS, separados por categoria. Abra um 
   title: Button
   href: /docs/componentes/button
   description: Botão com a identidade visual da Servfaz.
+- name: link
+  title: Link
+  href: /docs/componentes/link
+  description: Link de texto com sublinhado no hover.
 - name: button-group
   title: Button Group
   href: /docs/componentes/button-group
