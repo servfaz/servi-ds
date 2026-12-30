@@ -9,6 +9,9 @@ import { cn } from "@/lib/utils"
  * Input - espelho do component set "Input" do Figma ([SDS] Components).
  * type default (40px) e floating (56px, label dentro da caixa).
  * Estados do Figma: default, hover, focus, filled, disabled, invalid, success.
+ * O hover é igual ao default (borda e sombra não mudam). No focus a borda vira
+ * brand/border-focus e o placeholder some, ficando só o cursor. No disabled
+ * do floating só o label esmaece (50%); o texto opcional usa foreground/subtle.
  *
  * Valor sem variável no Figma (pendente): raio de 10px da caixa. Aqui usa
  * radius/lg (8px) até a variável existir.
@@ -50,7 +53,7 @@ function controlBoxClasses(status: InputStatus, disabled?: boolean) {
           status === "invalid" && "border-(--color-feedback-danger-outline)",
           status === "success" && "border-(--color-feedback-success-outline)",
           status === "default" &&
-            "border-(--color-border-default) hover:not-focus-within:shadow-md focus-within:border-(--color-brand-border-focus)"
+            "border-(--color-border-default) focus-within:border-(--color-brand-border-focus)"
         )
   )
 }
@@ -167,7 +170,7 @@ function Input({
         className={cn(
           "h-5 min-w-0 flex-1 bg-transparent p-0 outline-none",
           "typo-sans-sm-regular text-(--color-foreground-emphasis) caret-(--color-foreground-emphasis)",
-          "placeholder:text-(--color-foreground-default)",
+          "placeholder:text-(--color-foreground-default) focus:placeholder:text-transparent",
           "disabled:cursor-not-allowed disabled:text-(--color-foreground-subtle) disabled:placeholder:text-(--color-foreground-subtle)",
           "file:border-0 file:bg-transparent file:typo-sans-sm-medium"
         )}
@@ -207,15 +210,13 @@ function Input({
         <>
           <div
             data-slot="input-header"
-            className={cn(
-              "flex w-full items-center justify-between gap-2",
-              disabled && "opacity-50"
-            )}
+            className="flex w-full items-center justify-between gap-2"
           >
             <label
               htmlFor={id}
               className={cn(
                 "truncate transition-[font-size,line-height,color] duration-150",
+                disabled && "opacity-50",
                 floated
                   ? "typo-sans-xs-regular text-(--color-foreground-muted)"
                   : "typo-sans-sm-regular text-(--color-foreground-default)"

@@ -11,6 +11,7 @@ Enquanto um release não é cortado, a coluna Versão leva `Não lançado`, e o 
 | Versão | Data | Categoria | Item | Descrição |
 | --- | --- | --- | --- | --- |
 | Não lançado | 30/12/2026 | Adicionado | `Link` | Item `link` publicado em `registry.json`, com `dependencies` (`@radix-ui/react-slot`) e arquivo `registry/servfaz/link.tsx`. Texto Sans/sm/semibold em `brand/foreground/default`, sublinhado no hover e prop `asChild`. |
+| Não lançado | 30/12/2026 | Alterado | `Input` | Hover igual ao default, sem a sombra maior de antes. No foco o placeholder some e fica só o cursor. No floating desabilitado só o label esmaece. |
 | Não lançado | 30/12/2026 | Alterado | `Search Bar` | Altura de 32px para 40px, padding de 10px à esquerda e 6px à direita, ícone da lupa de 20px. |
 <!-- nivel: MINOR -->
 | Não lançado | 30/12/2026 | Adicionado | `Profile` | Item `profile` publicado em `registry.json`, com arquivo `registry/servfaz/profile.tsx`. Cartão da pessoa logada com banner, avatar, nome, e-mail e slot de ações, sem borda no grupo de ações. |
