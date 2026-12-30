@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
-import { CalendarBlankIcon } from "@phosphor-icons/react"
+import { Calendar03Icon } from "@servi-ds/icons"
 
 import { Avatar, AvatarFallback } from "@/registry/servfaz/avatar"
 import { Button } from "@/registry/servfaz/button"
@@ -29,7 +29,7 @@ export const Playground: Story = {
             <span className="typo-sans-sm-semibold">Ana Ribeiro</span>
             <span className="typo-sans-sm-regular text-(--color-foreground-default)">Coordenadora de atendimento.</span>
             <span className="flex items-center gap-1 typo-sans-xs-regular text-(--color-foreground-muted)">
-              <CalendarBlankIcon className="size-3.5" />
+              <Calendar03Icon className="size-3.5" />
               Desde março de 2025
             </span>
           </div>

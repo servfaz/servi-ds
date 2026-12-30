@@ -1,24 +1,24 @@
 "use client"
 
 import {
-  ChartBarIcon,
+  ChartColumnIcon,
   ChartLineIcon,
-  ChatsCircleIcon,
-  ClipboardTextIcon,
-  CurrencyCircleDollarIcon,
-  FileTextIcon,
-  FolderIcon,
-  GearIcon,
-  HouseIcon,
+  ClipboardListIcon,
+  DollarCircleIcon,
+  File02Icon,
+  Folder01Icon,
+  Home03Icon,
   LifebuoyIcon,
+  MessageMultiple01Icon,
   PackageIcon,
-  ShoppingCartIcon,
-  TagIcon,
+  Settings01Icon,
+  ShoppingCart01Icon,
+  Tag01Icon,
   TruckIcon,
-  UsersIcon,
-  UsersThreeIcon,
-  WrenchIcon,
-} from "@phosphor-icons/react"
+  UserGroupIcon,
+  UserMultipleIcon,
+  Wrench01Icon,
+} from "@servi-ds/icons"
 
 import {
   AppShell,
@@ -40,34 +40,34 @@ const modulos: AppModule[][] = [
   [
     {
       title: "Inventário",
-      icon: HouseIcon,
+      icon: Home03Icon,
       groups: [
         {
           label: "Dia a dia",
           items: [
-            { title: "Início", url: "/app-shell", icon: HouseIcon },
-            { title: "Clientes", url: "/app-shell/clientes", icon: UsersIcon },
-            { title: "Ordens de serviço", url: "/app-shell/ordens", icon: ClipboardTextIcon, badge: 3 },
-            { title: "Contratos", url: "/app-shell/contratos", icon: FileTextIcon },
-            { title: "Relatórios", url: "/app-shell/relatorios", icon: ChartBarIcon },
+            { title: "Início", url: "/app-shell", icon: Home03Icon },
+            { title: "Clientes", url: "/app-shell/clientes", icon: UserMultipleIcon },
+            { title: "Ordens de serviço", url: "/app-shell/ordens", icon: ClipboardListIcon, badge: 3 },
+            { title: "Contratos", url: "/app-shell/contratos", icon: File02Icon },
+            { title: "Relatórios", url: "/app-shell/relatorios", icon: ChartColumnIcon },
           ],
         },
         {
           label: "Cadastros",
           items: [
-            { title: "Serviços", url: "/app-shell/servicos", icon: TagIcon },
-            { title: "Equipe", url: "/app-shell/equipe", icon: UsersThreeIcon, disabled: true },
+            { title: "Serviços", url: "/app-shell/servicos", icon: Tag01Icon },
+            { title: "Equipe", url: "/app-shell/equipe", icon: UserGroupIcon, disabled: true },
           ],
         },
       ],
     },
     {
       title: "Compras",
-      icon: ShoppingCartIcon,
+      icon: ShoppingCart01Icon,
       groups: [
         {
           label: "Pedidos",
-          items: [{ title: "Pedidos de compra", url: "/app-shell/compras", icon: ShoppingCartIcon }],
+          items: [{ title: "Pedidos de compra", url: "/app-shell/compras", icon: ShoppingCart01Icon }],
         },
       ],
     },
@@ -75,18 +75,18 @@ const modulos: AppModule[][] = [
     { title: "Estoque", icon: PackageIcon },
   ],
   [
-    { title: "Manutenção", icon: WrenchIcon },
-    { title: "Pessoas", icon: UsersThreeIcon, disabled: true },
+    { title: "Manutenção", icon: Wrench01Icon },
+    { title: "Pessoas", icon: UserGroupIcon, disabled: true },
   ],
 ]
 
-const rodapeDoRail: AppModule[] = [{ title: "Configurações", icon: GearIcon }]
+const rodapeDoRail: AppModule[] = [{ title: "Configurações", icon: Settings01Icon }]
 
 const aplicacoes: AppLauncherApp[] = [
-  { name: "Conecta", url: "#", icon: ChatsCircleIcon, current: true },
+  { name: "Conecta", url: "#", icon: MessageMultiple01Icon, current: true },
   { name: "Logística", url: "#", icon: LifebuoyIcon },
-  { name: "Faturamento", url: "#", icon: CurrencyCircleDollarIcon },
-  { name: "Dossiê", url: "#", icon: FolderIcon },
+  { name: "Faturamento", url: "#", icon: DollarCircleIcon },
+  { name: "Dossiê", url: "#", icon: Folder01Icon },
   { name: "Cotação", url: "#", icon: ChartLineIcon },
 ]
 

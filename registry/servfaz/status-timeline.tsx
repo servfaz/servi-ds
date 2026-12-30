@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { CheckIcon, WarningIcon } from "@phosphor-icons/react"
+import { Alert02Icon, Tick02Icon } from "@servi-ds/icons"
 
 import { cn } from "@/lib/utils"
 
@@ -58,9 +58,9 @@ function StepMarker({ state }: { state: StepState }) {
         state === "pending" && "border-(--color-border-default) bg-(--color-background-default)"
       )}
     >
-      {state === "done" ? <CheckIcon weight="bold" /> : null}
+      {state === "done" ? <Tick02Icon strokeWidth={2} /> : null}
       {state === "current" ? <span className="size-2 rounded-full bg-(--color-brand-filled)" /> : null}
-      {state === "warning" ? <WarningIcon weight="bold" /> : null}
+      {state === "warning" ? <Alert02Icon strokeWidth={2} /> : null}
     </span>
   )
 }

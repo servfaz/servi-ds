@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import * as ResizablePrimitive from "react-resizable-panels"
-import { DotsSixVerticalIcon } from "@phosphor-icons/react"
+import { DragDropVerticalIcon } from "@servi-ds/icons"
 
 import { cn } from "@/lib/utils"
 
@@ -50,7 +50,7 @@ function ResizableHandle({
     >
       {withHandle ? (
         <div className="z-10 flex h-4 w-3 items-center justify-center rounded-(--radius-xs) border border-(--color-border-default) bg-(--color-background-muted)">
-          <DotsSixVerticalIcon className="size-2.5 text-(--color-foreground-muted)" />
+          <DragDropVerticalIcon className="size-2.5 text-(--color-foreground-muted)" />
         </div>
       ) : null}
     </ResizablePrimitive.PanelResizeHandle>

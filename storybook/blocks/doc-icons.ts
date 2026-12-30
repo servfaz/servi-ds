@@ -1,30 +1,30 @@
 import type { ComponentType } from "react"
-import type { IconWeight } from "@phosphor-icons/react"
+import type { IconVariant } from "@servi-ds/icons"
 import {
-  ArrowsClockwiseIcon,
-  AtomIcon,
+  Atom02Icon,
   BookOpenTextIcon,
-  ChatCircleDotsIcon,
-  CheckCircleIcon,
-  CircleHalfIcon,
-  CodeIcon,
+  CheckmarkCircle02Icon,
+  ComputerPhoneSyncIcon,
+  ComputerTerminal01Icon,
+  ContrastIcon,
   CubeIcon,
-  DevicesIcon,
-  FileTextIcon,
+  File02Icon,
+  FlashIcon,
+  GeometricShapes01Icon,
   GitPullRequestIcon,
-  LightningIcon,
-  ListBulletsIcon,
-  PersonArmsSpreadIcon,
-  RocketLaunchIcon,
-  ShapesIcon,
-  StackIcon,
-  SwatchesIcon,
-  TerminalWindowIcon,
-  UserPlusIcon,
-} from "@phosphor-icons/react"
+  Layers01Icon,
+  LeftToRightListBulletIcon,
+  MessageCircleMoreIcon,
+  RefreshCwIcon,
+  Rocket01Icon,
+  SourceCodeIcon,
+  SwatchIcon,
+  UniversalAccessCircleIcon,
+  UserAdd01Icon,
+} from "@servi-ds/icons"
 import { FigmaLogo, NextLogo, NodeLogo, ShadcnLogo, TailwindLogo } from "./brand-icons"
 
-type DocIcon = ComponentType<{ className?: string; weight?: IconWeight }>
+type DocIcon = ComponentType<{ className?: string; variant?: IconVariant }>
 
 /**
  * Ícones que os blocos visuais do markdown (icon-cards, flow) aceitam pelo
@@ -32,31 +32,31 @@ type DocIcon = ComponentType<{ className?: string; weight?: IconWeight }>
  * citadas (node, next, tailwind, shadcn, figma) usam o próprio logo.
  */
 const DOC_ICONS: Record<string, DocIcon> = {
-  acessibilidade: PersonArmsSpreadIcon,
-  ajuda: ChatCircleDotsIcon,
-  arquivo: FileTextIcon,
-  cadastro: UserPlusIcon,
-  camadas: StackIcon,
-  check: CheckCircleIcon,
-  codigo: CodeIcon,
+  acessibilidade: UniversalAccessCircleIcon,
+  ajuda: MessageCircleMoreIcon,
+  arquivo: File02Icon,
+  cadastro: UserAdd01Icon,
+  camadas: Layers01Icon,
+  check: CheckmarkCircle02Icon,
+  codigo: SourceCodeIcon,
   componente: CubeIcon,
   figma: FigmaLogo,
-  icones: ShapesIcon,
+  icones: GeometricShapes01Icon,
   livro: BookOpenTextIcon,
-  lista: ListBulletsIcon,
+  lista: LeftToRightListBulletIcon,
   next: NextLogo,
   node: NodeLogo,
   pr: GitPullRequestIcon,
-  produto: DevicesIcon,
-  publicar: RocketLaunchIcon,
-  react: AtomIcon,
+  produto: ComputerPhoneSyncIcon,
+  publicar: Rocket01Icon,
+  react: Atom02Icon,
   shadcn: ShadcnLogo,
-  sincronizar: ArrowsClockwiseIcon,
+  sincronizar: RefreshCwIcon,
   tailwind: TailwindLogo,
-  tema: CircleHalfIcon,
-  terminal: TerminalWindowIcon,
-  tokens: SwatchesIcon,
-  velocidade: LightningIcon,
+  tema: ContrastIcon,
+  terminal: ComputerTerminal01Icon,
+  tokens: SwatchIcon,
+  velocidade: FlashIcon,
 }
 
 export function docIcon(name?: string): DocIcon | null {

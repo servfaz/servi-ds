@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { CaretUpDownIcon, CheckIcon } from "@phosphor-icons/react"
+import { Tick02Icon, UnfoldMoreIcon } from "@servi-ds/icons"
 
 import { cn } from "@/lib/utils"
 import {
@@ -29,7 +29,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "./popover"
 type ComboboxOption = {
   value: string
   label: string
-  /** Ícone Phosphor antes do texto. */
+  /** Ícone do Servi Icons antes do texto. */
   icon?: React.ReactNode
   /** Imagem ou miniatura antes do texto, como o Product Thumbnail. */
   media?: React.ReactNode
@@ -139,7 +139,7 @@ function Combobox(props: ComboboxProps) {
           )}
         >
           <span className="truncate">{triggerLabel}</span>
-          <CaretUpDownIcon aria-hidden className="size-4 shrink-0 text-(--color-foreground-muted)" />
+          <UnfoldMoreIcon aria-hidden className="size-4 shrink-0 text-(--color-foreground-muted)" />
         </button>
       </PopoverTrigger>
       <PopoverContent
@@ -185,8 +185,8 @@ function Combobox(props: ComboboxProps) {
                         </span>
                       </>
                     )}
-                    <CheckIcon
-                      weight="bold"
+                    <Tick02Icon
+                      strokeWidth={2}
                       className={cn(
                         "size-3.5 text-(--color-brand-foreground-default)",
                         isSelected ? "opacity-100" : "opacity-0"

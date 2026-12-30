@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils"
  * somados aos do Mantine (filled, light, dot, white), com a propriedade
  * `color` em todas as cores da camada Semantic: brand, as 17 cores cromáticas
  * da palette e neutral (palette/neutral; "slate" no Figma).
- * Ícone: passe um ícone Phosphor como filho (12px). No variant link o ícone
+ * Ícone: passe um ícone do Servi Icons como filho (12px). No variant link o ícone
  * vai depois do texto, como no Figma.
  *
  * Borda de 1px por dentro (sombra inset), como o stroke inside do Figma,

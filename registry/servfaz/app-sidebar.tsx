@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import type { Icon } from "@phosphor-icons/react"
+import type { Icon } from "@servi-ds/icons"
 
 import { cn } from "@/lib/utils"
 import { Separator } from "./separator"
@@ -29,7 +29,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "./tooltip"
  *   do sistema, só ícones, com tooltip. Divisor entre grupos de módulos.
  * - AppSidebar (App Sidebar collapsed=false): sidebar aberta de 256px com as
  *   funcionalidades do módulo ativo, título do módulo no topo, grupos com
- *   título e itens de 32px.
+ *   título, itens de 32px e rodapé com itens fixos (ex.: Configurações).
  * Módulos, itens e rotas chegam por props: o sistema não edita este arquivo.
  */
 
@@ -65,6 +65,8 @@ type AppLinkComponent = React.ElementType<{
   className?: string
   children?: React.ReactNode
   "aria-current"?: "page"
+  "aria-label"?: string
+  onClick?: React.MouseEventHandler<HTMLAnchorElement>
 }>
 
 /** O item está ativo quando a rota atual é a dele ou uma rota abaixo dela. */
@@ -95,7 +97,7 @@ function AppRailButton({
             disabled={module.disabled}
             onClick={() => onSelect?.(module)}
           >
-            <ModuleIcon weight={module.isActive ? "fill" : "light"} />
+            <ModuleIcon variant="stroke" strokeWidth={1.75} />
           </SidebarMenuButton>
         </TooltipTrigger>
         <TooltipContent side="right">{module.title}</TooltipContent>
@@ -184,7 +186,7 @@ function AppSidebarMenuItem({
   const active = item.isActive ?? isPathActive(item.url, currentPath)
   const content = (
     <>
-      <ItemIcon weight={active ? "fill" : "light"} />
+      <ItemIcon variant="stroke" strokeWidth={1.75} />
       <span>{item.title}</span>
     </>
   )
@@ -220,6 +222,8 @@ type AppSidebarProps = React.ComponentProps<typeof Sidebar> & {
   /** Nome do módulo ativo, no topo da sidebar. */
   title: string
   groups: AppSidebarGroup[]
+  /** Itens fixos no rodapé da sidebar aberta, como Configurações. */
+  footer?: AppSidebarItem[]
   /** Rota atual (ex.: `usePathname()` do Next.js), para marcar o item ativo. */
   currentPath?: string
   /** Componente de link, como o `Link` do Next.js. Padrão: `a`. */
@@ -235,6 +239,7 @@ function AppSidebar({
   className,
   title,
   groups,
+  footer = [],
   currentPath,
   linkComponent,
   mobileModules = [],
@@ -247,18 +252,19 @@ function AppSidebar({
       collapsible="offcanvas"
       className={cn(
         // Abaixo do cabeçalho e à direita do rail, com o canto superior
-        // esquerdo arredondado como no Figma.
+        // esquerdo arredondado e as bordas de cima e da esquerda em border/default,
+        // sem borda à direita, como no Figma.
         "top-(--header-height) h-[calc(100svh-var(--header-height))]! md:left-(--rail-width) md:group-data-[collapsible=offcanvas]:left-[calc(var(--rail-width)-var(--sidebar-width))]",
-        "overflow-hidden rounded-tl-(--radius-xl) border-t border-l border-(--color-border-default)",
+        "overflow-hidden rounded-tl-(--radius-xl) border-t border-l border-(--color-border-default) group-data-[side=left]:border-r-0!",
         className
       )}
       {...props}
     >
-      <SidebarHeader className="flex-row items-center justify-between gap-2 border-b border-(--color-border-muted) px-4 py-2">
+      <SidebarHeader className="flex-row items-center justify-between gap-2 border-b border-(--color-border-muted) py-2 pr-2 pl-4">
         <span className="truncate typo-sans-md-medium text-(--color-foreground-emphasis)">
           {title}
         </span>
-        <SidebarTrigger className="hidden md:inline-flex" />
+        <SidebarTrigger size="icon-xs" className="hidden md:inline-flex" />
       </SidebarHeader>
       <SidebarContent className="gap-2 px-2">
         {groups.map((group) => (
@@ -280,6 +286,21 @@ function AppSidebar({
           </SidebarGroup>
         ))}
       </SidebarContent>
+      {footer.length > 0 ? (
+        <SidebarFooter className="hidden md:flex">
+          <SidebarMenu>
+            {footer.map((item) => (
+              <AppSidebarMenuItem
+                key={item.title}
+                item={item}
+                soonLabel={soonLabel}
+                currentPath={currentPath}
+                linkComponent={linkComponent}
+              />
+            ))}
+          </SidebarMenu>
+        </SidebarFooter>
+      ) : null}
       {mobileModules.length > 0 ? (
         <SidebarFooter className="md:hidden">
           {/* No celular o rail some: os módulos ficam no rodapé da Sheet. */}
@@ -293,7 +314,7 @@ function AppSidebar({
                     disabled={module.disabled}
                     onClick={() => onModuleSelect?.(module)}
                   >
-                    <ModuleIcon weight={module.isActive ? "fill" : "light"} />
+                    <ModuleIcon variant="stroke" strokeWidth={1.75} />
                     <span>{module.title}</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>

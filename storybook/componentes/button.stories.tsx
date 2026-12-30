@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, fn } from "storybook/test"
-import { ArrowRightIcon, PlusIcon } from "@phosphor-icons/react"
+import { Add01Icon, ArrowRight02Icon } from "@servi-ds/icons"
 import { Button, buttonVariants } from "@/registry/servfaz/button"
 
 const variants = ["default", "outline", "ghost"] as const
@@ -71,7 +71,7 @@ export const Plataformas: Story = {
             </Button>
           ))}
           <Button {...args} platform={platform} size="icon" aria-label="Adicionar">
-            <PlusIcon />
+            <Add01Icon />
           </Button>
         </div>
       ))}
@@ -89,7 +89,7 @@ export const Tamanhos: Story = {
       ))}
       {iconSizes.map((size) => (
         <Button key={size} {...args} size={size} aria-label="Adicionar">
-          <PlusIcon />
+          <Add01Icon />
         </Button>
       ))}
     </div>
@@ -113,12 +113,12 @@ export const ComIcone: Story = {
   render: (args) => (
     <div className="flex flex-wrap items-center gap-3">
       <Button {...args}>
-        <PlusIcon />
+        <Add01Icon />
         Novo pedido
       </Button>
       <Button {...args} variant="outline">
         Continuar
-        <ArrowRightIcon />
+        <ArrowRight02Icon />
       </Button>
     </div>
   ),

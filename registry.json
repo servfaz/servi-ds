@@ -35,17 +35,6 @@
           "color-green-pea-800": "oklch(0.4396 0.0843 168.69)",
           "color-green-pea-900": "oklch(0.3511 0.0688 168.27)",
           "color-green-pea-950": "oklch(0.2508 0.0479 169.52)",
-          "color-gray-50": "oklch(0.9851 0 0)",
-          "color-gray-100": "oklch(0.9694 0.0011 197.14)",
-          "color-gray-200": "oklch(0.9231 0.0025 165.07)",
-          "color-gray-300": "oklch(0.8681 0.0026 165.07)",
-          "color-gray-400": "oklch(0.7108 0.0064 170.36)",
-          "color-gray-500": "oklch(0.5572 0.0076 159.92)",
-          "color-gray-600": "oklch(0.4661 0.0071 170.18)",
-          "color-gray-700": "oklch(0.4022 0.0043 174.27)",
-          "color-gray-800": "oklch(0.3243 0.0065 164.61)",
-          "color-gray-900": "oklch(0.2693 0.0047 174.07)",
-          "color-gray-950": "oklch(0.2123 0.0016 197.04)",
           "color-derby-50": "oklch(0.9781 0.0107 76.6)",
           "color-derby-100": "oklch(0.9322 0.0329 74.79)",
           "color-derby-200": "oklch(0.89 0.0493 71.11)",
@@ -117,6 +106,7 @@
           "radius-3xl": "1.5rem",
           "radius-4xl": "2rem",
           "radius-full": "9999px",
+          "icon-stroke-semibold": "0.09375rem",
           "opacity-1": "5%",
           "opacity-2": "8%",
           "opacity-3": "10%",
@@ -127,27 +117,27 @@
           "opacity-8": "50%",
           "opacity-9": "70%",
           "color-background-default": "var(--color-white)",
-          "color-background-subtle": "var(--color-gray-50)",
-          "color-background-muted": "var(--color-gray-100)",
-          "color-background-inverse": "var(--color-gray-950)",
-          "color-background-overlay": "color-mix(in srgb, var(--color-gray-950) var(--opacity-8), transparent)",
-          "color-foreground-emphasis": "var(--color-gray-950)",
-          "color-foreground-default": "var(--color-gray-700)",
-          "color-foreground-muted": "var(--color-gray-500)",
-          "color-foreground-subtle": "var(--color-gray-400)",
+          "color-background-subtle": "var(--color-neutral-50)",
+          "color-background-muted": "var(--color-neutral-100)",
+          "color-background-inverse": "var(--color-neutral-950)",
+          "color-background-overlay": "color-mix(in srgb, var(--color-neutral-950) var(--opacity-8), transparent)",
+          "color-foreground-emphasis": "var(--color-neutral-950)",
+          "color-foreground-default": "var(--color-neutral-600)",
+          "color-foreground-muted": "var(--color-neutral-500)",
+          "color-foreground-subtle": "var(--color-neutral-400)",
           "color-foreground-inverse": "var(--color-white)",
-          "color-border-default": "var(--color-gray-300)",
-          "color-border-muted": "var(--color-gray-200)",
-          "color-border-strong": "var(--color-gray-500)",
-          "color-border-focus": "var(--color-gray-700)",
+          "color-border-default": "var(--color-neutral-300)",
+          "color-border-muted": "var(--color-neutral-200)",
+          "color-border-strong": "var(--color-neutral-500)",
+          "color-border-focus": "var(--color-neutral-700)",
           "color-control-subtle": "var(--color-white)",
-          "color-control-subtle-hover": "var(--color-gray-50)",
-          "color-control-subtle-pressed": "var(--color-gray-100)",
-          "color-control-outline": "var(--color-gray-200)",
-          "color-control-outline-hover": "var(--color-gray-300)",
-          "color-control-outline-pressed": "var(--color-gray-300)",
-          "color-control-foreground-default": "var(--color-gray-800)",
-          "color-control-foreground-muted": "var(--color-gray-600)",
+          "color-control-subtle-hover": "var(--color-neutral-50)",
+          "color-control-subtle-pressed": "var(--color-neutral-100)",
+          "color-control-outline": "var(--color-neutral-200)",
+          "color-control-outline-hover": "var(--color-neutral-300)",
+          "color-control-outline-pressed": "var(--color-neutral-300)",
+          "color-control-foreground-default": "var(--color-neutral-800)",
+          "color-control-foreground-muted": "var(--color-neutral-600)",
           "color-brand-filled": "var(--color-green-pea-700)",
           "color-brand-filled-hover": "var(--color-green-pea-800)",
           "color-brand-filled-pressed": "var(--color-green-pea-900)",
@@ -587,47 +577,47 @@
           "color-palette-rose-foreground-muted": "var(--color-rose-500)",
           "color-palette-rose-foreground-subtle": "var(--color-rose-400)",
           "color-palette-rose-foreground-on-filled": "var(--color-white)",
-          "color-palette-neutral-filled": "var(--color-gray-500)",
-          "color-palette-neutral-filled-hover": "var(--color-gray-600)",
-          "color-palette-neutral-filled-pressed": "var(--color-gray-400)",
-          "color-palette-neutral-subtle": "var(--color-gray-100)",
-          "color-palette-neutral-subtle-hover": "var(--color-gray-200)",
-          "color-palette-neutral-subtle-pressed": "var(--color-gray-50)",
-          "color-palette-neutral-light": "color-mix(in srgb, var(--color-gray-500) var(--opacity-4), transparent)",
-          "color-palette-neutral-light-hover": "color-mix(in srgb, var(--color-gray-500) var(--opacity-5), transparent)",
-          "color-palette-neutral-light-pressed": "color-mix(in srgb, var(--color-gray-500) var(--opacity-6), transparent)",
-          "color-palette-neutral-outline": "var(--color-gray-500)",
-          "color-palette-neutral-outline-hover": "var(--color-gray-600)",
-          "color-palette-neutral-outline-pressed": "var(--color-gray-400)",
-          "color-palette-neutral-border": "var(--color-gray-200)",
-          "color-palette-neutral-border-focus": "var(--color-gray-500)",
-          "color-palette-neutral-foreground-emphasis": "var(--color-gray-900)",
-          "color-palette-neutral-foreground-default": "var(--color-gray-600)",
-          "color-palette-neutral-foreground-muted": "var(--color-gray-500)",
-          "color-palette-neutral-foreground-subtle": "var(--color-gray-400)",
+          "color-palette-neutral-filled": "var(--color-neutral-500)",
+          "color-palette-neutral-filled-hover": "var(--color-neutral-600)",
+          "color-palette-neutral-filled-pressed": "var(--color-neutral-400)",
+          "color-palette-neutral-subtle": "var(--color-neutral-100)",
+          "color-palette-neutral-subtle-hover": "var(--color-neutral-200)",
+          "color-palette-neutral-subtle-pressed": "var(--color-neutral-50)",
+          "color-palette-neutral-light": "color-mix(in srgb, var(--color-neutral-500) var(--opacity-4), transparent)",
+          "color-palette-neutral-light-hover": "color-mix(in srgb, var(--color-neutral-500) var(--opacity-5), transparent)",
+          "color-palette-neutral-light-pressed": "color-mix(in srgb, var(--color-neutral-500) var(--opacity-6), transparent)",
+          "color-palette-neutral-outline": "var(--color-neutral-500)",
+          "color-palette-neutral-outline-hover": "var(--color-neutral-600)",
+          "color-palette-neutral-outline-pressed": "var(--color-neutral-400)",
+          "color-palette-neutral-border": "var(--color-neutral-200)",
+          "color-palette-neutral-border-focus": "var(--color-neutral-500)",
+          "color-palette-neutral-foreground-emphasis": "var(--color-neutral-900)",
+          "color-palette-neutral-foreground-default": "var(--color-neutral-600)",
+          "color-palette-neutral-foreground-muted": "var(--color-neutral-500)",
+          "color-palette-neutral-foreground-subtle": "var(--color-neutral-400)",
           "color-palette-neutral-foreground-on-filled": "var(--color-white)"
         },
         "dark": {
-          "color-background-default": "var(--color-gray-800)",
-          "color-background-subtle": "var(--color-gray-900)",
-          "color-background-muted": "var(--color-gray-950)",
-          "color-background-inverse": "var(--color-gray-50)",
-          "color-background-overlay": "color-mix(in srgb, var(--color-gray-950) var(--opacity-9), transparent)",
-          "color-foreground-emphasis": "var(--color-gray-50)",
-          "color-foreground-default": "var(--color-gray-300)",
-          "color-foreground-subtle": "var(--color-gray-600)",
-          "color-foreground-inverse": "var(--color-gray-950)",
-          "color-border-default": "var(--color-gray-700)",
-          "color-border-muted": "var(--color-gray-800)",
-          "color-border-focus": "var(--color-gray-300)",
-          "color-control-subtle": "var(--color-gray-800)",
-          "color-control-subtle-hover": "var(--color-gray-700)",
-          "color-control-subtle-pressed": "var(--color-gray-600)",
-          "color-control-outline": "var(--color-gray-700)",
-          "color-control-outline-hover": "var(--color-gray-600)",
-          "color-control-outline-pressed": "var(--color-gray-500)",
-          "color-control-foreground-default": "var(--color-gray-100)",
-          "color-control-foreground-muted": "var(--color-gray-400)",
+          "color-background-default": "var(--color-neutral-800)",
+          "color-background-subtle": "var(--color-neutral-900)",
+          "color-background-muted": "var(--color-neutral-950)",
+          "color-background-inverse": "var(--color-neutral-50)",
+          "color-background-overlay": "color-mix(in srgb, var(--color-neutral-950) var(--opacity-9), transparent)",
+          "color-foreground-emphasis": "var(--color-neutral-50)",
+          "color-foreground-default": "var(--color-neutral-300)",
+          "color-foreground-subtle": "var(--color-neutral-600)",
+          "color-foreground-inverse": "var(--color-neutral-950)",
+          "color-border-default": "var(--color-neutral-700)",
+          "color-border-muted": "var(--color-neutral-800)",
+          "color-border-focus": "var(--color-neutral-300)",
+          "color-control-subtle": "var(--color-neutral-800)",
+          "color-control-subtle-hover": "var(--color-neutral-700)",
+          "color-control-subtle-pressed": "var(--color-neutral-600)",
+          "color-control-outline": "var(--color-neutral-700)",
+          "color-control-outline-hover": "var(--color-neutral-600)",
+          "color-control-outline-pressed": "var(--color-neutral-500)",
+          "color-control-foreground-default": "var(--color-neutral-100)",
+          "color-control-foreground-muted": "var(--color-neutral-400)",
           "color-brand-filled-hover": "var(--color-green-pea-600)",
           "color-brand-filled-pressed": "var(--color-green-pea-800)",
           "color-brand-subtle": "var(--color-green-pea-950)",
@@ -1043,24 +1033,24 @@
           "color-palette-rose-foreground-default": "var(--color-rose-200)",
           "color-palette-rose-foreground-muted": "var(--color-rose-400)",
           "color-palette-rose-foreground-subtle": "var(--color-rose-500)",
-          "color-palette-neutral-filled": "var(--color-gray-600)",
-          "color-palette-neutral-filled-hover": "var(--color-gray-500)",
-          "color-palette-neutral-filled-pressed": "var(--color-gray-700)",
-          "color-palette-neutral-subtle": "var(--color-gray-950)",
-          "color-palette-neutral-subtle-hover": "var(--color-gray-900)",
-          "color-palette-neutral-subtle-pressed": "var(--color-gray-800)",
-          "color-palette-neutral-light": "color-mix(in srgb, var(--color-gray-500) var(--opacity-5), transparent)",
-          "color-palette-neutral-light-hover": "color-mix(in srgb, var(--color-gray-500) var(--opacity-6), transparent)",
-          "color-palette-neutral-light-pressed": "color-mix(in srgb, var(--color-gray-500) var(--opacity-7), transparent)",
-          "color-palette-neutral-outline": "var(--color-gray-400)",
-          "color-palette-neutral-outline-hover": "var(--color-gray-300)",
-          "color-palette-neutral-outline-pressed": "var(--color-gray-200)",
-          "color-palette-neutral-border": "var(--color-gray-800)",
-          "color-palette-neutral-border-focus": "var(--color-gray-400)",
-          "color-palette-neutral-foreground-emphasis": "var(--color-gray-100)",
-          "color-palette-neutral-foreground-default": "var(--color-gray-200)",
-          "color-palette-neutral-foreground-muted": "var(--color-gray-400)",
-          "color-palette-neutral-foreground-subtle": "var(--color-gray-500)"
+          "color-palette-neutral-filled": "var(--color-neutral-600)",
+          "color-palette-neutral-filled-hover": "var(--color-neutral-500)",
+          "color-palette-neutral-filled-pressed": "var(--color-neutral-700)",
+          "color-palette-neutral-subtle": "var(--color-neutral-950)",
+          "color-palette-neutral-subtle-hover": "var(--color-neutral-900)",
+          "color-palette-neutral-subtle-pressed": "var(--color-neutral-800)",
+          "color-palette-neutral-light": "color-mix(in srgb, var(--color-neutral-500) var(--opacity-5), transparent)",
+          "color-palette-neutral-light-hover": "color-mix(in srgb, var(--color-neutral-500) var(--opacity-6), transparent)",
+          "color-palette-neutral-light-pressed": "color-mix(in srgb, var(--color-neutral-500) var(--opacity-7), transparent)",
+          "color-palette-neutral-outline": "var(--color-neutral-400)",
+          "color-palette-neutral-outline-hover": "var(--color-neutral-300)",
+          "color-palette-neutral-outline-pressed": "var(--color-neutral-200)",
+          "color-palette-neutral-border": "var(--color-neutral-800)",
+          "color-palette-neutral-border-focus": "var(--color-neutral-400)",
+          "color-palette-neutral-foreground-emphasis": "var(--color-neutral-100)",
+          "color-palette-neutral-foreground-default": "var(--color-neutral-200)",
+          "color-palette-neutral-foreground-muted": "var(--color-neutral-400)",
+          "color-palette-neutral-foreground-subtle": "var(--color-neutral-500)"
         }
       },
       "css": {
@@ -1877,6 +1867,25 @@
       ]
     },
     {
+      "name": "link",
+      "type": "registry:ui",
+      "title": "Link",
+      "description": "Link de texto com a identidade visual da Servfaz.",
+      "registryDependencies": [
+        "https://ds.servfaz.app/r/tokens.json"
+      ],
+      "dependencies": [
+        "@radix-ui/react-slot@^1.2.3"
+      ],
+      "files": [
+        {
+          "path": "registry/servfaz/link.tsx",
+          "target": "@ui/link.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "input",
       "type": "registry:ui",
@@ -1886,7 +1895,7 @@
         "https://ds.servfaz.app/r/tokens.json"
       ],
       "dependencies": [
-        "@phosphor-icons/react@^2.1.10"
+        "@servi-ds/icons@^0.1.0"
       ],
       "files": [
         {
@@ -1948,7 +1957,7 @@
       ],
       "dependencies": [
         "@radix-ui/react-checkbox@^1.4.1",
-        "@phosphor-icons/react@^2.1.10"
+        "@servi-ds/icons@^0.1.0"
       ],
       "files": [
         {
@@ -1990,7 +1999,7 @@
       ],
       "dependencies": [
         "class-variance-authority@^0.7.1",
-        "@phosphor-icons/react@^2.1.10"
+        "@servi-ds/icons@^0.1.0"
       ],
       "files": [
         {
@@ -2114,7 +2123,7 @@
       ],
       "dependencies": [
         "@radix-ui/react-dropdown-menu@^2.2.1",
-        "@phosphor-icons/react@^2.1.10"
+        "@servi-ds/icons@^0.1.0"
       ],
       "files": [
         {
@@ -2163,7 +2172,7 @@
       ],
       "dependencies": [
         "@tanstack/react-table@^8.21.3",
-        "@phosphor-icons/react@^2.1.10"
+        "@servi-ds/icons@^0.1.0"
       ],
       "files": [
         {
@@ -2204,7 +2213,7 @@
       ],
       "dependencies": [
         "@radix-ui/react-slot@^1.2.3",
-        "@phosphor-icons/react@^2.1.10"
+        "@servi-ds/icons@^0.1.0"
       ],
       "files": [
         {
@@ -2225,7 +2234,7 @@
       ],
       "dependencies": [
         "@radix-ui/react-accordion@^1.3.1",
-        "@phosphor-icons/react@^2.1.10"
+        "@servi-ds/icons@^0.1.0"
       ],
       "files": [
         {
@@ -2365,7 +2374,7 @@
       ],
       "dependencies": [
         "@radix-ui/react-dialog@^1.1.15",
-        "@phosphor-icons/react@^2.1.10"
+        "@servi-ds/icons@^0.1.0"
       ],
       "files": [
         {
@@ -2386,7 +2395,7 @@
         "https://ds.servfaz.app/r/button.json"
       ],
       "dependencies": [
-        "@phosphor-icons/react@^2.1.10"
+        "@servi-ds/icons@^0.1.0"
       ],
       "files": [
         {
@@ -2414,7 +2423,7 @@
       "dependencies": [
         "@radix-ui/react-slot@^1.2.3",
         "class-variance-authority@^0.7.1",
-        "@phosphor-icons/react@^2.1.10"
+        "@servi-ds/icons@^0.1.0"
       ],
       "files": [
         {
@@ -2458,7 +2467,7 @@
       ],
       "dependencies": [
         "react-day-picker@^9.14.0",
-        "@phosphor-icons/react@^2.1.10"
+        "@servi-ds/icons@^0.1.0"
       ],
       "files": [
         {
@@ -2498,7 +2507,7 @@
       ],
       "dependencies": [
         "embla-carousel-react@^8.6.0",
-        "@phosphor-icons/react@^2.1.10"
+        "@servi-ds/icons@^0.1.0"
       ],
       "files": [
         {
@@ -2560,7 +2569,7 @@
         "https://ds.servfaz.app/r/popover.json"
       ],
       "dependencies": [
-        "@phosphor-icons/react@^2.1.10"
+        "@servi-ds/icons@^0.1.0"
       ],
       "files": [
         {
@@ -2582,7 +2591,7 @@
       ],
       "dependencies": [
         "cmdk@^1.1.1",
-        "@phosphor-icons/react@^2.1.10"
+        "@servi-ds/icons@^0.1.0"
       ],
       "files": [
         {
@@ -2604,7 +2613,7 @@
       ],
       "dependencies": [
         "@radix-ui/react-context-menu@^2.4.1",
-        "@phosphor-icons/react@^2.1.10"
+        "@servi-ds/icons@^0.1.0"
       ],
       "files": [
         {
@@ -2628,7 +2637,7 @@
       "dependencies": [
         "date-fns@^4.4.0",
         "react-day-picker@^9.14.0",
-        "@phosphor-icons/react@^2.1.10"
+        "@servi-ds/icons@^0.1.0"
       ],
       "files": [
         {
@@ -2649,7 +2658,7 @@
       ],
       "dependencies": [
         "@radix-ui/react-dialog@^1.1.15",
-        "@phosphor-icons/react@^2.1.10"
+        "@servi-ds/icons@^0.1.0"
       ],
       "files": [
         {
@@ -2774,7 +2783,7 @@
       ],
       "dependencies": [
         "input-otp@^1.5.0",
-        "@phosphor-icons/react@^2.1.10"
+        "@servi-ds/icons@^0.1.0"
       ],
       "files": [
         {
@@ -2836,7 +2845,7 @@
       ],
       "dependencies": [
         "@radix-ui/react-menubar@^1.2.1",
-        "@phosphor-icons/react@^2.1.10"
+        "@servi-ds/icons@^0.1.0"
       ],
       "files": [
         {
@@ -2858,7 +2867,7 @@
       "dependencies": [
         "@radix-ui/react-navigation-menu@^1.4.1",
         "class-variance-authority@^0.7.1",
-        "@phosphor-icons/react@^2.1.10"
+        "@servi-ds/icons@^0.1.0"
       ],
       "files": [
         {
@@ -2879,7 +2888,7 @@
         "https://ds.servfaz.app/r/button.json"
       ],
       "dependencies": [
-        "@phosphor-icons/react@^2.1.10"
+        "@servi-ds/icons@^0.1.0"
       ],
       "files": [
         {
@@ -2900,7 +2909,7 @@
       ],
       "dependencies": [
         "react-resizable-panels@^3.0.6",
-        "@phosphor-icons/react@^2.1.10"
+        "@servi-ds/icons@^0.1.0"
       ],
       "files": [
         {
@@ -2942,7 +2951,7 @@
       ],
       "dependencies": [
         "@radix-ui/react-select@^2.4.1",
-        "@phosphor-icons/react@^2.1.10"
+        "@servi-ds/icons@^0.1.0"
       ],
       "files": [
         {
@@ -2983,7 +2992,7 @@
       ],
       "dependencies": [
         "sonner@^2.0.8",
-        "@phosphor-icons/react@^2.1.10"
+        "@servi-ds/icons@^0.1.0"
       ],
       "files": [
         {
@@ -3003,7 +3012,7 @@
         "https://ds.servfaz.app/r/tokens.json"
       ],
       "dependencies": [
-        "@phosphor-icons/react@^2.1.10"
+        "@servi-ds/icons@^0.1.0"
       ],
       "files": [
         {
@@ -3069,7 +3078,7 @@
         "https://ds.servfaz.app/r/tooltip.json"
       ],
       "dependencies": [
-        "@phosphor-icons/react@^2.1.10"
+        "@servi-ds/icons@^0.1.0"
       ],
       "files": [
         {
@@ -3091,7 +3100,7 @@
         "https://ds.servfaz.app/r/popover.json"
       ],
       "dependencies": [
-        "@phosphor-icons/react@^2.1.10"
+        "@servi-ds/icons@^0.1.0"
       ],
       "files": [
         {
@@ -3114,7 +3123,7 @@
         "https://ds.servfaz.app/r/sidebar.json"
       ],
       "dependencies": [
-        "@phosphor-icons/react@^2.1.10"
+        "@servi-ds/icons@^0.1.0"
       ],
       "files": [
         {
@@ -3138,7 +3147,7 @@
         "https://ds.servfaz.app/r/tooltip.json"
       ],
       "dependencies": [
-        "@phosphor-icons/react@^2.1.10"
+        "@servi-ds/icons@^0.1.0"
       ],
       "files": [
         {
@@ -3161,10 +3170,13 @@
         "https://ds.servfaz.app/r/sidebar.json",
         "https://ds.servfaz.app/r/tooltip.json",
         "https://ds.servfaz.app/r/app-launcher.json",
-        "https://ds.servfaz.app/r/app-sidebar.json"
+        "https://ds.servfaz.app/r/app-sidebar.json",
+        "https://ds.servfaz.app/r/popover.json",
+        "https://ds.servfaz.app/r/profile.json",
+        "https://ds.servfaz.app/r/avatar.json"
       ],
       "dependencies": [
-        "@phosphor-icons/react@^2.1.10"
+        "@servi-ds/icons@^0.1.0"
       ],
       "files": [
         {
@@ -3190,7 +3202,7 @@
         "https://ds.servfaz.app/r/app-sidebar.json"
       ],
       "dependencies": [
-        "@phosphor-icons/react@^2.1.10"
+        "@servi-ds/icons@^0.1.0"
       ],
       "files": [
         {
@@ -3213,7 +3225,7 @@
         "https://ds.servfaz.app/r/dropdown-menu.json"
       ],
       "dependencies": [
-        "@phosphor-icons/react@^2.1.10"
+        "@servi-ds/icons@^0.1.0"
       ],
       "files": [
         {
@@ -3235,7 +3247,7 @@
         "https://ds.servfaz.app/r/separator.json"
       ],
       "dependencies": [
-        "@phosphor-icons/react@^2.1.10"
+        "@servi-ds/icons@^0.1.0"
       ],
       "files": [
         {
@@ -3278,7 +3290,7 @@
         "https://ds.servfaz.app/r/input-group.json"
       ],
       "dependencies": [
-        "@phosphor-icons/react@^2.1.10"
+        "@servi-ds/icons@^0.1.0"
       ],
       "files": [
         {
@@ -3339,7 +3351,7 @@
         "https://ds.servfaz.app/r/progress.json"
       ],
       "dependencies": [
-        "@phosphor-icons/react@^2.1.10"
+        "@servi-ds/icons@^0.1.0"
       ],
       "files": [
         {
@@ -3378,7 +3390,7 @@
         "https://ds.servfaz.app/r/dialog.json"
       ],
       "dependencies": [
-        "@phosphor-icons/react@^2.1.10"
+        "@servi-ds/icons@^0.1.0"
       ],
       "files": [
         {
@@ -3417,7 +3429,7 @@
         "https://ds.servfaz.app/r/tokens.json"
       ],
       "dependencies": [
-        "@phosphor-icons/react@^2.1.10"
+        "@servi-ds/icons@^0.1.0"
       ],
       "files": [
         {
@@ -3439,12 +3451,31 @@
         "https://ds.servfaz.app/r/dropdown-menu.json"
       ],
       "dependencies": [
-        "@phosphor-icons/react@^2.1.10"
+        "@servi-ds/icons@^0.1.0"
       ],
       "files": [
         {
           "path": "registry/servfaz/activity-feed.tsx",
           "target": "@ui/activity-feed.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "profile",
+      "type": "registry:ui",
+      "title": "Profile",
+      "description": "Cartão da pessoa logada com banner, avatar, nome, e-mail e slot de ações da conta.",
+      "registryDependencies": [
+        "https://ds.servfaz.app/r/tokens.json",
+        "https://ds.servfaz.app/r/avatar.json"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/servfaz/profile.tsx",
+          "target": "@ui/profile.tsx",
           "type": "registry:ui"
         }
       ]
@@ -3460,13 +3491,42 @@
         "https://ds.servfaz.app/r/app-shell.json"
       ],
       "dependencies": [
-        "@phosphor-icons/react@^2.1.10"
+        "@servi-ds/icons@^0.1.0"
       ],
       "files": [
         {
           "path": "registry/servfaz/blocks/app-shell/page.tsx",
           "target": "app/app-shell/page.tsx",
           "type": "registry:page"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "login-exemplo",
+      "type": "registry:block",
+      "title": "Login (exemplo)",
+      "description": "Página de login dos colaboradores da Servfaz em /login, sem cadastro, com painel da marca e formulário de e-mail e senha.",
+      "registryDependencies": [
+        "https://ds.servfaz.app/r/tokens.json",
+        "https://ds.servfaz.app/r/button.json",
+        "https://ds.servfaz.app/r/input.json",
+        "https://ds.servfaz.app/r/label.json",
+        "https://ds.servfaz.app/r/link.json"
+      ],
+      "dependencies": [
+        "@servi-ds/icons@^0.1.0"
+      ],
+      "files": [
+        {
+          "path": "registry/servfaz/blocks/login/page.tsx",
+          "target": "app/login/page.tsx",
+          "type": "registry:page"
+        },
+        {
+          "path": "public/brand/servfaz-logo-branco.svg",
+          "target": "public/brand/servfaz-logo-branco.svg",
+          "type": "registry:file"
         }
       ]
     }

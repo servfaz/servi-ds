@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect } from "storybook/test"
-import { CaretDownIcon, MagnifyingGlassIcon } from "@phosphor-icons/react"
+import { ArrowDown01Icon, Search01Icon } from "@servi-ds/icons"
 import { Input } from "@/registry/servfaz/input"
 
 const meta = {
@@ -14,8 +14,8 @@ const meta = {
     label: "Label",
     optional: true,
     disabled: false,
-    leftIcon: <MagnifyingGlassIcon />,
-    rightIcon: <CaretDownIcon />,
+    leftIcon: <Search01Icon />,
+    rightIcon: <ArrowDown01Icon />,
   },
   argTypes: {
     variant: { control: "inline-radio", options: ["default", "floating"] },

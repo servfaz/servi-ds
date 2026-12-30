@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
-import { CommandIcon } from "@phosphor-icons/react"
+import { CommandIcon } from "@servi-ds/icons"
 
 import { Kbd, KbdGroup } from "@/registry/servfaz/kbd"
 

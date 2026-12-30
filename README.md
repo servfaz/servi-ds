@@ -53,10 +53,10 @@ O script fica em [`templates/instalar-servi-ds.sh`](./templates/instalar-servi-d
 
 ### Ícones
 
-O Servi DS usa só [Phosphor Icons](https://phosphoricons.com/):
+O Servi DS usa só [Servi Icons](https://github.com/servfaz/servi-icons):
 
 ```bash
-npm install @phosphor-icons/react
+npm install @servi-ds/icons
 ```
 
 O passo a passo completo está no [guia para desenvolvedores](https://ds.servfaz.app/docs/desenvolvedores).

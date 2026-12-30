@@ -1,5 +1,5 @@
 import * as React from "react"
-import { CaretLeftIcon, CaretRightIcon, DotsThreeIcon } from "@phosphor-icons/react"
+import { ArrowLeft01Icon, ArrowRight01Icon, MoreHorizontalIcon } from "@servi-ds/icons"
 
 import { cn } from "@/lib/utils"
 import { Button, buttonVariants } from "./button"
@@ -56,7 +56,7 @@ function PaginationLink({ className, isActive, size = "icon", ...props }: Pagina
 function PaginationPrevious({ className, ...props }: React.ComponentProps<typeof PaginationLink>) {
   return (
     <PaginationLink aria-label="Ir para a página anterior" size="default" className={cn("gap-1 px-2.5 sm:pl-2.5", className)} {...props}>
-      <CaretLeftIcon />
+      <ArrowLeft01Icon />
       <span className="hidden sm:block">Anterior</span>
     </PaginationLink>
   )
@@ -66,7 +66,7 @@ function PaginationNext({ className, ...props }: React.ComponentProps<typeof Pag
   return (
     <PaginationLink aria-label="Ir para a próxima página" size="default" className={cn("gap-1 px-2.5 sm:pr-2.5", className)} {...props}>
       <span className="hidden sm:block">Próxima</span>
-      <CaretRightIcon />
+      <ArrowRight01Icon />
     </PaginationLink>
   )
 }
@@ -79,7 +79,7 @@ function PaginationEllipsis({ className, ...props }: React.ComponentProps<"span"
       className={cn("flex size-9 items-center justify-center text-(--color-foreground-muted)", className)}
       {...props}
     >
-      <DotsThreeIcon className="size-4" />
+      <MoreHorizontalIcon className="size-4" />
       <span className="sr-only">Mais páginas</span>
     </span>
   )

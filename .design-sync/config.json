@@ -17,7 +17,7 @@
   "storyImports": {
     "shim": [
       "/registry/servfaz/",
-      "@phosphor-icons/react"
+      "@servi-ds/icons"
     ]
   },
   "extraEntries": [

@@ -10,6 +10,10 @@ description: Todos os componentes do Servi DS, separados por categoria. Abra um 
   title: Button
   href: /docs/componentes/button
   description: Botão com a identidade visual da Servfaz.
+- name: link
+  title: Link
+  href: /docs/componentes/link
+  description: Link de texto com sublinhado no hover.
 - name: button-group
   title: Button Group
   href: /docs/componentes/button-group
@@ -283,6 +287,10 @@ description: Todos os componentes do Servi DS, separados por categoria. Abra um 
   title: Activity Feed
   href: /docs/componentes/activity-feed
   description: Lista cronológica de eventos com autor, ação e data.
+- name: profile
+  title: Profile
+  href: /docs/componentes/profile
+  description: Cartão da pessoa logada com banner, avatar, nome, e-mail e ações da conta.
 ```
 
 ## Layout

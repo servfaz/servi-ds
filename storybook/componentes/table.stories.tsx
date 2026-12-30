@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
-import { FileTextIcon, ImageIcon } from "@phosphor-icons/react"
+import { File02Icon, Image01Icon } from "@servi-ds/icons"
 
 import { Avatar, AvatarFallback } from "@/registry/servfaz/avatar"
 import { Badge } from "@/registry/servfaz/badge"
@@ -117,7 +117,7 @@ export const CelulasCompostas: Story = {
             </TableCellMedia>
           </TableCell>
           <TableCell>
-            <TableCellMedia media={<TableCellThumbnail fallback={<ImageIcon />} />}>
+            <TableCellMedia media={<TableCellThumbnail fallback={<Image01Icon />} />}>
               <TableCellTitle>Capa da campanha</TableCellTitle>
               <TableCellMeta>
                 <span>Por <strong>Lisa Andrade</strong></span>
@@ -134,7 +134,7 @@ export const CelulasCompostas: Story = {
             </TableCellMedia>
           </TableCell>
           <TableCell>
-            <TableCellMedia media={<TableCellThumbnail size="sm" fallback={<FileTextIcon />} />}>
+            <TableCellMedia media={<TableCellThumbnail size="sm" fallback={<File02Icon />} />}>
               <TableCellTitle>Contrato.pdf</TableCellTitle>
               <TableCellDescription>2,4 MB</TableCellDescription>
             </TableCellMedia>

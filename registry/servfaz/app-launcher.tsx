@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import type { Icon } from "@phosphor-icons/react"
+import type { Icon } from "@servi-ds/icons"
 
 import { cn } from "@/lib/utils"
 import { Button } from "./button"
@@ -80,7 +80,7 @@ function AppLauncher({
             className
           )}
         >
-          <DotsNineCustomIcon />
+          <DotsNineCustomIcon className="size-5" />
         </Button>
       </PopoverTrigger>
       <PopoverContent
@@ -111,7 +111,7 @@ function AppLauncher({
                   )}
                 >
                   <span className="flex size-10 items-center justify-center overflow-hidden rounded-(--radius-lg) bg-(--color-brand-subtle) text-(--color-brand-foreground-default) [&_svg]:size-6">
-                    {app.logo ?? (AppIcon ? <AppIcon weight="duotone" /> : null)}
+                    {app.logo ?? (AppIcon ? <AppIcon /> : null)}
                   </span>
                   <span className="line-clamp-2 w-full">{app.name}</span>
                 </a>

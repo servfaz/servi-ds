@@ -8,12 +8,12 @@ import type { SVGProps } from "react"
  */
 
 type BrandIconProps = SVGProps<SVGSVGElement> & {
-  /** Aceito só para combinar com os ícones Phosphor; os logos não têm peso. */
-  weight?: string
+  /** Aceito só para combinar com os ícones do Servi Icons; os logos têm uma versão só. */
+  variant?: string
 }
 
 function brandIcon(path: string) {
-  return function BrandIcon({ weight: _weight, ...props }: BrandIconProps) {
+  return function BrandIcon({ variant: _variant, ...props }: BrandIconProps) {
     return (
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
         <path d={path} />

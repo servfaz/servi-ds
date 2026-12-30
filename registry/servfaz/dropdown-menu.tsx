@@ -2,14 +2,14 @@
 
 import * as React from "react"
 import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu"
-import { CaretRightIcon, CheckIcon, CircleIcon } from "@phosphor-icons/react"
+import { ArrowRight01Icon, CircleIcon, Tick02Icon } from "@servi-ds/icons"
 
 import { cn } from "@/lib/utils"
 
 /*
  * DropdownMenu - base do Dropdown Menu do shadcn com os tokens Semantic do
  * Servi DS. Mesma caixa do Popover (fundo default, borda default, raio xl).
- * Usado nas ações de linha do Data Table. Ícones Phosphor (16px).
+ * Usado nas ações de linha do Data Table. Ícones do Servi Icons (16px).
  * variant "destructive" no item: texto e ícone na cor de feedback danger.
  */
 
@@ -107,7 +107,7 @@ function DropdownMenuCheckboxItem({
     >
       <span className="pointer-events-none absolute left-2 flex size-4 items-center justify-center">
         <DropdownMenuPrimitive.ItemIndicator>
-          <CheckIcon weight="bold" className="size-3.5 text-(--color-brand-foreground-default)" />
+          <Tick02Icon strokeWidth={2} className="size-3.5 text-(--color-brand-foreground-default)" />
         </DropdownMenuPrimitive.ItemIndicator>
       </span>
       {children}
@@ -132,7 +132,7 @@ function DropdownMenuRadioItem({
     >
       <span className="pointer-events-none absolute left-2 flex size-4 items-center justify-center">
         <DropdownMenuPrimitive.ItemIndicator>
-          <CircleIcon weight="fill" className="size-2 text-(--color-brand-foreground-default)" />
+          <CircleIcon variant="solid" className="size-2 text-(--color-brand-foreground-default)" />
         </DropdownMenuPrimitive.ItemIndicator>
       </span>
       {children}
@@ -199,7 +199,7 @@ function DropdownMenuSubTrigger({
       {...props}
     >
       {children}
-      <CaretRightIcon className="ml-auto" />
+      <ArrowRight01Icon className="ml-auto" />
     </DropdownMenuPrimitive.SubTrigger>
   )
 }

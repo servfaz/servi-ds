@@ -28,11 +28,13 @@ Todo item `registry:ui` do `registry.json` tem página no site, no endereço `ht
 
 Componentes publicados em 16/11/2026 (63):
 
-`accordion`, `alert`, `alert-dialog`, `app-header`, `app-launcher`, `app-shell`, `app-side-panel`, `app-sidebar`, `aspect-ratio`, `avatar`, `badge`, `breadcrumb`, `button`, `button-group`, `calendar`, `card`, `carousel`, `chart`, `checkbox`, `collapsible`, `combobox`, `command`, `context-menu`, `data-table`, `date-picker`, `dialog`, `drawer`, `dropdown-menu`, `empty`, `field`, `form`, `hover-card`, `input`, `input-group`, `input-otp`, `item`, `kbd`, `label`, `menubar`, `navigation-menu`, `pagination`, `popover`, `progress`, `radio-group`, `resizable`, `scroll-area`, `search-bar`, `select`, `separator`, `sheet`, `sidebar`, `skeleton`, `slider`, `sonner`, `spinner`, `switch`, `table`, `table-group`, `tabs`, `textarea`, `toggle`, `toggle-group`, `tooltip`.
+`accordion`, `alert`, `alert-dialog`, `app-header`, `app-launcher`, `app-shell`, `app-side-panel`, `app-sidebar`, `aspect-ratio`, `avatar`, `badge`, `breadcrumb`, `button`, `button-group`, `calendar`, `card`, `carousel`, `chart`, `checkbox`, `collapsible`, `combobox`, `command`, `context-menu`, `data-table`, `date-picker`, `dialog`, `drawer`, `dropdown-menu`, `empty`, `field`, `form`, `hover-card`, `input`, `input-group`, `input-otp`, `item`, `kbd`, `label`, `link`, `menubar`, `navigation-menu`, `pagination`, `popover`, `progress`, `radio-group`, `resizable`, `scroll-area`, `search-bar`, `select`, `separator`, `sheet`, `sidebar`, `skeleton`, `slider`, `sonner`, `spinner`, `switch`, `table`, `table-group`, `tabs`, `textarea`, `toggle`, `toggle-group`, `tooltip`.
 
 Componentes publicados em 03/12/2026 (13), vindos das telas do SistLog:
 
 `activity-feed`, `app-panel-layout`, `bulk-action-bar`, `file-dropzone`, `filter-card`, `limit-meter`, `page-header`, `product-thumbnail`, `quantity-input`, `radio-card`, `search-select-dialog`, `split-button`, `status-timeline`.
+
+Componentes publicados em 30/12/2026 (2): `profile` e `link`.
 
 A lista de referência é sempre o `registry.json`. Componente novo ganha a página automática assim que a story existe.
 

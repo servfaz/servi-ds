@@ -14,8 +14,7 @@
  * O que não é repetido aqui:
  * - Coleção "Tailwind" do Figma (escalas red, blue, emerald etc.): é cópia do
  *   tema padrão do Tailwind v4, que já define --color-red-700 e afins. A
- *   exceção é a escala "gray": ela tem valores próprios do Servi DS e por isso
- *   é definida aqui, sobrescrevendo o gray do Tailwind.
+ *   escala neutra do Servi DS é a "neutral" do Tailwind, sem valores próprios.
  * - "spacing/*" da Global: é a mesma escala do Tailwind v4
  *   (calc(var(--spacing) * n)); use as classes do Tailwind (gap-2, px-3).
  *
@@ -56,19 +55,6 @@
   --color-green-pea-800: oklch(0.4396 0.0843 168.69); /* #0C614A */
   --color-green-pea-900: oklch(0.3511 0.0688 168.27); /* #044634 */
   --color-green-pea-950: oklch(0.2508 0.0479 169.52); /* #02291E */
-
-  /* Gray (coleção "Tailwind" do Figma, valores próprios do Servi DS) */
-  --color-gray-50: oklch(0.9851 0 0); /* #FAFAFA */
-  --color-gray-100: oklch(0.9694 0.0011 197.14); /* #F4F5F5 */
-  --color-gray-200: oklch(0.9231 0.0025 165.07); /* #E4E6E5 */
-  --color-gray-300: oklch(0.8681 0.0026 165.07); /* #D2D4D3 */
-  --color-gray-400: oklch(0.7108 0.0064 170.36); /* #9EA3A1 */
-  --color-gray-500: oklch(0.5572 0.0076 159.92); /* #707572 */
-  --color-gray-600: oklch(0.4661 0.0071 170.18); /* #565B59 */
-  --color-gray-700: oklch(0.4022 0.0043 174.27); /* #464948 */
-  --color-gray-800: oklch(0.3243 0.0065 164.61); /* #313533 */
-  --color-gray-900: oklch(0.2693 0.0047 174.07); /* #242726 */
-  --color-gray-950: oklch(0.2123 0.0016 197.04); /* #181919 */
 
   /* Derby */
   --color-derby-50: oklch(0.9781 0.0107 76.6); /* #FCF7F0 */
@@ -150,6 +136,9 @@
   --radius-3xl: 1.5rem;
   --radius-4xl: 2rem;
   --radius-full: 9999px;
+
+  /* Traço de ícone, por peso do texto que o ícone acompanha */
+  --icon-stroke-semibold: 0.09375rem;
 
   /* Opacity */
   --opacity-1: 5%;

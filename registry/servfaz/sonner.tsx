@@ -3,18 +3,18 @@
 import * as React from "react"
 import { toast as sonnerToast, Toaster as Sonner, type ToasterProps } from "sonner"
 import {
-  CheckCircleIcon,
-  InfoIcon,
-  SpinnerIcon,
-  WarningIcon,
-  XCircleIcon,
-} from "@phosphor-icons/react"
+  Alert02Icon,
+  CancelCircleIcon,
+  CheckmarkCircle02Icon,
+  InformationCircleIcon,
+  Loading03Icon,
+} from "@servi-ds/icons"
 
 /*
  * Toaster (Sonner) - base do Sonner do shadcn com os tokens Semantic do
  * Servi DS. Coloque um <Toaster /> na raiz e chame toast() deste arquivo.
  * Caixa em background/default, 356px, no canto inferior direito; ícones
- * Phosphor na cor de feedback de cada tipo. O Figma já tem Toast (6 tipos) e
+ * Servi Icons na cor de feedback de cada tipo. O Figma já tem Toast (6 tipos) e
  * Toaster no [SDS] Components.
  *
  * toast("Tarefa salva", { variant: "sucesso", description, action, duration })
@@ -62,11 +62,11 @@ function Toaster({ toastOptions, ...props }: ToasterProps) {
       className="toaster group"
       position="bottom-right"
       icons={{
-        success: <CheckCircleIcon weight="fill" className="size-4 text-(--color-feedback-success-foreground-default)" />,
-        info: <InfoIcon weight="fill" className="size-4 text-(--color-feedback-information-foreground-default)" />,
-        warning: <WarningIcon weight="fill" className="size-4 text-(--color-feedback-warning-foreground-default)" />,
-        error: <XCircleIcon weight="fill" className="size-4 text-(--color-feedback-danger-foreground-default)" />,
-        loading: <SpinnerIcon className="size-4 animate-spin text-(--color-foreground-muted)" />,
+        success: <CheckmarkCircle02Icon variant="solid" className="size-4 text-(--color-feedback-success-foreground-default)" />,
+        info: <InformationCircleIcon variant="solid" className="size-4 text-(--color-feedback-information-foreground-default)" />,
+        warning: <Alert02Icon variant="solid" className="size-4 text-(--color-feedback-warning-foreground-default)" />,
+        error: <CancelCircleIcon variant="solid" className="size-4 text-(--color-feedback-danger-foreground-default)" />,
+        loading: <Loading03Icon className="size-4 animate-spin text-(--color-foreground-muted)" />,
       }}
       style={
         {

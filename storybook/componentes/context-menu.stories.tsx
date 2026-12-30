@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, within } from "storybook/test"
-import { CopyIcon, PencilSimpleIcon, TrashIcon } from "@phosphor-icons/react"
+import { Copy01Icon, Delete02Icon, PencilEdit01Icon } from "@servi-ds/icons"
 
 import {
   ContextMenu,
@@ -32,12 +32,12 @@ export const Playground: Story = {
       </ContextMenuTrigger>
       <ContextMenuContent className="w-56">
         <ContextMenuItem>
-          <PencilSimpleIcon />
+          <PencilEdit01Icon />
           Renomear
           <ContextMenuShortcut>F2</ContextMenuShortcut>
         </ContextMenuItem>
         <ContextMenuItem>
-          <CopyIcon />
+          <Copy01Icon />
           Duplicar
         </ContextMenuItem>
         <ContextMenuSub>
@@ -50,7 +50,7 @@ export const Playground: Story = {
         <ContextMenuCheckboxItem checked>Fixar no topo</ContextMenuCheckboxItem>
         <ContextMenuSeparator />
         <ContextMenuItem variant="destructive">
-          <TrashIcon />
+          <Delete02Icon />
           Excluir
         </ContextMenuItem>
       </ContextMenuContent>

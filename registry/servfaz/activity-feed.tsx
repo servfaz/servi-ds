@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { ClockIcon, FunnelSimpleIcon } from "@phosphor-icons/react"
+import { Clock01Icon, ListFilterIcon } from "@servi-ds/icons"
 
 import { cn } from "@/lib/utils"
 import { Button } from "./button"
@@ -28,7 +28,7 @@ import {
 
 type ActivityFeedItem = {
   id: string
-  /** Ícone Phosphor do evento. Padrão: relógio. */
+  /** Ícone do Servi Icons do evento. Padrão: relógio. */
   icon?: React.ReactNode
   /** Ação, em semibold, depois do autor. Começa em minúscula: "criou a solicitação". */
   action: React.ReactNode
@@ -84,7 +84,7 @@ function ActivityFeed({
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" size="icon-sm" aria-label={filterLabel} title={filterLabel}>
-                <FunnelSimpleIcon />
+                <ListFilterIcon />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
@@ -125,7 +125,7 @@ function ActivityFeed({
                   aria-hidden="true"
                   className="flex size-8 shrink-0 items-center justify-center rounded-full border border-(--color-border-default) bg-(--color-background-subtle) text-(--color-foreground-muted) [&_svg]:size-4"
                 >
-                  {item.icon ?? <ClockIcon />}
+                  {item.icon ?? <Clock01Icon />}
                 </span>
                 <p className="m-0 min-w-0 pt-1.5 typo-sans-sm-regular text-(--color-foreground-muted) [overflow-wrap:anywhere]">
                   {item.author ? (

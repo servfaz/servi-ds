@@ -2,19 +2,19 @@ import type { Meta, StoryObj } from "@storybook/react-vite"
 import type { ColumnDef } from "@tanstack/react-table"
 import { expect, within } from "storybook/test"
 import {
-  CaretRightIcon,
-  EnvelopeSimpleIcon,
+  Add01Icon,
+  ArrowRight01Icon,
+  Delete02Icon,
+  Key01Icon,
   KeyboardIcon,
-  KeyIcon,
-  NotePencilIcon,
-  PencilSimpleIcon,
-  PlantIcon,
-  PlusIcon,
-  TrashIcon,
+  Mail01Icon,
+  PencilEdit01Icon,
+  PencilEdit02Icon,
+  Plant01Icon,
+  UserAdd01Icon,
   UserIcon,
-  UserPlusIcon,
-  VideoCameraIcon,
-} from "@phosphor-icons/react"
+  Video01Icon,
+} from "@servi-ds/icons"
 
 import { Avatar, AvatarFallback, AvatarGroup } from "@/registry/servfaz/avatar"
 import { Badge, type BadgeProps } from "@/registry/servfaz/badge"
@@ -142,16 +142,16 @@ const colunasUsuarios: ColumnDef<Usuario>[] = [
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem>
-            <PencilSimpleIcon />
+            <PencilEdit01Icon />
             Editar perfil
           </DropdownMenuItem>
           <DropdownMenuItem>
-            <KeyIcon />
+            <Key01Icon />
             Redefinir senha
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem variant="destructive">
-            <TrashIcon />
+            <Delete02Icon />
             Excluir
           </DropdownMenuItem>
         </DataTableRowActions>
@@ -237,7 +237,7 @@ function TabelaDeUsuarios(args: PlaygroundArgs) {
       actions={
         <Button size="lg">
           Adicionar cliente
-          <PlusIcon />
+          <Add01Icon />
         </Button>
       }
       selectionActions={() => (
@@ -348,7 +348,7 @@ const colunasMembros: ColumnDef<Membro>[] = [
     header: "Evento",
     cell: ({ row }) => (
       <span className="flex items-center gap-1.5 [&_svg]:size-4 [&_svg]:text-(--color-foreground-muted)">
-        {row.original.evento === "Cadastro" ? <UserPlusIcon /> : <EnvelopeSimpleIcon />}
+        {row.original.evento === "Cadastro" ? <UserAdd01Icon /> : <Mail01Icon />}
         {row.original.evento}
       </span>
     ),
@@ -360,7 +360,7 @@ const colunasMembros: ColumnDef<Membro>[] = [
     cell: ({ row }) => (
       <Button variant="link" size="sm" aria-label={`Detalhes de ${row.original.nome}`}>
         Detalhes
-        <CaretRightIcon />
+        <ArrowRight01Icon />
       </Button>
     ),
   },
@@ -514,10 +514,10 @@ type Publicacao = {
 }
 
 const publicacoes: Publicacao[] = [
-  { id: "1", titulo: "Boas práticas de marketing em vídeo", autor: "Lisa Andrade", data: "11 mar. 2025", icone: <VideoCameraIcon />, status: "Publicado" },
-  { id: "2", titulo: "Técnicas de crescimento", autor: "Daniel Pires", data: "10 mar. 2025", icone: <PlantIcon />, status: "Publicado" },
+  { id: "1", titulo: "Boas práticas de marketing em vídeo", autor: "Lisa Andrade", data: "11 mar. 2025", icone: <Video01Icon />, status: "Publicado" },
+  { id: "2", titulo: "Técnicas de crescimento", autor: "Daniel Pires", data: "10 mar. 2025", icone: <Plant01Icon />, status: "Publicado" },
   { id: "3", titulo: "Conteúdo gerado com IA", autor: "Alex Moura", data: "14 mar. 2025", icone: <KeyboardIcon />, status: "Rascunho" },
-  { id: "4", titulo: "10 dicas para posts que engajam", autor: "Joana Souza", data: "24 mar. 2025", icone: <NotePencilIcon />, status: "Publicado" },
+  { id: "4", titulo: "10 dicas para posts que engajam", autor: "Joana Souza", data: "24 mar. 2025", icone: <PencilEdit02Icon />, status: "Publicado" },
 ]
 
 const colunasPublicacoes: ColumnDef<Publicacao>[] = [

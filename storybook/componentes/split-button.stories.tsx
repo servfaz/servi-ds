@@ -1,24 +1,24 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, fn, screen } from "storybook/test"
 import {
-  ArrowCounterClockwiseIcon,
-  CalculatorIcon,
-  FileArrowUpIcon,
-  FilePlusIcon,
-  PencilSimpleIcon,
-  PlusIcon,
-  StackIcon,
-  TrashIcon,
-} from "@phosphor-icons/react"
+  Add01Icon,
+  CalculateIcon,
+  Delete02Icon,
+  FileAddIcon,
+  FileUploadIcon,
+  Layers01Icon,
+  PencilEdit01Icon,
+  UndoIcon,
+} from "@servi-ds/icons"
 
 import { SplitButton, type SplitButtonItem } from "@/registry/servfaz/split-button"
 
 const criarItems: SplitButtonItem[] = [
   { type: "label", label: "Criar a partir de" },
-  { label: "Solicitação padrão", icon: <StackIcon /> },
-  { label: "Solicitação anterior", icon: <ArrowCounterClockwiseIcon /> },
-  { label: "Contagem do posto", icon: <CalculatorIcon /> },
-  { label: "Em branco", icon: <FilePlusIcon /> },
+  { label: "Solicitação padrão", icon: <Layers01Icon /> },
+  { label: "Solicitação anterior", icon: <UndoIcon /> },
+  { label: "Contagem do posto", icon: <CalculateIcon /> },
+  { label: "Em branco", icon: <FileAddIcon /> },
 ]
 
 const meta = {
@@ -73,16 +73,16 @@ export const ComIconeEGrupos: Story = {
     label: "Adicionar itens",
     variant: "outline",
     size: "sm",
-    icon: <PlusIcon />,
+    icon: <Add01Icon />,
     menuLabel: "Mais opções de adicionar itens",
     items: [
-      { label: "Importar planilha", icon: <FileArrowUpIcon /> },
+      { label: "Importar planilha", icon: <FileUploadIcon /> },
       { type: "separator" },
       { type: "label", label: "Solicitação padrão" },
-      { label: "Editar solicitação padrão", icon: <PencilSimpleIcon /> },
-      { label: "Salvar quantidades como padrão", icon: <StackIcon /> },
+      { label: "Editar solicitação padrão", icon: <PencilEdit01Icon /> },
+      { label: "Salvar quantidades como padrão", icon: <Layers01Icon /> },
       { type: "separator" },
-      { label: "Excluir rascunho", icon: <TrashIcon />, variant: "destructive" },
+      { label: "Excluir rascunho", icon: <Delete02Icon />, variant: "destructive" },
     ],
   },
 }
@@ -101,8 +101,8 @@ export const TesteAcaoEMenu: Story = {
   tags: ["!autodocs"],
   args: {
     items: [
-      { label: "Solicitação padrão", icon: <StackIcon />, onSelect },
-      { label: "Em branco", icon: <FilePlusIcon /> },
+      { label: "Solicitação padrão", icon: <Layers01Icon />, onSelect },
+      { label: "Em branco", icon: <FileAddIcon /> },
     ],
   },
   play: async ({ args, canvas, userEvent }) => {

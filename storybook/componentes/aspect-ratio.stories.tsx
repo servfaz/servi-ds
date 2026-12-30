@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
-import { ImageIcon } from "@phosphor-icons/react"
+import { Image01Icon } from "@servi-ds/icons"
 
 import { AspectRatio } from "@/registry/servfaz/aspect-ratio"
 
@@ -17,7 +17,7 @@ type Story = StoryObj<typeof meta>
 export const Playground: Story = {
   render: (args) => (
     <AspectRatio {...args} className="flex items-center justify-center rounded-(--radius-xl) bg-(--color-background-muted) text-(--color-foreground-muted)">
-      <ImageIcon className="size-8" />
+      <Image01Icon className="size-8" />
     </AspectRatio>
   ),
 }

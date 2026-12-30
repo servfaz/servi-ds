@@ -124,17 +124,17 @@ body: "Marca, usuário, módulos, menus e rotas entram por props. Assim cada atu
 
     import Link from "next/link"
     import { usePathname } from "next/navigation"
-    import { HouseIcon, UsersIcon } from "@phosphor-icons/react"
+    import { Home03Icon, UserMultipleIcon } from "@servi-ds/icons"
     import { AppShell, type AppModule } from "@/components/ui/app-shell"
 
     const modulos: AppModule[][] = [[{
       title: "Logística",
-      icon: HouseIcon,
+      icon: Home03Icon,
       groups: [{
         label: "Dia a dia",
         items: [
-          { title: "Início", url: "/inicio", icon: HouseIcon },
-          { title: "Clientes", url: "/clientes", icon: UsersIcon },
+          { title: "Início", url: "/inicio", icon: Home03Icon },
+          { title: "Clientes", url: "/clientes", icon: UserMultipleIcon },
         ],
       }],
     }]]
@@ -176,8 +176,8 @@ body: "Marca, usuário, módulos, menus e rotas entram por props. Assim cada atu
   title: Tema claro e escuro
   description: "Os tokens já resolvem os dois modos. Basta alternar a classe `.dark`, por exemplo com `next-themes`."
 - icon: icones
-  title: Só Phosphor Icons
-  description: "Instale `@phosphor-icons/react`. Outras bibliotecas e SVG solto não são compatíveis."
+  title: Só Servi Icons
+  description: "Instale `@servi-ds/icons`. Outras bibliotecas e SVG solto não são compatíveis."
 - icon: tokens
   title: Sempre token
   description: "Nada de hex, px ou rgb soltos. Use `var(--nome-do-token)`."
@@ -193,12 +193,12 @@ body: "Marca, usuário, módulos, menus e rotas entram por props. Assim cada atu
 Exemplo com ícone e token:
 
 ```tsx
-import { CheckCircleIcon } from "@phosphor-icons/react"
+import { CheckmarkCircle02Icon } from "@servi-ds/icons"
 
 export function Confirmacao() {
   return (
     <p className="flex items-center gap-2 text-[var(--color-brand-foreground-default)]">
-      <CheckCircleIcon weight="duotone" />
+      <CheckmarkCircle02Icon />
       Tudo certo
     </p>
   )

@@ -63,7 +63,7 @@ function TableGroupTitle({ className, ...props }: React.ComponentProps<"h3">) {
 }
 
 type TableGroupCountProps = React.ComponentProps<typeof Badge> & {
-  /** Ícone Phosphor à esquerda do número. */
+  /** Ícone do Servi Icons à esquerda do número. */
   icon?: React.ReactNode
 }
 

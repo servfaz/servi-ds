@@ -9,6 +9,15 @@ export function ButtonThumb() {
   )
 }
 
+export function LinkThumb() {
+  return (
+    <Thumb>
+      <Bar x={88} y={70} w={64} h={7} tone="brand" />
+      <Box x={88} y={82} w={64} h={1.5} r={0} tone="brand" />
+    </Thumb>
+  )
+}
+
 export function ButtonGroupThumb() {
   return (
     <Thumb>

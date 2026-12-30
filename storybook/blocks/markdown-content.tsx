@@ -3,7 +3,7 @@ import type { Element } from "hast"
 import Markdown, { type Components } from "react-markdown"
 import remarkGfm from "remark-gfm"
 import { load as loadYaml } from "js-yaml"
-import { WarningCircleIcon } from "@phosphor-icons/react"
+import { AlertCircleIcon } from "@servi-ds/icons"
 import { slugify } from "./slugify"
 import { textMuted } from "./doc-styles"
 import { linkProps } from "./links"
@@ -134,7 +134,7 @@ function buildComponents(stories?: StoriesModule): Components {
       const data = (loadYaml(raw) as AlertBlockData) ?? {}
       return (
         <Alert variant={data.variant ?? "default"}>
-          <WarningCircleIcon />
+          <AlertCircleIcon />
           {data.title && <AlertTitle>{data.title}</AlertTitle>}
           {data.body && <AlertDescription>{data.body}</AlertDescription>}
         </Alert>

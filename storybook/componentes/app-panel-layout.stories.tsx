@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, fn } from "storybook/test"
-import { ClockCounterClockwiseIcon, FileTextIcon, ListChecksIcon } from "@phosphor-icons/react"
+import { CheckListIcon, File02Icon, HistoryIcon } from "@servi-ds/icons"
 
 import { AppPanelLayout } from "@/registry/servfaz/app-panel-layout"
 import { SidebarProvider } from "@/registry/servfaz/sidebar"
@@ -21,9 +21,9 @@ function Texto({ children }: { children: React.ReactNode }) {
 }
 
 const paineis = [
-  { id: "resumo", title: "Resumo", icon: FileTextIcon, content: <Texto>Conteúdo do resumo.</Texto> },
-  { id: "atividade", title: "Atividade", icon: ClockCounterClockwiseIcon, content: <Texto>Conteúdo da atividade.</Texto> },
-  { id: "tarefas", title: "Tarefas", icon: ListChecksIcon },
+  { id: "resumo", title: "Resumo", icon: File02Icon, content: <Texto>Conteúdo do resumo.</Texto> },
+  { id: "atividade", title: "Atividade", icon: HistoryIcon, content: <Texto>Conteúdo da atividade.</Texto> },
+  { id: "tarefas", title: "Tarefas", icon: CheckListIcon },
 ]
 
 const meta = {
@@ -43,7 +43,7 @@ const meta = {
   },
   decorators: [
     (Story) => (
-      <SidebarProvider className="[--header-height:calc(var(--spacing)*0)] [--side-panel-width:calc(var(--spacing)*88)]">
+      <SidebarProvider className="[--header-height:calc(var(--spacing)*0)] [--side-panel-width:calc(var(--spacing)*90)] [--side-panel-min-width:calc(var(--spacing)*90)] [--side-panel-max-width:calc(var(--spacing)*120)]">
         <Story />
       </SidebarProvider>
     ),

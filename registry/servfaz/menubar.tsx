@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import * as MenubarPrimitive from "@radix-ui/react-menubar"
-import { CaretRightIcon, CheckIcon, CircleIcon } from "@phosphor-icons/react"
+import { ArrowRight01Icon, CircleIcon, Tick02Icon } from "@servi-ds/icons"
 
 import { cn } from "@/lib/utils"
 import { menuContentClasses, menuItemClasses } from "./dropdown-menu"
@@ -119,7 +119,7 @@ function MenubarCheckboxItem({
     >
       <span className="pointer-events-none absolute left-2 flex size-4 items-center justify-center">
         <MenubarPrimitive.ItemIndicator>
-          <CheckIcon weight="bold" className="size-3.5 text-(--color-brand-foreground-default)" />
+          <Tick02Icon strokeWidth={2} className="size-3.5 text-(--color-brand-foreground-default)" />
         </MenubarPrimitive.ItemIndicator>
       </span>
       {children}
@@ -140,7 +140,7 @@ function MenubarRadioItem({
     >
       <span className="pointer-events-none absolute left-2 flex size-4 items-center justify-center">
         <MenubarPrimitive.ItemIndicator>
-          <CircleIcon weight="fill" className="size-2 text-(--color-brand-foreground-default)" />
+          <CircleIcon variant="solid" className="size-2 text-(--color-brand-foreground-default)" />
         </MenubarPrimitive.ItemIndicator>
       </span>
       {children}
@@ -201,7 +201,7 @@ function MenubarSubTrigger({
       {...props}
     >
       {children}
-      <CaretRightIcon className="ml-auto" />
+      <ArrowRight01Icon className="ml-auto" />
     </MenubarPrimitive.SubTrigger>
   )
 }

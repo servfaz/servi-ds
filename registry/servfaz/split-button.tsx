@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { CaretDownIcon } from "@phosphor-icons/react"
+import { ArrowDown01Icon } from "@servi-ds/icons"
 
 import { cn } from "@/lib/utils"
 import { Button } from "./button"
@@ -110,7 +110,7 @@ function SplitButton({
                   : "border-l! border-l-(--color-border-default)!")
             )}
           >
-            <CaretDownIcon />
+            <ArrowDown01Icon />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align={align}>

@@ -1,13 +1,13 @@
 import type { ReactNode } from "react"
-import { BookOpenTextIcon, ListBulletsIcon, PaletteIcon } from "@phosphor-icons/react"
+import { BookOpenTextIcon, LeftToRightListBulletIcon, PaintBoardIcon } from "@servi-ds/icons"
 import type { DocTab } from "./frontmatter"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./tabs"
 
-/** Ícone Phosphor de cada aba conhecida da estrutura padrão. */
+/** Ícone do Servi Icons de cada aba conhecida da estrutura padrão. */
 const TAB_ICONS: Record<string, ReactNode> = {
   documentacao: <BookOpenTextIcon />,
-  props: <ListBulletsIcon />,
-  tokens: <PaletteIcon />,
+  props: <LeftToRightListBulletIcon />,
+  tokens: <PaintBoardIcon />,
 }
 
 /**

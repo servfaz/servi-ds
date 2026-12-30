@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { MagnifyingGlassIcon } from "@phosphor-icons/react"
+import { Search01Icon } from "@servi-ds/icons"
 
 import { cn } from "@/lib/utils"
 import { Badge } from "./badge"
@@ -162,7 +162,7 @@ function SearchSelectDialog<T extends SearchSelectItem>({
           </div>
           <InputGroup>
             <InputGroupAddon>
-              <MagnifyingGlassIcon aria-hidden />
+              <Search01Icon aria-hidden />
             </InputGroupAddon>
             <InputGroupInput
               type="search"

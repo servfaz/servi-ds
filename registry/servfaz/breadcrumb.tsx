@@ -1,6 +1,6 @@
 import * as React from "react"
 import { Slot } from "@radix-ui/react-slot"
-import { DotsThreeIcon } from "@phosphor-icons/react"
+import { MoreHorizontalIcon } from "@servi-ds/icons"
 
 import { cn } from "@/lib/utils"
 
@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils"
  * BreadcrumbEllipsis no lugar dos níveis do meio a partir de 4.
  *
  * Texto Sans/xs/regular, intervalo de 8px, separador "/" e reticências com o
- * DotsThree do Phosphor (16px em uma caixa de 20px).
+ * MoreHorizontal do Servi Icons (16px em uma caixa de 20px).
  * Cor: o Figma usa a variável color-text-subtlest (#737373), que aqui é
  * foreground/muted da camada Semantic. Link ganha hover em foreground/emphasis.
  */
@@ -104,7 +104,7 @@ function BreadcrumbEllipsis({
       className={cn("flex size-5 items-center justify-center", className)}
       {...props}
     >
-      <DotsThreeIcon className="size-4" />
+      <MoreHorizontalIcon className="size-4" />
       <span className="sr-only">{label}</span>
     </span>
   )

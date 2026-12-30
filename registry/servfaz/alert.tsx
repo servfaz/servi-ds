@@ -3,18 +3,18 @@
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import {
-  CheckIcon,
-  InfoIcon,
-  WarningCircleIcon,
-  WarningIcon,
-  XIcon,
-} from "@phosphor-icons/react"
+  Alert02Icon,
+  AlertCircleIcon,
+  Cancel01Icon,
+  CheckmarkCircle02Icon,
+  InformationCircleIcon,
+} from "@servi-ds/icons"
 
 import { cn } from "@/lib/utils"
 
 /*
  * Alert - espelho do component set "Alert" do Figma ([SDS] Components).
- * Ícone de 24px (Phosphor, peso fill), título, descrição e botão de fechar
+ * Ícone de 24px (Servi Icons, versão solid), título, descrição e botão de fechar
  * opcional (X, peso light, 16px).
  * variant do Figma: default, destructive, warning, sucess (aqui "success") e
  * information. Fundo sólido, sem borda e sem sombra: background/default no
@@ -60,11 +60,11 @@ const alertVariants = cva(
 type AlertVariant = NonNullable<VariantProps<typeof alertVariants>["variant"]>
 
 const defaultIcons: Record<AlertVariant, React.ReactNode> = {
-  default: <InfoIcon weight="fill" />,
-  destructive: <WarningIcon weight="fill" />,
-  warning: <WarningCircleIcon weight="fill" />,
-  success: <CheckIcon weight="fill" />,
-  information: <InfoIcon weight="fill" />,
+  default: <InformationCircleIcon variant="solid" />,
+  destructive: <Alert02Icon variant="solid" />,
+  warning: <AlertCircleIcon variant="solid" />,
+  success: <CheckmarkCircle02Icon variant="solid" />,
+  information: <InformationCircleIcon variant="solid" />,
 }
 
 type AlertProps = React.ComponentProps<"div"> &
@@ -124,7 +124,7 @@ function Alert({
             "focus-visible:shadow-[inset_0_0_0_2px_var(--color-brand-border-focus)]"
           )}
         >
-          <XIcon weight="light" className="size-4" />
+          <Cancel01Icon className="size-4" />
         </button>
       ) : null}
     </div>

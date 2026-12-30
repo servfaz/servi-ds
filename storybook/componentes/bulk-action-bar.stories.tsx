@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, fn } from "storybook/test"
-import { ArchiveIcon, ArrowCounterClockwiseIcon, TrashIcon } from "@phosphor-icons/react"
+import { Archive02Icon, Delete02Icon, UndoIcon } from "@servi-ds/icons"
 
 import { BulkActionBar } from "@/registry/servfaz/bulk-action-bar"
 import { Button } from "@/registry/servfaz/button"
@@ -8,11 +8,11 @@ import { Button } from "@/registry/servfaz/button"
 const acoes = (
   <>
     <Button variant="outline" size="sm">
-      <ArrowCounterClockwiseIcon />
+      <UndoIcon />
       Zerar quantidades
     </Button>
     <Button variant="outline" size="sm">
-      <TrashIcon />
+      <Delete02Icon />
       Remover
     </Button>
   </>
@@ -60,7 +60,7 @@ export const ContagemPropria: Story = {
     label: (count: number) => `${count} tarefas selecionadas`,
     actions: (
       <Button variant="outline" size="sm">
-        <ArchiveIcon />
+        <Archive02Icon />
         Arquivar
       </Button>
     ),

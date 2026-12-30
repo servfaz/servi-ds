@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect } from "storybook/test"
-import { ClipboardTextIcon, KanbanIcon, UsersThreeIcon } from "@phosphor-icons/react"
+import { ClipboardListIcon, KanbanIcon, UserGroupIcon } from "@servi-ds/icons"
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/servfaz/tabs"
 
@@ -34,8 +34,8 @@ export const LineComIcone: Story = {
     <Tabs variant="line" defaultValue="tarefas" className="w-96">
       <TabsList aria-label="Visões do time">
         <TabsTrigger value="quadro"><KanbanIcon />Quadro</TabsTrigger>
-        <TabsTrigger value="time"><UsersThreeIcon />Visão do time</TabsTrigger>
-        <TabsTrigger value="tarefas"><ClipboardTextIcon />Todas as tarefas</TabsTrigger>
+        <TabsTrigger value="time"><UserGroupIcon />Visão do time</TabsTrigger>
+        <TabsTrigger value="tarefas"><ClipboardListIcon />Todas as tarefas</TabsTrigger>
       </TabsList>
     </Tabs>
   ),

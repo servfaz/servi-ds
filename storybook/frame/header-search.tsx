@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react"
-import { MagnifyingGlass } from "@phosphor-icons/react"
+import { Search01Icon } from "@servi-ds/icons"
 import { shortcutToHumanString, type API } from "storybook/manager-api"
 import { useSidebarSearch } from "./sidebar-search"
 import { SearchDialog } from "./search-dialog"
@@ -42,7 +42,7 @@ export function HeaderSearch({ api }: { api: API }) {
         aria-haspopup="dialog"
         onClick={() => setOpen(true)}
       >
-        <MagnifyingGlass className="frame-header__icon" weight="regular" aria-hidden />
+        <Search01Icon className="frame-header__icon" aria-hidden />
         <span className="frame-header__search-placeholder">Buscar</span>
         {shortcut && (
           <kbd className="frame-header__search-key" aria-hidden>

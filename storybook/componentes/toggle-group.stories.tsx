@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect } from "storybook/test"
-import { TextAlignCenterIcon, TextAlignLeftIcon, TextAlignRightIcon, TextBIcon, TextItalicIcon, TextUnderlineIcon } from "@phosphor-icons/react"
+import { TextAlignCenterIcon, TextAlignLeftIcon, TextAlignRightIcon, TextBoldIcon, TextItalicIcon, TextUnderlineIcon } from "@servi-ds/icons"
 
 import { ToggleGroup, ToggleGroupItem } from "@/registry/servfaz/toggle-group"
 
@@ -39,7 +39,7 @@ export const Multipla: Story = {
   render: () => (
     <ToggleGroup type="multiple" aria-label="Formatação">
       <ToggleGroupItem value="negrito" aria-label="Negrito">
-        <TextBIcon />
+        <TextBoldIcon />
       </ToggleGroupItem>
       <ToggleGroupItem value="italico" aria-label="Itálico">
         <TextItalicIcon />

@@ -2,15 +2,15 @@ import * as React from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import type { ColumnDef } from "@tanstack/react-table"
 import {
-  BugIcon,
-  ClipboardTextIcon,
+  Bug01Icon,
+  ClipboardListIcon,
   KanbanIcon,
-  MagnifyingGlassIcon,
-  RocketLaunchIcon,
-  SlidersHorizontalIcon,
-  TestTubeIcon,
-  UsersThreeIcon,
-} from "@phosphor-icons/react"
+  PreferenceHorizontalIcon,
+  Rocket01Icon,
+  Search01Icon,
+  TestTubeDiagonalIcon,
+  UserGroupIcon,
+} from "@servi-ds/icons"
 
 import { Avatar, AvatarFallback, AvatarGroup } from "@/registry/servfaz/avatar"
 import { Badge, type BadgeProps } from "@/registry/servfaz/badge"
@@ -77,10 +77,10 @@ const grupos: Grupo[] = [
 ]
 
 const iconeDoTipo: Record<Tipo, React.ReactNode> = {
-  Funcionalidade: <RocketLaunchIcon />,
-  Bug: <BugIcon />,
-  Revisão: <MagnifyingGlassIcon />,
-  Teste: <TestTubeIcon />,
+  Funcionalidade: <Rocket01Icon />,
+  Bug: <Bug01Icon />,
+  Revisão: <Search01Icon />,
+  Teste: <TestTubeDiagonalIcon />,
 }
 
 const corDaPrioridade: Record<Prioridade, NonNullable<BadgeProps["color"]>> = {
@@ -165,11 +165,11 @@ export const Playground: Story = {
             Quadro
           </TabsTrigger>
           <TabsTrigger value="time">
-            <UsersThreeIcon />
+            <UserGroupIcon />
             Visão do time
           </TabsTrigger>
           <TabsTrigger value="tarefas">
-            <ClipboardTextIcon />
+            <ClipboardListIcon />
             Todas as tarefas
           </TabsTrigger>
         </TabsList>
@@ -179,12 +179,12 @@ export const Playground: Story = {
           <TableGroupItem key={grupo.id} aria-labelledby={`grupo-${grupo.id}`}>
             <TableGroupHeader>
               <TableGroupTitle id={`grupo-${grupo.id}`}>{grupo.titulo}</TableGroupTitle>
-              <TableGroupCount icon={<ClipboardTextIcon />} aria-label={`${grupo.tarefas.length} tarefas`}>
+              <TableGroupCount icon={<ClipboardListIcon />} aria-label={`${grupo.tarefas.length} tarefas`}>
                 {grupo.tarefas.length}
               </TableGroupCount>
               <TableGroupActions>
                 <Button variant="outline" size="sm">
-                  <SlidersHorizontalIcon />
+                  <PreferenceHorizontalIcon />
                   Filtrar
                 </Button>
               </TableGroupActions>
@@ -277,7 +277,7 @@ function GruposComBusca() {
           placeholder="Buscar tarefas..."
           value={busca}
           onChange={(event) => setBusca(event.currentTarget.value)}
-          leftIcon={<MagnifyingGlassIcon />}
+          leftIcon={<Search01Icon />}
           className="w-full sm:w-64"
         />
       </div>
@@ -295,7 +295,7 @@ function GruposComBusca() {
               toolbarStart={
                 <>
                   <TableGroupTitle>{grupo.titulo}</TableGroupTitle>
-                  <TableGroupCount icon={<ClipboardTextIcon />}>{grupo.tarefas.length}</TableGroupCount>
+                  <TableGroupCount icon={<ClipboardListIcon />}>{grupo.tarefas.length}</TableGroupCount>
                 </>
               }
               filters={[

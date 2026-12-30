@@ -2,12 +2,12 @@
 
 import * as React from "react"
 import {
-  FileCsvIcon,
-  FileIcon,
-  FileXlsIcon,
-  UploadSimpleIcon,
-  WarningCircleIcon,
-} from "@phosphor-icons/react"
+  AlertCircleIcon,
+  Csv01Icon,
+  FileEmpty02Icon,
+  Upload01Icon,
+  Xls01Icon,
+} from "@servi-ds/icons"
 
 import { cn } from "@/lib/utils"
 import { Button } from "./button"
@@ -71,9 +71,9 @@ function acceptsFile(file: File, accept?: string) {
 
 function FileTypeIcon({ name }: { name?: string }) {
   const lower = (name ?? "").toLowerCase()
-  if (lower.endsWith(".xlsx") || lower.endsWith(".xls")) return <FileXlsIcon aria-hidden="true" />
-  if (lower.endsWith(".csv")) return <FileCsvIcon aria-hidden="true" />
-  return <FileIcon aria-hidden="true" />
+  if (lower.endsWith(".xlsx") || lower.endsWith(".xls")) return <Xls01Icon aria-hidden="true" />
+  if (lower.endsWith(".csv")) return <Csv01Icon aria-hidden="true" />
+  return <FileEmpty02Icon aria-hidden="true" />
 }
 
 function FileDropzone({
@@ -194,7 +194,7 @@ function FileDropzone({
           disabled && "text-(--color-foreground-subtle)"
         )}
       >
-        <UploadSimpleIcon />
+        <Upload01Icon />
       </span>
       <div className="flex flex-col gap-1">
         <span
@@ -245,7 +245,7 @@ function FileDropzone({
           role="alert"
           className="flex items-center gap-1.5 typo-sans-xs-medium text-(--color-feedback-danger-foreground-default) [&_svg]:size-4 [&_svg]:shrink-0"
         >
-          <WarningCircleIcon aria-hidden="true" />
+          <AlertCircleIcon aria-hidden="true" />
           {message}
         </p>
       ) : null}

@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { ImageIcon } from "@phosphor-icons/react"
+import { Image01Icon } from "@servi-ds/icons"
 
 import { cn } from "@/lib/utils"
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "./dialog"
@@ -53,7 +53,7 @@ function ProductThumbnail({ src, alt, size = 48, previewable, className }: Produ
     <img src={src} alt={canPreview ? "" : alt} onError={() => setFailed(true)} className="size-full object-cover" />
   ) : (
     <>
-      <ImageIcon aria-hidden="true" />
+      <Image01Icon aria-hidden="true" />
       <span className="sr-only">{alt}</span>
     </>
   )

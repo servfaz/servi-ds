@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import * as SelectPrimitive from "@radix-ui/react-select"
-import { CaretDownIcon, CaretUpIcon, CheckIcon } from "@phosphor-icons/react"
+import { ArrowDown01Icon, ArrowUp01Icon, Tick02Icon } from "@servi-ds/icons"
 
 import { cn } from "@/lib/utils"
 import { menuContentClasses } from "./dropdown-menu"
@@ -10,7 +10,7 @@ import { menuContentClasses } from "./dropdown-menu"
 /*
  * Select - base do Select do shadcn com os tokens Semantic do Servi DS.
  * Gatilho com a mesma caixa do Input (40px no default, 32px no sm, raio lg).
- * Lista com a caixa dos menus e check do Phosphor no item escolhido.
+ * Lista com a caixa dos menus e check do Servi Icons no item escolhido.
  * SelectItem aceita `description`: segunda linha só na lista, nunca no valor
  * mostrado no gatilho.
  * O Figma já tem Select no [SDS] Components.
@@ -57,7 +57,7 @@ function SelectTrigger({
     >
       {children}
       <SelectPrimitive.Icon asChild>
-        <CaretDownIcon />
+        <ArrowDown01Icon />
       </SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>
   )
@@ -136,7 +136,7 @@ function SelectItem({
     >
       <span className="absolute right-2 flex size-4 items-center justify-center">
         <SelectPrimitive.ItemIndicator>
-          <CheckIcon weight="bold" className="size-3.5 text-(--color-brand-foreground-default)" />
+          <Tick02Icon strokeWidth={2} className="size-3.5 text-(--color-brand-foreground-default)" />
         </SelectPrimitive.ItemIndicator>
       </span>
       {description ? (
@@ -176,7 +176,7 @@ function SelectScrollUpButton({
       className={cn("flex cursor-default items-center justify-center py-1 text-(--color-foreground-muted)", className)}
       {...props}
     >
-      <CaretUpIcon className="size-4" />
+      <ArrowUp01Icon className="size-4" />
     </SelectPrimitive.ScrollUpButton>
   )
 }
@@ -191,7 +191,7 @@ function SelectScrollDownButton({
       className={cn("flex cursor-default items-center justify-center py-1 text-(--color-foreground-muted)", className)}
       {...props}
     >
-      <CaretDownIcon className="size-4" />
+      <ArrowDown01Icon className="size-4" />
     </SelectPrimitive.ScrollDownButton>
   )
 }
