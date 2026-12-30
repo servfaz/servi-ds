@@ -151,6 +151,9 @@
   --radius-4xl: 2rem;
   --radius-full: 9999px;
 
+  /* Traço de ícone, por peso do texto que o ícone acompanha */
+  --icon-stroke-semibold: 0.09375rem;
+
   /* Opacity */
   --opacity-1: 5%;
   --opacity-2: 8%;

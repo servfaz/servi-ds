@@ -42,7 +42,7 @@
 
   /* Foreground */
   --color-foreground-emphasis: var(--color-gray-950);
-  --color-foreground-default: var(--color-gray-700);
+  --color-foreground-default: var(--color-gray-600);
   --color-foreground-muted: var(--color-gray-500);
   --color-foreground-subtle: var(--color-gray-400);
   --color-foreground-inverse: var(--color-white);
