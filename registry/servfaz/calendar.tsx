@@ -3,7 +3,7 @@
 import * as React from "react"
 import { DayPicker, getDefaultClassNames, type DayButton } from "react-day-picker"
 import { ptBR } from "react-day-picker/locale"
-import { CaretDownIcon, CaretLeftIcon, CaretRightIcon } from "@phosphor-icons/react"
+import { ArrowDown01Icon, ArrowLeft01Icon, ArrowRight01Icon } from "@servi-ds/icons"
 
 import { cn } from "@/lib/utils"
 import { Button, buttonVariants } from "./button"
@@ -116,9 +116,9 @@ function Calendar({
           <div data-slot="calendar" ref={rootRef} className={cn(className)} {...props} />
         ),
         Chevron: ({ className, orientation, ...props }) => {
-          if (orientation === "left") return <CaretLeftIcon className={cn("size-4", className)} {...props} />
-          if (orientation === "right") return <CaretRightIcon className={cn("size-4", className)} {...props} />
-          return <CaretDownIcon className={cn("size-4", className)} {...props} />
+          if (orientation === "left") return <ArrowLeft01Icon className={cn("size-4", className)} {...props} />
+          if (orientation === "right") return <ArrowRight01Icon className={cn("size-4", className)} {...props} />
+          return <ArrowDown01Icon className={cn("size-4", className)} {...props} />
         },
         DayButton: CalendarDayButton,
         WeekNumber: ({ children, ...props }) => (

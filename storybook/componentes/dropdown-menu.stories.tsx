@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, fn, within } from "storybook/test"
-import { DotsThreeIcon, KeyIcon, PencilSimpleIcon, TrashIcon } from "@phosphor-icons/react"
+import { Delete02Icon, Key01Icon, MoreHorizontalIcon, PencilEdit01Icon } from "@servi-ds/icons"
 
 import { Button } from "@/registry/servfaz/button"
 import {
@@ -30,24 +30,24 @@ export const Playground: Story = {
     <DropdownMenu {...args}>
       <DropdownMenuTrigger asChild>
         <Button variant="secondary" size="icon-sm" className="rounded-full" aria-label="Ações">
-          <DotsThreeIcon weight="bold" />
+          <MoreHorizontalIcon strokeWidth={2} />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-52">
         <DropdownMenuLabel>Conta</DropdownMenuLabel>
         <DropdownMenuItem onSelect={aoEditar}>
-          <PencilSimpleIcon />
+          <PencilEdit01Icon />
           Editar perfil
           <DropdownMenuShortcut>Ctrl E</DropdownMenuShortcut>
         </DropdownMenuItem>
         <DropdownMenuItem>
-          <KeyIcon />
+          <Key01Icon />
           Redefinir senha
         </DropdownMenuItem>
         <DropdownMenuCheckboxItem checked>Receber avisos</DropdownMenuCheckboxItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem variant="destructive">
-          <TrashIcon />
+          <Delete02Icon />
           Excluir
         </DropdownMenuItem>
       </DropdownMenuContent>

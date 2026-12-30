@@ -1,5 +1,5 @@
 import * as React from "react"
-import { CheckIcon, CopyIcon } from "@phosphor-icons/react"
+import { Copy01Icon, Tick02Icon } from "@servi-ds/icons"
 import { Button } from "@/registry/servfaz/button"
 import { cn } from "@/lib/utils"
 
@@ -31,9 +31,9 @@ export function CopyButton({
       className={cn("gap-1.5", className)}
     >
       {copied ? (
-        <CheckIcon className="size-3.5" />
+        <Tick02Icon className="size-3.5" />
       ) : (
-        <CopyIcon className="size-3.5" />
+        <Copy01Icon className="size-3.5" />
       )}
       {copied ? copiedLabel : label}
     </Button>

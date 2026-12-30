@@ -3,7 +3,7 @@
 import * as React from "react"
 import { Slot } from "@radix-ui/react-slot"
 import { cva, type VariantProps } from "class-variance-authority"
-import { SidebarSimpleIcon } from "@phosphor-icons/react"
+import { SidebarLeftIcon } from "@servi-ds/icons"
 
 import { cn } from "@/lib/utils"
 import { Button } from "./button"
@@ -314,7 +314,7 @@ function SidebarTrigger({
       }}
       {...props}
     >
-      <SidebarSimpleIcon />
+      <SidebarLeftIcon />
       <span className="sr-only">Abrir ou recolher o menu</span>
     </Button>
   )

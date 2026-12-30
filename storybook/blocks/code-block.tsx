@@ -1,5 +1,5 @@
 import * as React from "react"
-import { CaretDownIcon, CaretUpIcon } from "@phosphor-icons/react"
+import { ArrowDown01Icon, ArrowUp01Icon } from "@servi-ds/icons"
 import { Button } from "@/registry/servfaz/button"
 import { cn } from "@/lib/utils"
 import { CopyButton } from "./copy-button"
@@ -87,9 +87,9 @@ export function CodeBlock({
             className="gap-1.5"
           >
             {expanded ? (
-              <CaretUpIcon className="size-3.5" />
+              <ArrowUp01Icon className="size-3.5" />
             ) : (
-              <CaretDownIcon className="size-3.5" />
+              <ArrowDown01Icon className="size-3.5" />
             )}
             {expanded ? "Mostrar menos" : "Mostrar código completo"}
           </Button>

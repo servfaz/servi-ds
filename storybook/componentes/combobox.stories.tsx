@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, within } from "storybook/test"
 
-import { PackageIcon } from "@phosphor-icons/react"
+import { PackageIcon } from "@servi-ds/icons"
 
 import { Combobox, type ComboboxOption } from "@/registry/servfaz/combobox"
 

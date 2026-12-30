@@ -1,5 +1,5 @@
 import { Fragment } from "react"
-import { ArrowDownIcon, ArrowRightIcon } from "@phosphor-icons/react"
+import { ArrowDown02Icon, ArrowRight02Icon } from "@servi-ds/icons"
 import { cn } from "@/lib/utils"
 import { docIcon } from "./doc-icons"
 import { InlineMarkdown } from "./inline-markdown"
@@ -31,7 +31,7 @@ function FlowNode({ icon, title, description, last }: FlowStepData & { last: boo
               : "bg-[var(--color-brand-subtle)] text-[var(--color-brand-foreground-default)]"
           )}
         >
-          <IconComponent weight="duotone" className="size-5" />
+          <IconComponent className="size-5" />
         </span>
       )}
       <span className="text-sm font-semibold text-[var(--color-foreground-emphasis)]">{title}</span>
@@ -56,8 +56,8 @@ export function FlowDiagram({ steps }: { steps: FlowStepData[] }) {
         <Fragment key={step.title}>
           {index > 0 && (
             <span className="flex shrink-0 justify-center text-[var(--color-brand-foreground-muted)]">
-              <ArrowDownIcon weight="bold" className="size-4 md:hidden" />
-              <ArrowRightIcon weight="bold" className="hidden size-4 md:block" />
+              <ArrowDown02Icon strokeWidth={2} className="size-4 md:hidden" />
+              <ArrowRight02Icon strokeWidth={2} className="hidden size-4 md:block" />
             </span>
           )}
           <FlowNode {...step} last={index === steps.length - 1} />

@@ -1,4 +1,4 @@
-import { ArrowSquareOutIcon } from "@phosphor-icons/react"
+import { LinkSquare02Icon } from "@servi-ds/icons"
 import { isExternal, linkProps } from "./links"
 import { textMuted } from "./doc-styles"
 
@@ -49,7 +49,7 @@ export function ResourceCard({
           <h3 className="text-lg font-bold tracking-tight text-[var(--color-foreground-emphasis)] transition-colors group-hover:text-[var(--color-brand-foreground-default)]">
             {title}
           </h3>
-          {external && <ArrowSquareOutIcon className={`size-3.5 ${textMuted}`} />}
+          {external && <LinkSquare02Icon className={`size-3.5 ${textMuted}`} />}
         </div>
         <p className={`text-sm ${textMuted}`}>{description}</p>
       </div>

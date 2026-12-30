@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect } from "storybook/test"
-import { StarIcon, TextBIcon, TextItalicIcon } from "@phosphor-icons/react"
+import { StarIcon, TextBoldIcon, TextItalicIcon } from "@servi-ds/icons"
 
 import { Toggle } from "@/registry/servfaz/toggle"
 
@@ -21,7 +21,7 @@ type Story = StoryObj<typeof meta>
 export const Playground: Story = {
   render: (args) => (
     <Toggle {...args}>
-      <TextBIcon />
+      <TextBoldIcon />
     </Toggle>
   ),
 }

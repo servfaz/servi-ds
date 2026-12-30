@@ -1,7 +1,7 @@
 import * as React from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, fn } from "storybook/test"
-import { ArrowUUpLeftIcon, PackageIcon, PaperPlaneTiltIcon, TruckIcon } from "@phosphor-icons/react"
+import { ArrowTurnBackwardIcon, PackageIcon, SentIcon, TruckIcon } from "@servi-ds/icons"
 
 import { FilterCard } from "@/registry/servfaz/filter-card"
 
@@ -13,7 +13,7 @@ const meta = {
     label: "A enviar",
     value: "3",
     hint: "Prazo de envio: 25/11/2026",
-    icon: <PaperPlaneTiltIcon />,
+    icon: <SentIcon />,
     disabled: false,
   },
   argTypes: {
@@ -50,8 +50,8 @@ export const Desabilitado: Story = {
 }
 
 const cards = [
-  { id: "enviar", label: "A enviar", value: "3", hint: "Prazo de envio: 25/11/2026", icon: <PaperPlaneTiltIcon /> },
-  { id: "devolvidas", label: "Devolvidas", value: "1", hint: "Corrija e envie de novo", icon: <ArrowUUpLeftIcon /> },
+  { id: "enviar", label: "A enviar", value: "3", hint: "Prazo de envio: 25/11/2026", icon: <SentIcon /> },
+  { id: "devolvidas", label: "Devolvidas", value: "1", hint: "Corrija e envie de novo", icon: <ArrowTurnBackwardIcon /> },
   { id: "parcial", label: "Entregues em parte", value: "2", hint: "Próxima entrega: 02/12/2026", icon: <TruckIcon /> },
   { id: "recebimento", label: "Aguardando recebimento", value: "4", hint: "Confirme ao receber", icon: <PackageIcon /> },
 ]

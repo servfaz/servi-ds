@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import {
-  ChartBarIcon,
-  FileTextIcon,
-  GearIcon,
-  HouseIcon,
-  UsersIcon,
-} from "@phosphor-icons/react"
+  ChartColumnIcon,
+  File02Icon,
+  Home03Icon,
+  Settings01Icon,
+  UserMultipleIcon,
+} from "@servi-ds/icons"
 import {
   Sidebar,
   SidebarContent,
@@ -26,10 +26,10 @@ import {
 } from "@/registry/servfaz/sidebar"
 
 const itens = [
-  { title: "Início", icon: HouseIcon, active: true },
-  { title: "Clientes", icon: UsersIcon },
-  { title: "Contratos", icon: FileTextIcon, badge: 3 },
-  { title: "Financeiro", icon: ChartBarIcon },
+  { title: "Início", icon: Home03Icon, active: true },
+  { title: "Clientes", icon: UserMultipleIcon },
+  { title: "Contratos", icon: File02Icon, badge: 3 },
+  { title: "Financeiro", icon: ChartColumnIcon },
 ]
 
 type Args = {
@@ -63,7 +63,7 @@ function Exemplo({ variant, collapsible, side, defaultOpen }: Args) {
                 {itens.map(({ title, icon: Icone, active, badge }) => (
                   <SidebarMenuItem key={title}>
                     <SidebarMenuButton isActive={active} tooltip={title}>
-                      <Icone weight={active ? "fill" : "regular"} />
+                      <Icone variant={active ? "solid" : "stroke"} />
                       <span>{title}</span>
                     </SidebarMenuButton>
                     {badge ? <SidebarMenuBadge>{badge}</SidebarMenuBadge> : null}
@@ -77,7 +77,7 @@ function Exemplo({ variant, collapsible, side, defaultOpen }: Args) {
           <SidebarMenu>
             <SidebarMenuItem>
               <SidebarMenuButton tooltip="Configurações">
-                <GearIcon />
+                <Settings01Icon />
                 <span>Configurações</span>
               </SidebarMenuButton>
             </SidebarMenuItem>

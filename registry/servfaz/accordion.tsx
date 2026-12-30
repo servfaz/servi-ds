@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import * as AccordionPrimitive from "@radix-ui/react-accordion"
-import { CaretDownIcon } from "@phosphor-icons/react"
+import { ArrowDown01Icon } from "@servi-ds/icons"
 
 import { cn } from "@/lib/utils"
 
@@ -47,7 +47,7 @@ function AccordionTrigger({
         {...props}
       >
         {children}
-        <CaretDownIcon className="pointer-events-none size-4 shrink-0 translate-y-0.5 text-(--color-foreground-muted) transition-transform duration-200" />
+        <ArrowDown01Icon className="pointer-events-none size-4 shrink-0 translate-y-0.5 text-(--color-foreground-muted) transition-transform duration-200" />
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
   )

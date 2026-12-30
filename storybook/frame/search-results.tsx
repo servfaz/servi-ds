@@ -1,11 +1,11 @@
 import React, { useEffect, useRef } from "react"
-import { Bookmark, FileText, Flask } from "@phosphor-icons/react"
+import { Bookmark01Icon, File02Icon, TestTube01Icon, type Icon } from "@servi-ds/icons"
 import type { SearchEntry, SearchKind } from "./search-index"
 
-const KIND_ICONS: Record<SearchKind, typeof FileText> = {
-  docs: FileText,
-  story: Bookmark,
-  test: Flask,
+const KIND_ICONS: Record<SearchKind, Icon> = {
+  docs: File02Icon,
+  story: Bookmark01Icon,
+  test: TestTube01Icon,
 }
 
 export const resultId = (index: number) => `frame-search-result-${index}`
@@ -51,7 +51,7 @@ export function SearchResults({
             onMouseMove={() => onHover(index)}
             onClick={() => onSelect(entry)}
           >
-            <Icon className="frame-header__icon" weight="regular" aria-hidden />
+            <Icon className="frame-header__icon" aria-hidden />
             <span className="frame-search__result-text">
               <span className="frame-search__result-label">{entry.label}</span>
               <span className="frame-search__result-path">{entry.path}</span>

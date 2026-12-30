@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
-import { ArrowLeftIcon, ArrowRightIcon, CaretDownIcon, MagnifyingGlassIcon } from "@phosphor-icons/react"
+import { ArrowDown01Icon, ArrowLeft02Icon, ArrowRight02Icon, Search01Icon } from "@servi-ds/icons"
 
 import { Button } from "@/registry/servfaz/button"
 import { ButtonGroup, ButtonGroupSeparator, ButtonGroupText } from "@/registry/servfaz/button-group"
@@ -20,13 +20,13 @@ export const Playground: Story = {
   render: (args) => (
     <ButtonGroup {...args} aria-label="Navegação">
       <Button variant="outline">
-        <ArrowLeftIcon />
+        <ArrowLeft02Icon />
         Anterior
       </Button>
       <Button variant="outline">Hoje</Button>
       <Button variant="outline">
         Próximo
-        <ArrowRightIcon />
+        <ArrowRight02Icon />
       </Button>
     </ButtonGroup>
   ),
@@ -39,7 +39,7 @@ export const ComSeparador: Story = {
       <Button>Salvar</Button>
       <ButtonGroupSeparator />
       <Button size="icon" aria-label="Mais opções de salvar">
-        <CaretDownIcon />
+        <ArrowDown01Icon />
       </Button>
     </ButtonGroup>
   ),
@@ -53,7 +53,7 @@ export const ComCampo: Story = {
       <InputGroup className="w-56">
         <InputGroupInput placeholder="Buscar..." aria-label="Buscar clientes" />
         <InputGroupAddon>
-          <MagnifyingGlassIcon />
+          <Search01Icon />
         </InputGroupAddon>
       </InputGroup>
       <Button variant="outline">Buscar</Button>

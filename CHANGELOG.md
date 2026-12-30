@@ -10,6 +10,10 @@ Enquanto um release não é cortado, a coluna Versão leva `Não lançado`, e o 
 
 | Versão | Data | Categoria | Item | Descrição |
 | --- | --- | --- | --- | --- |
+| Não lançado | 30/12/2026 | Alterado | `App Sidebar` | Ícones dos módulos (rail e rodapé do celular) e dos itens de navegação passam de `variant="solid"` para `variant="stroke"`, com `strokeWidth` 1.75. |
+<!-- nivel: PATCH -->
+| Não lançado | 30/12/2026 | Alterado | `Ícones` | Todos os itens com ícone trocam `@phosphor-icons/react` por `@servi-ds/icons` (Servi Icons). `weight="fill"` vira `variant="solid"`; os outros pesos viram traço. No `App Sidebar`, `App Panel Layout` e `App Launcher`, a prop `icon` passa a receber ícone do Servi Icons: o sistema precisa trocar os ícones que envia a eles. |
+<!-- nivel: MAJOR -->
 | Não lançado | 30/12/2026 | Adicionado | `Login (exemplo)` | Bloco `login-exemplo` publicado em `registry.json`: página de login dos colaboradores da Servfaz em `/login`, sem cadastro, com painel da marca, e-mail e senha com rótulo visível, mostrar senha, esqueci minha senha, Entrar com ServAuth e links de suporte, privacidade e termos. Depende de `button`, `input` e `link` e entrega o logo em `public/brand/servfaz-logo-branco.svg`. |
 <!-- nivel: MINOR -->
 | Não lançado | 30/12/2026 | Adicionado | `App Header` | O avatar abre o `Profile` em um `Popover`. Props novas: `accountActions` (ações da conta) e, em `user`, `email`, `avatarSrc` e `bannerSrc`. O `App Shell` repassa `accountActions`. Item `app-header` passa a depender de `popover` e `profile`. |

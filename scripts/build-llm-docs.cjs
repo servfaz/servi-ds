@@ -112,7 +112,7 @@ const summary =
   "> Design system interno, construído sobre o registry do shadcn/ui. " +
   "Componentes e tokens são instalados com o CLI do shadcn a partir deste site " +
   `(\`npx shadcn@latest add ${siteUrl}/r/<nome>.json\`). ` +
-  "Os ícones vêm sempre do Phosphor Icons e toda cor, espaçamento e raio é um token (`var(--nome-do-token)`), nunca valor solto."
+  "Os ícones vêm sempre do Servi Icons e toda cor, espaçamento e raio é um token (`var(--nome-do-token)`), nunca valor solto."
 
 const llms = [
   "# Servi DS",

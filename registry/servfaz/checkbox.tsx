@@ -2,14 +2,14 @@
 
 import * as React from "react"
 import * as CheckboxPrimitive from "@radix-ui/react-checkbox"
-import { CheckIcon, MinusIcon } from "@phosphor-icons/react"
+import { MinusSignIcon, Tick02Icon } from "@servi-ds/icons"
 
 import { cn } from "@/lib/utils"
 import { Label } from "./label"
 
 /*
  * Checkbox - espelho do component set "Checkbox" do Figma ([SDS] Components).
- * Controle de 16px com o Check do Phosphor (peso bold). Com `label`, monta o
+ * Controle de 16px com o Tick02 do Servi Icons (traço 2). Com `label`, monta o
  * conjunto do Figma: controle, label e descrição opcional.
  * type do Figma: default (sem caixa) e box (com borda e hover na cor da marca).
  * Estados do Figma: default, hover (box), focus, disabled, invalid, checked.
@@ -149,8 +149,8 @@ function Checkbox({
           "[[data-disabled]_&]:text-(--color-foreground-subtle)"
         )}
       >
-        <CheckIcon weight="bold" className="size-3.5 group-data-[state=indeterminate]/indicator:hidden" />
-        <MinusIcon weight="bold" className="hidden size-3.5 group-data-[state=indeterminate]/indicator:block" />
+        <Tick02Icon strokeWidth={2} className="size-3.5 group-data-[state=indeterminate]/indicator:hidden" />
+        <MinusSignIcon strokeWidth={2} className="hidden size-3.5 group-data-[state=indeterminate]/indicator:block" />
       </CheckboxPrimitive.Indicator>
     </CheckboxPrimitive.Root>
   )

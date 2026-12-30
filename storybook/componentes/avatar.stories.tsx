@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
-import { UserIcon } from "@phosphor-icons/react"
+import { UserIcon } from "@servi-ds/icons"
 
 import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from "@/registry/servfaz/avatar"
 

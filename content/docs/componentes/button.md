@@ -76,7 +76,7 @@ export function Demo() {
 A prop `size` aceita `xs`, `sm`, `default` e `lg`. Os tamanhos `icon-xs`, `icon-sm`, `icon` e `icon-lg` geram um botão quadrado para conter só um ícone, nas mesmas alturas. Nesse caso, passe `aria-label` para que leitores de tela anunciem a ação.
 
 ```tsx demo=Tamanhos
-import { PlusIcon } from "@phosphor-icons/react"
+import { Add01Icon } from "@servi-ds/icons"
 import { Button } from "@/components/ui/button"
 
 export function Demo() {
@@ -87,16 +87,16 @@ export function Demo() {
       <Button size="default">default</Button>
       <Button size="lg">lg</Button>
       <Button size="icon-xs" aria-label="Adicionar">
-        <PlusIcon />
+        <Add01Icon />
       </Button>
       <Button size="icon-sm" aria-label="Adicionar">
-        <PlusIcon />
+        <Add01Icon />
       </Button>
       <Button size="icon" aria-label="Adicionar">
-        <PlusIcon />
+        <Add01Icon />
       </Button>
       <Button size="icon-lg" aria-label="Adicionar">
-        <PlusIcon />
+        <Add01Icon />
       </Button>
     </>
   )
@@ -105,22 +105,22 @@ export function Demo() {
 
 ## Com ícone
 
-Ícones Phosphor entram como filhos, antes ou depois do texto. O Button aplica o tamanho de ícone de cada tamanho de botão (`size-4` no padrão, `size-3` no `xs`) quando o ícone não define um tamanho próprio, e mantém um espaço fixo entre ícone e texto.
+Ícones do Servi Icons entram como filhos, antes ou depois do texto. O Button aplica o tamanho de ícone de cada tamanho de botão (`size-4` no padrão, `size-3` no `xs`) quando o ícone não define um tamanho próprio, e mantém um espaço fixo entre ícone e texto.
 
 ```tsx demo=ComIcone
-import { ArrowRightIcon, PlusIcon } from "@phosphor-icons/react"
+import { Add01Icon, ArrowRight02Icon } from "@servi-ds/icons"
 import { Button } from "@/components/ui/button"
 
 export function Demo() {
   return (
     <>
       <Button>
-        <PlusIcon />
+        <Add01Icon />
         Novo pedido
       </Button>
       <Button variant="outline">
         Continuar
-        <ArrowRightIcon />
+        <ArrowRight02Icon />
       </Button>
     </>
   )

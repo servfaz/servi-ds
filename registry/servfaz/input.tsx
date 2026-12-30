@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { CheckIcon, WarningCircleIcon } from "@phosphor-icons/react"
+import { AlertCircleIcon, Tick02Icon } from "@servi-ds/icons"
 
 import { cn } from "@/lib/utils"
 
@@ -62,14 +62,14 @@ function controlBoxClasses(status: InputStatus, disabled?: boolean) {
 function StatusIcon({ status }: { status: InputStatus }) {
   if (status === "invalid")
     return (
-      <WarningCircleIcon
+      <AlertCircleIcon
         aria-hidden
         className="text-(--color-feedback-danger-foreground-default)"
       />
     )
   if (status === "success")
     return (
-      <CheckIcon
+      <Tick02Icon
         aria-hidden
         className="text-(--color-feedback-success-foreground-default)"
       />

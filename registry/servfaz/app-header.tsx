@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { BellIcon, MagnifyingGlassIcon, RobotIcon } from "@phosphor-icons/react"
+import { Notification01Icon, Robot01Icon, Search01Icon } from "@servi-ds/icons"
 
 import { cn } from "@/lib/utils"
 import { Avatar, AvatarFallback, AvatarImage } from "./avatar"
@@ -178,7 +178,7 @@ function AppHeader({
                 className={cn("data-active:bg-(--color-palette-neutral-light-pressed)", headerAction)}
                 onClick={onAiClick}
               >
-                {aiIcon ?? <RobotIcon weight="fill" />}
+                {aiIcon ?? <Robot01Icon variant="solid" />}
               </Button>
             </TooltipTrigger>
             <TooltipContent>{aiLabel}</TooltipContent>
@@ -198,7 +198,7 @@ function AppHeader({
             className={cn("sm:hidden", headerAction)}
             onClick={onMobileSearchClick}
           >
-            <MagnifyingGlassIcon />
+            <Search01Icon />
           </Button>
         ) : null}
         <Button
@@ -212,7 +212,7 @@ function AppHeader({
           className={cn("relative data-active:bg-(--color-palette-neutral-light-pressed)", headerAction)}
           onClick={onNotificationsClick}
         >
-          <BellIcon />
+          <Notification01Icon />
           {notifications > 0 ? (
             <span
               aria-hidden

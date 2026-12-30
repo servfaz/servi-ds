@@ -1,14 +1,14 @@
 "use client"
 
 import * as React from "react"
-import { MagnifyingGlassIcon, XIcon } from "@phosphor-icons/react"
+import { Cancel01Icon, Search01Icon } from "@servi-ds/icons"
 
 import { cn } from "@/lib/utils"
 import { Button } from "./button"
 
 /*
  * SearchBar - espelho do component set "Search Bar" do Figma ([SDS] Components).
- * Estados do Figma: default, hover e typing (foco). Lupa Phosphor (peso light),
+ * Estados do Figma: default, hover e typing (foco). Lupa do Servi Icons,
  * placeholder e atalho de teclado (Ctrl K) à direita.
  * O atalho foca a busca de qualquer lugar da página. Com texto digitado, o
  * atalho dá lugar ao botão de limpar.
@@ -204,7 +204,7 @@ function SearchBar({
               : "text-(--color-foreground-muted)"
           )}
         >
-          <MagnifyingGlassIcon aria-hidden weight="light" />
+          <Search01Icon aria-hidden />
         </span>
 
         <div data-slot="search-bar-field" className="relative h-5 min-w-0 flex-1">
@@ -282,7 +282,7 @@ function SearchBar({
           className="text-(--color-foreground-muted) hover:bg-(--color-palette-neutral-light-hover) active:bg-(--color-palette-neutral-light-pressed)"
           onClick={handleClear}
         >
-          <XIcon aria-hidden />
+          <Cancel01Icon aria-hidden />
         </Button>
       ) : shortcutKey ? (
         <kbd

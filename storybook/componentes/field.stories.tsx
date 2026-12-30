@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect } from "storybook/test"
-import { CaretDownIcon, MagnifyingGlassIcon } from "@phosphor-icons/react"
+import { ArrowDown01Icon, Search01Icon } from "@servi-ds/icons"
 import type * as React from "react"
 import { Field, type FieldInputProps } from "@/registry/servfaz/field"
 
@@ -24,8 +24,8 @@ const meta = {
     message: "Mensagem de apoio",
     placeholder: "Placeholder",
     disabled: false,
-    leftIcon: <MagnifyingGlassIcon />,
-    rightIcon: <CaretDownIcon />,
+    leftIcon: <Search01Icon />,
+    rightIcon: <ArrowDown01Icon />,
   },
   argTypes: {
     variant: {

@@ -20,7 +20,7 @@ type FilterCardProps = Omit<React.ComponentProps<"button">, "value"> & {
   value: React.ReactNode
   /** Linha de apoio embaixo do número. */
   hint?: React.ReactNode
-  /** Ícone Phosphor no canto superior direito (24px). */
+  /** Ícone do Servi Icons no canto superior direito (24px). */
   icon?: React.ReactNode
   /** Estado controlado do filtro. */
   pressed?: boolean

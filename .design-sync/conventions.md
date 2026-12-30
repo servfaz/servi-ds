@@ -28,7 +28,7 @@ As classes Tailwind disponíveis são só as que os componentes já usam (o CSS 
 
 ## Ícones
 
-Sempre Phosphor, pelos nomes `*Icon` em `window.ServiDS` (por exemplo `PlusIcon`, `MagnifyingGlassIcon`, `TrashIcon`, `GearIcon`, `UserIcon`, `CaretDownIcon`, `CheckIcon`, `XIcon`). Cerca de 240 ícones estão no bundle; confira o nome antes de usar. Nunca use outra biblioteca de ícones nem SVG solto.
+Sempre Servi Icons, pelos nomes `*Icon` em `window.ServiDS` (por exemplo `Add01Icon`, `Search01Icon`, `Delete02Icon`, `Settings01Icon`, `UserIcon`, `ArrowDown01Icon`, `Tick02Icon`, `Cancel01Icon`). Cerca de 240 ícones estão no bundle; confira o nome antes de usar. Nunca use outra biblioteca de ícones nem SVG solto.
 
 ## Onde ler
 
@@ -38,7 +38,7 @@ Sempre Phosphor, pelos nomes `*Icon` em `window.ServiDS` (por exemplo `PlusIcon`
 ## Exemplo
 
 ```jsx
-const { Card, CardHeader, CardTitle, CardDescription, CardContent, Button, Input, PlusIcon } = window.ServiDS;
+const { Card, CardHeader, CardTitle, CardDescription, CardContent, Button, Input, Add01Icon } = window.ServiDS;
 
 function NovoCliente() {
   return (
@@ -51,7 +51,7 @@ function NovoCliente() {
         <Input placeholder="Nome completo" />
         <div className="flex items-center justify-between gap-2">
           <span className="text-sm" style={{ color: "var(--color-foreground-muted)" }}>Campos obrigatórios</span>
-          <Button><PlusIcon /> Adicionar</Button>
+          <Button><Add01Icon /> Adicionar</Button>
         </div>
       </CardContent>
     </Card>

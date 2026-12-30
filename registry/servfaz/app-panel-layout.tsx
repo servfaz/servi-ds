@@ -1,8 +1,8 @@
 "use client"
 
 import * as React from "react"
-import { XIcon } from "@phosphor-icons/react"
-import type { Icon } from "@phosphor-icons/react"
+import { Cancel01Icon } from "@servi-ds/icons"
+import type { Icon } from "@servi-ds/icons"
 
 import { cn } from "@/lib/utils"
 import {
@@ -146,7 +146,7 @@ function AppPanelLayout({
                     className="text-(--color-foreground-muted) hover:bg-(--color-palette-neutral-light-hover) hover:text-(--color-foreground-default) active:bg-(--color-palette-neutral-light-pressed) aria-pressed:text-(--color-foreground-emphasis)"
                     onClick={() => changePanel(isOpen ? null : item.id)}
                   >
-                    <PanelIcon weight={isOpen ? "fill" : "light"} />
+                    <PanelIcon variant={isOpen ? "solid" : "stroke"} />
                   </Button>
                 </TooltipTrigger>
                 <TooltipContent side="left">{item.title}</TooltipContent>
@@ -182,7 +182,7 @@ function AppPanelLayout({
                 className="text-(--color-foreground-muted) hover:bg-(--color-palette-neutral-light-hover) hover:text-(--color-foreground-default) active:bg-(--color-palette-neutral-light-pressed)"
                 onClick={() => changePanel(null)}
               >
-                <XIcon />
+                <Cancel01Icon />
               </Button>
             </header>
             <div className="flex min-h-0 flex-1 flex-col overflow-y-auto p-4">

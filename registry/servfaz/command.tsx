@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { Command as CommandPrimitive } from "cmdk"
-import { MagnifyingGlassIcon } from "@phosphor-icons/react"
+import { Search01Icon } from "@servi-ds/icons"
 
 import { cn } from "@/lib/utils"
 import {
@@ -70,7 +70,7 @@ function CommandInput({
       data-slot="command-input-wrapper"
       className="flex h-10 items-center gap-2 border-b border-(--color-border-default) px-3"
     >
-      <MagnifyingGlassIcon className="size-4 shrink-0 text-(--color-foreground-muted)" />
+      <Search01Icon className="size-4 shrink-0 text-(--color-foreground-muted)" />
       <CommandPrimitive.Input
         data-slot="command-input"
         className={cn(

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react"
-import { Moon, Sun } from "@phosphor-icons/react"
+import { Moon02Icon, Sun03Icon } from "@servi-ds/icons"
 import type { API } from "storybook/manager-api"
 import { GLOBALS_UPDATED, SET_GLOBALS } from "storybook/internal/core-events"
 import { DARK_THEME, LIGHT_THEME, THEME_GLOBAL } from "./docs-themes"
@@ -38,9 +38,9 @@ export function HeaderThemeButton({ api }: { api: API }) {
       onClick={() => api.updateGlobals({ [THEME_GLOBAL]: isDark ? LIGHT_THEME : DARK_THEME })}
     >
       {isDark ? (
-        <Moon className="frame-header__icon" weight="regular" aria-hidden />
+        <Moon02Icon className="frame-header__icon" aria-hidden />
       ) : (
-        <Sun className="frame-header__icon" weight="regular" aria-hidden />
+        <Sun03Icon className="frame-header__icon" aria-hidden />
       )}
     </button>
   )

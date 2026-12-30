@@ -1,7 +1,7 @@
 import * as React from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, fn, screen } from "storybook/test"
-import { ArrowsClockwiseIcon, FilePlusIcon, PencilSimpleIcon, StackIcon } from "@phosphor-icons/react"
+import { FileAddIcon, Layers01Icon, PencilEdit01Icon, RefreshCwIcon } from "@servi-ds/icons"
 
 import { ActivityFeed, type ActivityFeedItem } from "@/registry/servfaz/activity-feed"
 import { Badge } from "@/registry/servfaz/badge"
@@ -9,7 +9,7 @@ import { Badge } from "@/registry/servfaz/badge"
 const eventos: ActivityFeedItem[] = [
   {
     id: "1",
-    icon: <FilePlusIcon />,
+    icon: <FileAddIcon />,
     action: "criou a solicitação",
     detail: "a partir da solicitação padrão",
     author: "Você",
@@ -18,7 +18,7 @@ const eventos: ActivityFeedItem[] = [
   },
   {
     id: "2",
-    icon: <PencilSimpleIcon />,
+    icon: <PencilEdit01Icon />,
     action: "alterou a quantidade",
     detail: "de Luva de vaqueta M de 16 para 20",
     author: "Você",
@@ -27,7 +27,7 @@ const eventos: ActivityFeedItem[] = [
   },
   {
     id: "3",
-    icon: <ArrowsClockwiseIcon />,
+    icon: <RefreshCwIcon />,
     action: "alterou o status para",
     badge: (
       <Badge variant="light" color="indigo">
@@ -40,7 +40,7 @@ const eventos: ActivityFeedItem[] = [
   },
   {
     id: "4",
-    icon: <ArrowsClockwiseIcon />,
+    icon: <RefreshCwIcon />,
     action: "alterou o status para",
     badge: (
       <Badge variant="light" color="blue">
@@ -54,7 +54,7 @@ const eventos: ActivityFeedItem[] = [
   },
   {
     id: "5",
-    icon: <StackIcon />,
+    icon: <Layers01Icon />,
     action: "alterou a solicitação padrão:",
     detail: "Luva de vaqueta M de 20 para 24",
     author: "Ana Souza",

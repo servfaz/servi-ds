@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, fn } from "storybook/test"
-import { ClipboardTextIcon, ClockCounterClockwiseIcon, FileIcon, StackIcon } from "@phosphor-icons/react"
+import { ClipboardListIcon, FileEmpty02Icon, HistoryIcon, Layers01Icon } from "@servi-ds/icons"
 
 import { RadioCard, RadioCardGroup } from "@/registry/servfaz/radio-card"
 
@@ -34,25 +34,25 @@ function Opcoes() {
     <>
       <RadioCard
         value="padrao"
-        icon={<StackIcon />}
+        icon={<Layers01Icon />}
         title="Solicitação padrão"
         description="Itens e quantidades do padrão do posto."
       />
       <RadioCard
         value="anterior"
-        icon={<ClockCounterClockwiseIcon />}
+        icon={<HistoryIcon />}
         title="Solicitação anterior"
         description="Repete a SOL-0142, de outubro."
       />
       <RadioCard
         value="contagem"
-        icon={<ClipboardTextIcon />}
+        icon={<ClipboardListIcon />}
         title="Contagem do posto"
         description="Contagem de 12/11/2026."
       />
       <RadioCard
         value="branco"
-        icon={<FileIcon />}
+        icon={<FileEmpty02Icon />}
         title="Em branco"
         description="Itens do contrato com quantidade zerada."
       />
@@ -75,13 +75,13 @@ export const ComOpcaoDesabilitada: Story = {
     <RadioCardGroup {...args}>
       <RadioCard
         value="padrao"
-        icon={<StackIcon />}
+        icon={<Layers01Icon />}
         title="Solicitação padrão"
         description="Itens e quantidades do padrão do posto."
       />
       <RadioCard
         value="contagem"
-        icon={<ClipboardTextIcon />}
+        icon={<ClipboardListIcon />}
         title="Contagem do posto"
         description="Contagem de 12/11/2026."
         disabled

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect } from "storybook/test"
-import { CaretUpDownIcon } from "@phosphor-icons/react"
+import { UnfoldMoreIcon } from "@servi-ds/icons"
 
 import { Button } from "@/registry/servfaz/button"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/registry/servfaz/collapsible"
@@ -23,7 +23,7 @@ export const Playground: Story = {
         <span className="typo-sans-sm-semibold">3 repositórios consumidores</span>
         <CollapsibleTrigger asChild>
           <Button variant="ghost" size="icon-sm" aria-label="Mostrar todos">
-            <CaretUpDownIcon />
+            <UnfoldMoreIcon />
           </Button>
         </CollapsibleTrigger>
       </div>

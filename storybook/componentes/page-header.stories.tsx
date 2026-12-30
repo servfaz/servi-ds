@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
-import { DotsThreeIcon, FileArrowUpIcon, PlusIcon, StackIcon } from "@phosphor-icons/react"
+import { Add01Icon, FileUploadIcon, Layers01Icon, MoreHorizontalIcon } from "@servi-ds/icons"
 
 import { Badge } from "@/registry/servfaz/badge"
 import {
@@ -61,16 +61,16 @@ export const Playground: Story = {
         <SplitButton
           variant="outline"
           label="Adicionar itens"
-          icon={<PlusIcon />}
+          icon={<Add01Icon />}
           menuLabel="Mais opções de adicionar itens"
           items={[
-            { label: "Importar planilha", icon: <FileArrowUpIcon /> },
+            { label: "Importar planilha", icon: <FileUploadIcon /> },
             { type: "separator" },
-            { label: "Editar solicitação padrão", icon: <StackIcon /> },
+            { label: "Editar solicitação padrão", icon: <Layers01Icon /> },
           ]}
         />
         <Button variant="ghost" size="icon" aria-label="Mais ações">
-          <DotsThreeIcon />
+          <MoreHorizontalIcon />
         </Button>
       </>
     ),
@@ -89,7 +89,7 @@ export const ComAcaoPrincipal: Story = {
     description: undefined,
     primaryAction: (
       <Button>
-        <PlusIcon />
+        <Add01Icon />
         Criar solicitação
       </Button>
     ),

@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils"
 
 /*
  * Empty - base do Empty do shadcn com os tokens Semantic do Servi DS.
- * Estado vazio: mídia (ícone Phosphor ou Avatar), título, descrição e ações.
+ * Estado vazio: mídia (ícone do Servi Icons ou Avatar), título, descrição e ações.
  * O Figma já tem Empty Media e Empty no [SDS] Components.
  */
 

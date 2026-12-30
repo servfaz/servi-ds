@@ -183,7 +183,7 @@ const thumbnailVariants = cva(
 
 /**
  * Miniatura de imagem para a célula (capa de post, produto, arquivo).
- * Sem `src`, mostra o `fallback` (um ícone Phosphor) no fundo muted.
+ * Sem `src`, mostra o `fallback` (um ícone do Servi Icons) no fundo muted.
  */
 function TableCellThumbnail({
   className,

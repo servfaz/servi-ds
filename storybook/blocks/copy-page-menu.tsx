@@ -1,11 +1,11 @@
 import * as React from "react"
 import {
-  ArrowUpRightIcon,
-  CaretDownIcon,
-  ChatCircleTextIcon,
-  CheckIcon,
-  CopyIcon,
-} from "@phosphor-icons/react"
+  ArrowDown01Icon,
+  ArrowUpRight01Icon,
+  Copy01Icon,
+  Message01Icon,
+  Tick02Icon,
+} from "@servi-ds/icons"
 import { Button } from "@/registry/servfaz/button"
 import { Popover, PopoverContent, PopoverTrigger } from "@/registry/servfaz/popover"
 import { CopyPageMenuItem } from "./copy-page-menu-item"
@@ -50,7 +50,7 @@ export function CopyPageMenu({ raw }: { raw: string }) {
         onClick={copy}
         className="gap-1.5 rounded-r-none"
       >
-        {copied ? <CheckIcon className="size-3.5" /> : <CopyIcon className="size-3.5" />}
+        {copied ? <Tick02Icon className="size-3.5" /> : <Copy01Icon className="size-3.5" />}
         <span aria-live="polite">{copied ? "Copiado!" : "Copiar página"}</span>
       </Button>
       <Popover open={open} onOpenChange={setOpen}>
@@ -62,22 +62,22 @@ export function CopyPageMenu({ raw }: { raw: string }) {
             aria-label="Mais opções de markdown"
             className="-ml-px rounded-l-none px-2"
           >
-            <CaretDownIcon className="size-3.5" />
+            <ArrowDown01Icon className="size-3.5" />
           </Button>
         </PopoverTrigger>
         <PopoverContent align="end" role="menu" className="w-64 p-1">
           <CopyPageMenuItem onSelect={copy}>
-            <CopyIcon />
+            <Copy01Icon />
             Copiar página como Markdown
           </CopyPageMenuItem>
           {markdownHref && (
             <>
               <CopyPageMenuItem href={markdownHref} onSelect={() => setOpen(false)}>
-                <ArrowUpRightIcon />
+                <ArrowUpRight01Icon />
                 Abrir Markdown
               </CopyPageMenuItem>
               <CopyPageMenuItem href={claudeChatHref(markdownHref)} onSelect={() => setOpen(false)}>
-                <ChatCircleTextIcon />
+                <Message01Icon />
                 Conversar no Claude.ai
               </CopyPageMenuItem>
             </>

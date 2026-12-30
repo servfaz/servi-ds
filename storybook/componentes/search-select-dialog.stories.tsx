@@ -1,7 +1,7 @@
 import * as React from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, fn, screen, waitFor } from "storybook/test"
-import { PackageIcon } from "@phosphor-icons/react"
+import { PackageIcon } from "@servi-ds/icons"
 
 import { Button } from "@/registry/servfaz/button"
 import { SearchSelectDialog, type SearchSelectItem } from "@/registry/servfaz/search-select-dialog"

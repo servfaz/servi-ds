@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils"
  * variant "segmented": trilho em background/muted, aba ativa em
  * background/default (troca de visão, como Clientes e Funcionários).
  * variant "line": abas sobre uma linha, ativa sublinhada (navegação de
- * página). Ícone Phosphor opcional antes do texto (16px).
+ * página). Ícone do Servi Icons opcional antes do texto (16px).
  * Nasceu no código (barra do Data Table); Figma depois.
  */
 

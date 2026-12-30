@@ -1,4 +1,4 @@
-import { CubeIcon } from "@phosphor-icons/react"
+import { CubeIcon } from "@servi-ds/icons"
 import { cn } from "@/lib/utils"
 import { componentThumbnail } from "./component-thumbnails"
 import { linkProps } from "./links"
@@ -28,7 +28,7 @@ function ComponentCard({ name, title, description, href }: ComponentCardData) {
             <Thumbnail />
           ) : (
             <span className="flex size-full items-center justify-center text-[var(--color-foreground-subtle)]">
-              <CubeIcon weight="duotone" className="size-10" />
+              <CubeIcon className="size-10" />
             </span>
           )}
         </div>

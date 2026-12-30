@@ -1,7 +1,7 @@
 import * as React from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect } from "storybook/test"
-import { CalendarBlankIcon, GearIcon, UserIcon, UsersThreeIcon } from "@phosphor-icons/react"
+import { Calendar03Icon, Settings01Icon, UserGroupIcon, UserIcon } from "@servi-ds/icons"
 
 import { Button } from "@/registry/servfaz/button"
 import {
@@ -25,11 +25,11 @@ function Itens() {
         <CommandEmpty>Nenhum resultado.</CommandEmpty>
         <CommandGroup heading="Sugestões">
           <CommandItem>
-            <CalendarBlankIcon />
+            <Calendar03Icon />
             Agenda
           </CommandItem>
           <CommandItem>
-            <UsersThreeIcon />
+            <UserGroupIcon />
             Clientes
           </CommandItem>
         </CommandGroup>
@@ -41,7 +41,7 @@ function Itens() {
             <CommandShortcut>Ctrl P</CommandShortcut>
           </CommandItem>
           <CommandItem>
-            <GearIcon />
+            <Settings01Icon />
             Configurações
             <CommandShortcut>Ctrl S</CommandShortcut>
           </CommandItem>

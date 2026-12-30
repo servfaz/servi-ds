@@ -1,4 +1,4 @@
-import { ArrowRightIcon, ArrowUpRightIcon } from "@phosphor-icons/react"
+import { ArrowRight02Icon, ArrowUpRight01Icon } from "@servi-ds/icons"
 import { Badge } from "@/registry/servfaz/badge"
 import { cn } from "@/lib/utils"
 import { docIcon } from "./doc-icons"
@@ -18,7 +18,7 @@ export type IconCardData = {
 
 function IconCard({ icon, title, description, href, badge }: IconCardData) {
   const IconComponent = docIcon(icon)
-  const Arrow = href && isExternal(href) ? ArrowUpRightIcon : ArrowRightIcon
+  const Arrow = href && isExternal(href) ? ArrowUpRight01Icon : ArrowRight02Icon
   const className = cn(
     "group flex items-start gap-4 rounded-xl border border-[var(--color-border-default)] bg-[var(--color-background-default)] p-5 no-underline",
     href &&
@@ -29,7 +29,7 @@ function IconCard({ icon, title, description, href, badge }: IconCardData) {
     <>
       {IconComponent && (
         <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-[var(--color-brand-subtle)] text-[var(--color-brand-foreground-default)]">
-          <IconComponent weight="duotone" className="size-5" />
+          <IconComponent className="size-5" />
         </span>
       )}
       <span className="flex min-w-0 flex-1 flex-col gap-1">

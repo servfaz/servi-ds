@@ -1,10 +1,10 @@
 import type { ReactNode } from "react"
 import {
-  ArrowSquareOutIcon,
-  FigmaLogoIcon,
-  GithubLogoIcon,
+  FigmaIcon,
+  GithubIcon,
+  LinkSquare02Icon,
   PackageIcon,
-} from "@phosphor-icons/react"
+} from "@servi-ds/icons"
 import { CopyButton } from "./copy-button"
 import { linkProps } from "./links"
 import { textMuted } from "./doc-styles"
@@ -42,7 +42,7 @@ function MetaLink({
     >
       {icon}
       <span className="truncate">{children}</span>
-      <ArrowSquareOutIcon className={`!size-3 ${textMuted}`} />
+      <LinkSquare02Icon className={`!size-3 ${textMuted}`} />
     </a>
   )
 }
@@ -74,7 +74,7 @@ export function ComponentMeta({
       <MetaRow label="Código-fonte">
         <MetaLink
           href={`${REPO}/registry/servfaz/${name}.tsx`}
-          icon={<GithubLogoIcon />}
+          icon={<GithubIcon />}
         >
           {`registry/servfaz/${name}.tsx`}
         </MetaLink>
@@ -86,7 +86,7 @@ export function ComponentMeta({
       </MetaRow>
       {figma && (
         <MetaRow label="Figma">
-          <MetaLink href={figma} icon={<FigmaLogoIcon />}>
+          <MetaLink href={figma} icon={<FigmaIcon />}>
             Abrir na biblioteca de componentes
           </MetaLink>
         </MetaRow>

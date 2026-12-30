@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils"
 
 /*
  * Avatar - base do Avatar do shadcn com os tokens Semantic do Servi DS.
- * Imagem redonda com fallback (iniciais ou ícone Phosphor) no fundo
+ * Imagem redonda com fallback (iniciais ou ícone do Servi Icons) no fundo
  * palette/neutral subtle. AvatarGroup empilha avatares com anel no fundo da
  * página e mostra "+N" quando passa de `max`.
  * Tamanho xl (72px) usado no Profile.

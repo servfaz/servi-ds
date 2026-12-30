@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
-import { FolderOpenIcon, PlusIcon } from "@phosphor-icons/react"
+import { Add01Icon, FolderOpenIcon } from "@servi-ds/icons"
 
 import { Button } from "@/registry/servfaz/button"
 import {
@@ -33,7 +33,7 @@ export const Playground: Story = {
       <EmptyContent>
         <div className="flex gap-2">
           <Button>
-            <PlusIcon />
+            <Add01Icon />
             Criar projeto
           </Button>
           <Button variant="outline">Importar</Button>

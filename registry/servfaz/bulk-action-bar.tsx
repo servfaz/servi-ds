@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { XIcon } from "@phosphor-icons/react"
+import { Cancel01Icon } from "@servi-ds/icons"
 
 import { cn } from "@/lib/utils"
 import { Button } from "./button"
@@ -79,7 +79,7 @@ function BulkActionBar({
           className="ml-auto"
           onClick={onClear}
         >
-          <XIcon />
+          <Cancel01Icon />
           {clearLabel}
         </Button>
       ) : null}

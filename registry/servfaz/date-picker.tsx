@@ -4,7 +4,7 @@ import * as React from "react"
 import { format } from "date-fns"
 import { ptBR } from "date-fns/locale"
 import type { DateRange } from "react-day-picker"
-import { CalendarBlankIcon } from "@phosphor-icons/react"
+import { Calendar03Icon } from "@servi-ds/icons"
 
 import { cn } from "@/lib/utils"
 import { Calendar } from "./calendar"
@@ -69,7 +69,7 @@ function DatePicker({
           {...props}
         >
           {selected ? format(selected, dateFormat, { locale: ptBR }) : placeholder}
-          <CalendarBlankIcon aria-hidden />
+          <Calendar03Icon aria-hidden />
         </button>
       </PopoverTrigger>
       <PopoverContent className="w-auto overflow-hidden p-0" align="start">
@@ -124,7 +124,7 @@ function DateRangePicker({
           {...props}
         >
           {label}
-          <CalendarBlankIcon aria-hidden />
+          <Calendar03Icon aria-hidden />
         </button>
       </PopoverTrigger>
       <PopoverContent className="w-auto overflow-hidden p-0" align="start">

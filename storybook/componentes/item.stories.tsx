@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
-import { BellIcon, CaretRightIcon, ShieldCheckIcon } from "@phosphor-icons/react"
+import { ArrowRight01Icon, Notification01Icon, SecurityCheckIcon } from "@servi-ds/icons"
 
 import { Avatar, AvatarFallback } from "@/registry/servfaz/avatar"
 import { Button } from "@/registry/servfaz/button"
@@ -34,7 +34,7 @@ export const Playground: Story = {
   render: (args) => (
     <Item {...args}>
       <ItemMedia variant="icon">
-        <ShieldCheckIcon />
+        <SecurityCheckIcon />
       </ItemMedia>
       <ItemContent>
         <ItemTitle>Verificação em duas etapas</ItemTitle>
@@ -67,7 +67,7 @@ export const Lista: Story = {
                 <ItemTitle>{nome}</ItemTitle>
                 <ItemDescription>{email}</ItemDescription>
               </ItemContent>
-              <CaretRightIcon className="size-4 text-(--color-foreground-muted)" />
+              <ArrowRight01Icon className="size-4 text-(--color-foreground-muted)" />
             </a>
           </Item>
         </div>
@@ -81,7 +81,7 @@ export const ComBotao: Story = {
   render: () => (
     <Item variant="muted">
       <ItemMedia variant="icon">
-        <BellIcon />
+        <Notification01Icon />
       </ItemMedia>
       <ItemContent>
         <ItemTitle>3 avisos novos</ItemTitle>

@@ -1,29 +1,40 @@
 "use client"
 
 import * as React from "react"
-import { EyeIcon, EyeSlashIcon, ShieldCheckIcon } from "@phosphor-icons/react"
+import {
+  Mail01Icon,
+  ShieldKeyIcon,
+  ViewIcon,
+  ViewOffSlashIcon,
+} from "@servi-ds/icons"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
 import { Link } from "@/components/ui/link"
 
 /*
  * Página de login dos colaboradores da Servfaz, instalada em /login.
- * Espelha a proposta "Login" do Figma ([SDS] Components, página Login Page).
+ * Espelha o layout "Login" do Figma ([SDS] Components, página Login Page).
  * Não tem cadastro: o acesso é só para quem já tem conta.
  *
- * Desktop: painel da marca à esquerda (logo, mensagem e círculos de fundo) e
- * formulário de 320px à direita. Telas abaixo de lg: faixa da marca no topo,
- * com o logo, e o mesmo formulário abaixo.
+ * Desktop (lg ou mais): painel da marca à esquerda (logo, mensagem e círculos
+ * de fundo) e formulário de 420px à direita, com Label acima de cada campo,
+ * ícones nos campos, botões de 36px e ícone no "Entrar com ServAuth".
+ * Mobile: faixa da marca no topo, campos floating de 56px, botões redondos de
+ * 44px (platform mobile) e sem ícone no "Entrar com ServAuth".
  *
  * O envio é simulado: troque `entrar` pela chamada de autenticação do
  * sistema e, no sucesso, navegue para a página inicial. "Entrar com
  * ServAuth" também fica por conta do sistema. Os links de esqueci minha
- * senha, suporte, privacidade e termos apontam para "#": troque pelas rotas.
+ * senha, privacidade e termos apontam para "#": troque pelas rotas.
  * O logo vem de public/brand/servfaz-logo-branco.svg, entregue junto pelo
  * bloco.
  * Este arquivo é do sistema: pode editar ou apagar. Os componentes em
  * components/ui são do Servi DS e não devem ser editados.
+ *
+ * Valor sem variável semântica (pendente): o fundo do painel da marca usa o
+ * primitivo green-pea/950, como no Figma.
  */
 
 type Campo = "email" | "senha"
@@ -33,6 +44,9 @@ const MENSAGENS: Record<Campo, string> = {
   email: "Informe o e-mail da Servfaz.",
   senha: "Informe a senha.",
 }
+
+// Breakpoint lg do Tailwind. Abaixo dele a página usa o layout mobile.
+const CONSULTA_DESKTOP = "(min-width: 64rem)"
 
 function validar(email: string, senha: string): Erros {
   const erros: Erros = {}
@@ -48,6 +62,23 @@ async function entrar(email: string, senha: string) {
   await new Promise((resolve) => setTimeout(resolve, 800))
 }
 
+/**
+ * Diz se a tela está no tamanho desktop. O Input e o Button mudam de formato
+ * por propriedade (variant e platform), por isso o CSS sozinho não basta.
+ * No servidor e na primeira renderização vale o layout mobile.
+ */
+function useDesktop() {
+  return React.useSyncExternalStore(
+    (avisar) => {
+      const consulta = window.matchMedia(CONSULTA_DESKTOP)
+      consulta.addEventListener("change", avisar)
+      return () => consulta.removeEventListener("change", avisar)
+    },
+    () => window.matchMedia(CONSULTA_DESKTOP).matches,
+    () => false
+  )
+}
+
 function MensagemDeErro({ id, children }: { id: string; children: React.ReactNode }) {
   return (
     <p
@@ -60,19 +91,47 @@ function MensagemDeErro({ id, children }: { id: string; children: React.ReactNod
   )
 }
 
+type CampoDeTextoProps = Omit<React.ComponentProps<typeof Input>, "variant" | "label"> & {
+  id: string
+  rotulo: string
+  desktop: boolean
+  erro?: string
+}
+
+/** Desktop: Label acima do campo. Mobile: campo floating com o label dentro. */
+function CampoDeTexto({ id, rotulo, desktop, erro, rightIcon, ...props }: CampoDeTextoProps) {
+  const idDoErro = `${id}-erro`
+
+  return (
+    <div className="flex flex-col gap-2">
+      {desktop ? <Label htmlFor={id}>{rotulo}</Label> : null}
+      <Input
+        id={id}
+        variant={desktop ? "default" : "floating"}
+        label={rotulo}
+        rightIcon={rightIcon}
+        status={erro ? "invalid" : "default"}
+        aria-describedby={erro ? idDoErro : undefined}
+        {...props}
+      />
+      {erro ? <MensagemDeErro id={idDoErro}>{erro}</MensagemDeErro> : null}
+    </div>
+  )
+}
+
 function PainelDaMarca() {
   return (
     <aside
       data-slot="login-brand"
-      className="relative flex shrink-0 flex-col justify-between overflow-hidden rounded-b-(--radius-4xl) bg-(--color-brand-filled) px-6 pt-12 pb-10 lg:rounded-none lg:p-16"
+      className="relative flex shrink-0 flex-col justify-between overflow-hidden rounded-b-(--radius-4xl) bg-(--color-green-pea-950) px-6 pt-12 pb-10 lg:rounded-none lg:p-16"
     >
       <span
         aria-hidden
-        className="pointer-events-none absolute -top-56 left-95 hidden size-160 rounded-full bg-(--color-brand-filled-hover) lg:block"
+        className="pointer-events-none absolute -top-55 left-95 hidden size-160 rounded-full bg-(--color-brand-filled-hover) lg:block"
       />
       <span
         aria-hidden
-        className="pointer-events-none absolute -bottom-28 -left-40 hidden size-115 rounded-full bg-(--color-brand-filled-pressed) lg:block"
+        className="pointer-events-none absolute top-160 -left-40 hidden size-115 rounded-full bg-(--color-brand-filled-pressed) lg:block"
       />
 
       <img
@@ -94,6 +153,7 @@ function PainelDaMarca() {
 }
 
 function LoginPage() {
+  const desktop = useDesktop()
   const [email, setEmail] = React.useState("")
   const [senha, setSenha] = React.useState("")
   const [mostrarSenha, setMostrarSenha] = React.useState(false)
@@ -114,6 +174,8 @@ function LoginPage() {
     }
   }
 
+  const platform = desktop ? "desktop" : "mobile"
+
   return (
     <main
       data-slot="login"
@@ -121,8 +183,8 @@ function LoginPage() {
     >
       <PainelDaMarca />
 
-      <section className="flex flex-1 items-center justify-center px-6 py-10 lg:p-16">
-        <div className="flex w-full max-w-80 flex-col gap-8">
+      <section className="flex flex-1 items-center justify-center px-5 pt-10 pb-8 lg:p-16">
+        <div className="flex w-full max-w-105 flex-col gap-8">
           <header className="flex flex-col gap-2">
             <h1 className="typo-sans-3xl-semibold text-(--color-foreground-emphasis)">
               Boas-vindas
@@ -134,57 +196,49 @@ function LoginPage() {
 
           <form noValidate onSubmit={aoEnviar} className="flex flex-col gap-8">
             <div className="flex flex-col gap-4">
-              <div className="flex flex-col gap-1.5">
-                <Input
-                  variant="floating"
-                  label="E-mail"
-                  name="email"
-                  type="email"
-                  autoComplete="username"
-                  value={email}
-                  onChange={(event) => setEmail(event.target.value)}
-                  status={erros.email ? "invalid" : "default"}
-                  aria-describedby={erros.email ? "login-erro-email" : undefined}
-                />
-                {erros.email ? (
-                  <MensagemDeErro id="login-erro-email">{erros.email}</MensagemDeErro>
-                ) : null}
-              </div>
+              <CampoDeTexto
+                id="login-email"
+                rotulo="E-mail"
+                desktop={desktop}
+                name="email"
+                type="email"
+                autoComplete="username"
+                placeholder={desktop ? "voce@exemplo.com" : undefined}
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+                erro={erros.email}
+                rightIcon={desktop ? <Mail01Icon aria-hidden /> : undefined}
+              />
 
-              <div className="flex flex-col gap-1.5">
-                <Input
-                  variant="floating"
-                  label="Senha"
-                  name="senha"
-                  type={mostrarSenha ? "text" : "password"}
-                  autoComplete="current-password"
-                  value={senha}
-                  onChange={(event) => setSenha(event.target.value)}
-                  status={erros.senha ? "invalid" : "default"}
-                  aria-describedby={erros.senha ? "login-erro-senha" : undefined}
-                  rightIcon={
-                    <button
-                      type="button"
-                      aria-label={mostrarSenha ? "Ocultar senha" : "Mostrar senha"}
-                      aria-pressed={mostrarSenha}
-                      onClick={() => setMostrarSenha((atual) => !atual)}
-                      className="flex rounded-(--radius-xs) outline-none hover:text-(--color-foreground-emphasis) focus-visible:shadow-[0_0_0_1px_var(--color-brand-border-focus),0_0_0_4px_var(--color-brand-light-pressed)]"
-                    >
-                      {mostrarSenha ? <EyeSlashIcon aria-hidden /> : <EyeIcon aria-hidden />}
-                    </button>
-                  }
-                />
-                {erros.senha ? (
-                  <MensagemDeErro id="login-erro-senha">{erros.senha}</MensagemDeErro>
-                ) : null}
-              </div>
+              <CampoDeTexto
+                id="login-senha"
+                rotulo="Senha"
+                desktop={desktop}
+                name="senha"
+                type={mostrarSenha ? "text" : "password"}
+                autoComplete="current-password"
+                value={senha}
+                onChange={(event) => setSenha(event.target.value)}
+                erro={erros.senha}
+                rightIcon={
+                  <button
+                    type="button"
+                    aria-label={mostrarSenha ? "Ocultar senha" : "Mostrar senha"}
+                    aria-pressed={mostrarSenha}
+                    onClick={() => setMostrarSenha((atual) => !atual)}
+                    className="flex rounded-(--radius-xs) outline-none hover:text-(--color-foreground-emphasis) focus-visible:shadow-[0_0_0_1px_var(--color-brand-border-focus),0_0_0_4px_var(--color-brand-light-pressed)]"
+                  >
+                    {mostrarSenha ? <ViewOffSlashIcon aria-hidden /> : <ViewIcon aria-hidden />}
+                  </button>
+                }
+              />
 
               <Link href="#" className="self-start">
                 Esqueci minha senha
               </Link>
             </div>
 
-            <Button type="submit" disabled={enviando} className="w-full">
+            <Button type="submit" platform={platform} disabled={enviando} className="w-full">
               {enviando ? "Entrando..." : "Entrar"}
             </Button>
           </form>
@@ -197,16 +251,11 @@ function LoginPage() {
               </span>
               <span aria-hidden className="h-px flex-1 bg-(--color-border-default)" />
             </div>
-            <Button type="button" variant="outline" className="w-full">
-              <ShieldCheckIcon aria-hidden />
+            <Button type="button" variant="outline" platform={platform} className="w-full">
+              {desktop ? <ShieldKeyIcon aria-hidden /> : null}
               Entrar com ServAuth
             </Button>
           </div>
-
-          <p className="flex flex-wrap items-center justify-center gap-1 typo-sans-sm-regular text-(--color-foreground-muted)">
-            Precisa de ajuda?
-            <Link href="#">Fale com o suporte</Link>
-          </p>
 
           <nav
             aria-label="Informações legais"
@@ -215,7 +264,7 @@ function LoginPage() {
             <a href="#" className="hover:underline">
               Política de privacidade
             </a>
-            <span aria-hidden>·</span>
+            <span aria-hidden className="size-0.5 rounded-full bg-(--color-foreground-subtle)" />
             <a href="#" className="hover:underline">
               Termos de uso
             </a>

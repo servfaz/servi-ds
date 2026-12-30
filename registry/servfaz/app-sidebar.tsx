@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import type { Icon } from "@phosphor-icons/react"
+import type { Icon } from "@servi-ds/icons"
 
 import { cn } from "@/lib/utils"
 import { Separator } from "./separator"
@@ -97,7 +97,7 @@ function AppRailButton({
             disabled={module.disabled}
             onClick={() => onSelect?.(module)}
           >
-            <ModuleIcon weight="fill" />
+            <ModuleIcon variant="stroke" strokeWidth={1.75} />
           </SidebarMenuButton>
         </TooltipTrigger>
         <TooltipContent side="right">{module.title}</TooltipContent>
@@ -186,7 +186,7 @@ function AppSidebarMenuItem({
   const active = item.isActive ?? isPathActive(item.url, currentPath)
   const content = (
     <>
-      <ItemIcon weight="fill" />
+      <ItemIcon variant="stroke" strokeWidth={1.75} />
       <span>{item.title}</span>
     </>
   )
@@ -314,7 +314,7 @@ function AppSidebar({
                     disabled={module.disabled}
                     onClick={() => onModuleSelect?.(module)}
                   >
-                    <ModuleIcon weight="fill" />
+                    <ModuleIcon variant="stroke" strokeWidth={1.75} />
                     <span>{module.title}</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>

@@ -1,5 +1,5 @@
 import React from "react"
-import { GithubLogo } from "@phosphor-icons/react"
+import { GithubIcon } from "@servi-ds/icons"
 
 const REPO_URL = "https://github.com/servfaz/servi-ds"
 
@@ -13,7 +13,7 @@ export function HeaderGithubLink() {
       aria-label="Repositório no GitHub"
       title="GitHub"
     >
-      <GithubLogo className="frame-header__icon" weight="regular" aria-hidden />
+      <GithubIcon className="frame-header__icon" aria-hidden />
     </a>
   )
 }

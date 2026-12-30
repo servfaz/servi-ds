@@ -22,13 +22,13 @@ import {
   type Table as TanstackTable,
 } from "@tanstack/react-table"
 import {
-  CaretDownIcon,
-  CaretUpDownIcon,
-  CaretUpIcon,
-  DotsThreeIcon,
-  FunnelSimpleIcon,
-  MagnifyingGlassIcon,
-} from "@phosphor-icons/react"
+  ArrowDown01Icon,
+  ArrowUp01Icon,
+  ListFilterIcon,
+  MoreHorizontalIcon,
+  Search01Icon,
+  UnfoldMoreIcon,
+} from "@servi-ds/icons"
 
 import { cn } from "@/lib/utils"
 import { Badge } from "./badge"
@@ -109,7 +109,7 @@ const globalSearch: FilterFn<any> = (row, columnId, filterValue) => {
 type DataTableFilterOption = {
   label: string
   value: string
-  /** Ícone Phosphor à esquerda do texto da opção. */
+  /** Ícone do Servi Icons à esquerda do texto da opção. */
   icon?: React.ReactNode
 }
 
@@ -142,7 +142,7 @@ function DataTableColumnHeader<TData, TValue>({
   }
 
   const sorted = column.getIsSorted()
-  const Icon = sorted === "asc" ? CaretUpIcon : sorted === "desc" ? CaretDownIcon : CaretUpDownIcon
+  const Icon = sorted === "asc" ? ArrowUp01Icon : sorted === "desc" ? ArrowDown01Icon : UnfoldMoreIcon
 
   return (
     <button
@@ -195,7 +195,7 @@ function DataTableSearch<TData>({
         if (target) target.setFilterValue(next)
         else table.setGlobalFilter(next)
       }}
-      rightIcon={<MagnifyingGlassIcon />}
+      rightIcon={<Search01Icon />}
       className={cn("w-full sm:w-64", className)}
     />
   )
@@ -243,7 +243,7 @@ function DataTableFilters<TData>({
               {activeCount}
             </Badge>
           ) : (
-            <FunnelSimpleIcon aria-hidden />
+            <ListFilterIcon aria-hidden />
           )}
         </Button>
       </PopoverTrigger>
@@ -344,7 +344,7 @@ function DataTableRowActions({
           aria-label={label}
           className={cn("-my-1.5 rounded-full", className)}
         >
-          <DotsThreeIcon weight="bold" />
+          <MoreHorizontalIcon strokeWidth={2} />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-48">
@@ -414,7 +414,7 @@ function expandColumn<TData>(): ColumnDef<TData> {
             onClick={row.getToggleExpandedHandler()}
             className="text-(--color-foreground-muted) hover:bg-(--color-palette-neutral-light) active:bg-(--color-palette-neutral-light-pressed)"
           >
-            <CaretDownIcon
+            <ArrowDown01Icon
               aria-hidden
               className={cn(
                 "transition-transform duration-150",

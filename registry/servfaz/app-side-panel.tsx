@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { XIcon } from "@phosphor-icons/react"
+import { Cancel01Icon } from "@servi-ds/icons"
 
 import { cn } from "@/lib/utils"
 import { Button } from "./button"
@@ -246,7 +246,7 @@ function AppSidePanel({
             className="text-(--color-foreground-muted) hover:bg-(--color-palette-neutral-light-hover) hover:text-(--color-foreground-default) active:bg-(--color-palette-neutral-light-pressed)"
             onClick={() => onOpenChange(false)}
           >
-            <XIcon />
+            <Cancel01Icon />
           </Button>
         </header>
         <div className="flex min-h-0 flex-1 flex-col overflow-y-auto p-4">{children}</div>

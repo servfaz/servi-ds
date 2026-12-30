@@ -42,7 +42,7 @@ type RadioCardProps = Omit<React.ComponentProps<typeof RadioGroupPrimitive.Item>
   title: React.ReactNode
   /** Frase de apoio abaixo do título. */
   description?: React.ReactNode
-  /** Ícone Phosphor à esquerda (20px). */
+  /** Ícone do Servi Icons à esquerda (20px). */
   icon?: React.ReactNode
   /** Motivo de a opção estar desabilitada. Aparece no lugar da descrição. */
   disabledReason?: React.ReactNode

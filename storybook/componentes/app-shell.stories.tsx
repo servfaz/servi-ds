@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, waitFor, within } from "storybook/test"
-import { ChatsCircleIcon, FileTextIcon } from "@phosphor-icons/react"
+import { File02Icon, MessageMultiple01Icon } from "@servi-ds/icons"
 import { AppPanelLayout } from "@/registry/servfaz/app-panel-layout"
 import { AppShell } from "@/registry/servfaz/app-shell"
 import { ConteudoDeExemplo, Vazio, acoesDaConta, aplicacoes, modulos, rodapeDoRail } from "./app-shell.dados"
@@ -65,13 +65,13 @@ export const PainelComRail: Story = {
           {
             id: "comentarios",
             title: "Comentários",
-            icon: ChatsCircleIcon,
+            icon: MessageMultiple01Icon,
             content: <Vazio texto="Lista de comentários." />,
           },
           {
             id: "arquivos",
             title: "Arquivos",
-            icon: FileTextIcon,
+            icon: File02Icon,
             content: <Vazio texto="Lista de arquivos." />,
           },
         ]}

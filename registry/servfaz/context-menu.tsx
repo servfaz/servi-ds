@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import * as ContextMenuPrimitive from "@radix-ui/react-context-menu"
-import { CaretRightIcon, CheckIcon, CircleIcon } from "@phosphor-icons/react"
+import { ArrowRight01Icon, CircleIcon, Tick02Icon } from "@servi-ds/icons"
 
 import { cn } from "@/lib/utils"
 import { menuContentClasses, menuItemClasses } from "./dropdown-menu"
@@ -51,7 +51,7 @@ function ContextMenuSubTrigger({
       {...props}
     >
       {children}
-      <CaretRightIcon className="ml-auto" />
+      <ArrowRight01Icon className="ml-auto" />
     </ContextMenuPrimitive.SubTrigger>
   )
 }
@@ -128,7 +128,7 @@ function ContextMenuCheckboxItem({
     >
       <span className="pointer-events-none absolute left-2 flex size-4 items-center justify-center">
         <ContextMenuPrimitive.ItemIndicator>
-          <CheckIcon weight="bold" className="size-3.5 text-(--color-brand-foreground-default)" />
+          <Tick02Icon strokeWidth={2} className="size-3.5 text-(--color-brand-foreground-default)" />
         </ContextMenuPrimitive.ItemIndicator>
       </span>
       {children}
@@ -149,7 +149,7 @@ function ContextMenuRadioItem({
     >
       <span className="pointer-events-none absolute left-2 flex size-4 items-center justify-center">
         <ContextMenuPrimitive.ItemIndicator>
-          <CircleIcon weight="fill" className="size-2 text-(--color-brand-foreground-default)" />
+          <CircleIcon variant="solid" className="size-2 text-(--color-brand-foreground-default)" />
         </ContextMenuPrimitive.ItemIndicator>
       </span>
       {children}

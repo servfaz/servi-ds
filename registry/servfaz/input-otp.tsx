@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { OTPInput, OTPInputContext } from "input-otp"
-import { MinusIcon } from "@phosphor-icons/react"
+import { MinusSignIcon } from "@servi-ds/icons"
 
 import { cn } from "@/lib/utils"
 
@@ -67,7 +67,7 @@ function InputOTPSlot({
 function InputOTPSeparator(props: React.ComponentProps<"div">) {
   return (
     <div data-slot="input-otp-separator" role="separator" className="text-(--color-foreground-muted)" {...props}>
-      <MinusIcon className="size-4" />
+      <MinusSignIcon className="size-4" />
     </div>
   )
 }

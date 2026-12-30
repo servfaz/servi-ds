@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react"
-import { MagnifyingGlass } from "@phosphor-icons/react"
+import { Search01Icon } from "@servi-ds/icons"
 import type { API } from "storybook/manager-api"
 import {
   KIND_LABELS,
@@ -116,7 +116,7 @@ export function SearchDialog({
     >
       <div className="frame-search__box">
         <div className="frame-search__field">
-          <MagnifyingGlass className="frame-header__icon" weight="regular" aria-hidden />
+          <Search01Icon className="frame-header__icon" aria-hidden />
           <input
             ref={inputRef}
             type="text"

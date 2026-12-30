@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
-import { ArrowUpRightIcon, StarIcon } from "@phosphor-icons/react"
+import { ArrowUpRight01Icon, StarIcon } from "@servi-ds/icons"
 import { Badge } from "@/registry/servfaz/badge"
 
 const cores = [
@@ -48,7 +48,7 @@ export const VariantesShadcn: Story = {
       <Badge variant="link" asChild>
         <a href="#">
           Link
-          <ArrowUpRightIcon />
+          <ArrowUpRight01Icon />
         </a>
       </Badge>
     </div>

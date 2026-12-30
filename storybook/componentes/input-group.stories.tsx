@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
-import { CopyIcon, InfoIcon, MagnifyingGlassIcon, PaperPlaneRightIcon } from "@phosphor-icons/react"
+import { Copy01Icon, InformationCircleIcon, Search01Icon, Sent02Icon } from "@servi-ds/icons"
 
 import {
   InputGroup,
@@ -27,7 +27,7 @@ export const Playground: Story = {
     <InputGroup {...args}>
       <InputGroupInput placeholder="Buscar..." aria-label="Buscar" />
       <InputGroupAddon>
-        <MagnifyingGlassIcon />
+        <Search01Icon />
       </InputGroupAddon>
       <InputGroupAddon align="inline-end">
         <Kbd>Ctrl K</Kbd>
@@ -52,7 +52,7 @@ export const Complementos: Story = {
         <InputGroupInput defaultValue="ds.servfaz.app/r/button.json" aria-label="Endereço" readOnly />
         <InputGroupAddon align="inline-end">
           <InputGroupButton size="icon-xs" aria-label="Copiar">
-            <CopyIcon />
+            <Copy01Icon />
           </InputGroupButton>
         </InputGroupAddon>
       </InputGroup>
@@ -73,11 +73,11 @@ export const ComTextarea: Story = {
       <InputGroupTextarea placeholder="Pergunte para a Gaia..." aria-label="Mensagem" />
       <InputGroupAddon align="block-end">
         <InputGroupText>
-          <InfoIcon />
+          <InformationCircleIcon />
           Enter envia
         </InputGroupText>
         <InputGroupButton variant="default" size="icon-xs" className="ml-auto rounded-full" aria-label="Enviar">
-          <PaperPlaneRightIcon />
+          <Sent02Icon />
         </InputGroupButton>
       </InputGroupAddon>
     </InputGroup>
