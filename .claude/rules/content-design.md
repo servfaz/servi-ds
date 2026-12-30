@@ -293,6 +293,7 @@ O verbo escolhido aqui é o único usado para aquela ação em todos os produtos
 | Servfaz | ServFaz, SERVFAZ, Serv Faz | |
 | Servi DS | ServiDS, Servi Ds, servi-ds (em texto corrido) | `servi-ds` só como nome do repositório |
 | Gaia | GAIA, gaia | IA dos sistemas |
+| ServAuth | Servauth, SERVAUTH, Serv Auth | Sistema de autenticação da Servfaz |
 
 ### Termos do design system
 

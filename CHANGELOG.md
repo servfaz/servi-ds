@@ -10,6 +10,8 @@ Enquanto um release não é cortado, a coluna Versão leva `Não lançado`, e o 
 
 | Versão | Data | Categoria | Item | Descrição |
 | --- | --- | --- | --- | --- |
+| Não lançado | 30/12/2026 | Adicionado | `Login (exemplo)` | Bloco `login-exemplo` publicado em `registry.json`: página de login dos colaboradores da Servfaz em `/login`, sem cadastro, com painel da marca, e-mail e senha com rótulo visível, mostrar senha, esqueci minha senha, Entrar com ServAuth e links de suporte, privacidade e termos. Depende de `button`, `input` e `link` e entrega o logo em `public/brand/servfaz-logo-branco.svg`. |
+<!-- nivel: MINOR -->
 | Não lançado | 30/12/2026 | Adicionado | `App Header` | O avatar abre o `Profile` em um `Popover`. Props novas: `accountActions` (ações da conta) e, em `user`, `email`, `avatarSrc` e `bannerSrc`. O `App Shell` repassa `accountActions`. Item `app-header` passa a depender de `popover` e `profile`. |
 <!-- nivel: MINOR -->
 | Não lançado | 30/12/2026 | Adicionado | `App Side Panel` | Largura entre 360px (mínimo) e 480px (máximo), expansível arrastando a borda esquerda, pelas setas do teclado ou voltando ao padrão com duplo clique. Prop `resizable` (padrão true). Variáveis novas `--side-panel-min-width` e `--side-panel-max-width` no `AppShell`; `--side-panel-width` passa de 352px para 360px. |

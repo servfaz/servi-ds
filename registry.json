@@ -3511,6 +3511,34 @@
           "type": "registry:page"
         }
       ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "login-exemplo",
+      "type": "registry:block",
+      "title": "Login (exemplo)",
+      "description": "Página de login dos colaboradores da Servfaz em /login, sem cadastro, com painel da marca e formulário de e-mail e senha.",
+      "registryDependencies": [
+        "https://ds.servfaz.app/r/tokens.json",
+        "https://ds.servfaz.app/r/button.json",
+        "https://ds.servfaz.app/r/input.json",
+        "https://ds.servfaz.app/r/link.json"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "files": [
+        {
+          "path": "registry/servfaz/blocks/login/page.tsx",
+          "target": "app/login/page.tsx",
+          "type": "registry:page"
+        },
+        {
+          "path": "public/brand/servfaz-logo-branco.svg",
+          "target": "public/brand/servfaz-logo-branco.svg",
+          "type": "registry:file"
+        }
+      ]
     }
   ]
 }
