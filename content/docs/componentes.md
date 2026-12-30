@@ -283,6 +283,10 @@ description: Todos os componentes do Servi DS, separados por categoria. Abra um 
   title: Activity Feed
   href: /docs/componentes/activity-feed
   description: Lista cronológica de eventos com autor, ação e data.
+- name: profile
+  title: Profile
+  href: /docs/componentes/profile
+  description: Cartão da pessoa logada com banner, avatar, nome, e-mail e ações da conta.
 ```
 
 ## Layout

@@ -7,7 +7,7 @@ const meta = {
   title: "Componentes/Avatar",
   component: Avatar,
   args: { size: "default" },
-  argTypes: { size: { control: "inline-radio", options: ["xs", "sm", "default", "lg"] } },
+  argTypes: { size: { control: "inline-radio", options: ["xs", "sm", "default", "lg", "xl"] } },
 } satisfies Meta<typeof Avatar>
 
 export default meta
@@ -26,7 +26,7 @@ export const Playground: Story = {
 export const Tamanhos: Story = {
   render: () => (
     <div className="flex items-center gap-3">
-      {(["xs", "sm", "default", "lg"] as const).map((size) => (
+      {(["xs", "sm", "default", "lg", "xl"] as const).map((size) => (
         <Avatar key={size} size={size}>
           <AvatarFallback>AR</AvatarFallback>
         </Avatar>

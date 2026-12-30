@@ -12,6 +12,10 @@ Enquanto um release não é cortado, a coluna Versão leva `Não lançado`, e o 
 | --- | --- | --- | --- | --- |
 | Não lançado | 30/12/2026 | Alterado | `Search Bar` | Altura de 32px para 40px, padding de 10px à esquerda e 6px à direita, ícone da lupa de 20px. |
 <!-- nivel: MINOR -->
+| Não lançado | 30/12/2026 | Adicionado | `Profile` | Item `profile` publicado em `registry.json`, com arquivo `registry/servfaz/profile.tsx`. Cartão da pessoa logada com banner, avatar, nome, e-mail e slot de ações, sem borda no grupo de ações. |
+<!-- nivel: MINOR -->
+| Não lançado | 30/12/2026 | Adicionado | `Avatar` | Tamanho `xl` (72px). |
+<!-- nivel: MINOR -->
 | Não lançado | 03/12/2026 | Adicionado | `Button` | Variante `light` (fundo e borda suaves da marca), com hover, pressed, foco e desabilitado. |
 <!-- nivel: MINOR -->
 | Não lançado | 03/12/2026 | Corrigido | `Button` | `buttonVariants` usado fora do `Button` passa pelo `cn` e mantém a borda da variante `outline`. |

@@ -3452,6 +3452,25 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "profile",
+      "type": "registry:ui",
+      "title": "Profile",
+      "description": "Cartão da pessoa logada com banner, avatar, nome, e-mail e slot de ações da conta.",
+      "registryDependencies": [
+        "https://ds.servfaz.app/r/tokens.json",
+        "https://ds.servfaz.app/r/avatar.json"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/servfaz/profile.tsx",
+          "target": "@ui/profile.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "app-shell-exemplo",
       "type": "registry:block",
       "title": "App Shell (exemplo)",

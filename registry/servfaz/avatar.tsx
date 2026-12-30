@@ -11,10 +11,11 @@ import { cn } from "@/lib/utils"
  * Imagem redonda com fallback (iniciais ou ícone Phosphor) no fundo
  * palette/neutral subtle. AvatarGroup empilha avatares com anel no fundo da
  * página e mostra "+N" quando passa de `max`.
+ * Tamanho xl (72px) usado no Profile.
  * Nasceu no código (colunas de pessoas no Data Table); Figma depois.
  */
 
-type AvatarSize = "xs" | "sm" | "default" | "lg"
+type AvatarSize = "xs" | "sm" | "default" | "lg" | "xl"
 
 const avatarVariants = cva(
   "relative flex shrink-0 overflow-hidden rounded-full select-none",
@@ -25,6 +26,7 @@ const avatarVariants = cva(
         sm: "size-8 typo-sans-xs-medium [&_svg]:size-4",
         default: "size-10 typo-sans-sm-medium [&_svg]:size-5",
         lg: "size-12 typo-sans-md-medium [&_svg]:size-6",
+        xl: "size-18 typo-sans-xl-medium [&_svg]:size-8",
       },
     },
     defaultVariants: { size: "default" },

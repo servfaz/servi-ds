@@ -234,6 +234,26 @@ export function ProductThumbnailThumb() {
   )
 }
 
+export function ProfileThumb() {
+  return (
+    <Thumb>
+      <Box x={70} y={12} w={100} h={126} r={8} />
+      <Box x={70.5} y={12.5} w={99} h={34} r={7.5} tone="brand" />
+      <Box x={70.5} y={36} w={99} h={10.5} r={0} tone="brand" />
+      <Dot cx={90} cy={48} r={15} tone="muted" />
+      <Dot cx={90} cy={48} r={11} tone="line" />
+      <Dot cx={100} cy={58} r={3.5} tone="brandSoft" />
+      <Bar x={80} y={74} w={44} h={6} tone="line" />
+      <Bar x={80} y={86} w={62} h={4} tone="soft" />
+      <Box x={80} y={98} w={80} h={30} r={4} />
+      <Dot cx={90} cy={108} r={3} tone="soft" />
+      <Bar x={98} y={106} w={34} h={4} tone="soft" />
+      <Dot cx={90} cy={120} r={3} tone="soft" />
+      <Bar x={98} y={118} w={42} h={4} tone="soft" />
+    </Thumb>
+  )
+}
+
 export function LimitMeterThumb() {
   return (
     <Thumb>
