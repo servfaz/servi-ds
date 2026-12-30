@@ -12,9 +12,9 @@ Servi DS é o design system da Servfaz: componentes React (base shadcn/ui + Radi
 
 ## Estilo: tokens primeiro
 
-As classes Tailwind disponíveis são só as que os componentes já usam (o CSS é compilado, não há gerador em tempo de execução). Uma classe inventada, como `bg-primary` ou `text-2xl`, não existe aqui e falha em silêncio. Para o seu próprio layout:
+As classes Tailwind disponíveis são só as que os componentes já usam (o CSS é compilado, não há gerador em tempo de execução). Uma classe inventada, como `bg-blue-500` ou `text-7xl`, não existe aqui e falha em silêncio. Para o seu próprio layout:
 
-- Estrutura com as utilitárias comuns, que existem: `flex`, `grid`, `grid-cols-3`, `items-center`, `justify-between`, `gap-1` a `gap-8`, `p-4`, `p-6`, `px-4`, `py-2`, `w-full`, `h-full`, `max-w-sm`, `rounded-md`, `rounded-lg`, `text-xs`, `text-sm`, `text-base`, `text-lg`, `font-medium`, `font-semibold`, `font-bold`, `bg-background`, `bg-card`, `text-card-foreground`, `text-muted-foreground`.
+- Estrutura com as utilitárias comuns, que existem: `flex`, `grid`, `grid-cols-3`, `items-center`, `justify-between`, `gap-1` a `gap-6`, `gap-8`, `p-4`, `p-6`, `px-4`, `py-2`, `w-full`, `h-full`, `max-w-sm`, `rounded-md`, `rounded-lg`, `text-xs`, `text-sm`, `text-base`, `text-lg`, `font-medium`, `font-semibold`, `font-bold`, `bg-background`, `bg-card`, `text-card-foreground`, `text-muted-foreground`.
 - Para cor, tipografia e raio, use `style` com `var(--token)`:
   - Fundo: `--color-background-default`, `--color-background-subtle`, `--color-background-muted`
   - Texto: `--color-foreground-default`, `--color-foreground-emphasis`, `--color-foreground-muted`, `--color-foreground-subtle`
