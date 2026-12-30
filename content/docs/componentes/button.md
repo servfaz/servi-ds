@@ -105,7 +105,7 @@ export function Demo() {
 
 ## Com ícone
 
-Ícones do Servi Icons entram como filhos, antes ou depois do texto. O Button aplica o tamanho de ícone de cada tamanho de botão (`size-4` no padrão, `size-3` no `xs`) quando o ícone não define um tamanho próprio, e mantém um espaço fixo entre ícone e texto.
+Ícones do Servi Icons entram como filhos, antes ou depois do texto. O Button aplica o tamanho de ícone de cada tamanho de botão (`size-4` no padrão, `size-3` no `xs`) quando o ícone não define um tamanho próprio, e mantém um espaço fixo entre ícone e texto. O traço dos ícones em stroke fica em 1.75.
 
 ```tsx demo=ComIcone
 import { Add01Icon, ArrowRight02Icon } from "@servi-ds/icons"

@@ -10,6 +10,8 @@ Enquanto um release não é cortado, a coluna Versão leva `Não lançado`, e o 
 
 | Versão | Data | Categoria | Item | Descrição |
 | --- | --- | --- | --- | --- |
+| Não lançado | 30/12/2026 | Alterado | `Button` | O traço dos ícones em stroke passa de 1.5 para 1.75. |
+<!-- nivel: PATCH -->
 | Não lançado | 30/12/2026 | Alterado | `App Sidebar` | Ícones dos módulos (rail e rodapé do celular) e dos itens de navegação passam de `variant="solid"` para `variant="stroke"`, com `strokeWidth` 1.75. |
 <!-- nivel: PATCH -->
 | Não lançado | 30/12/2026 | Alterado | `Ícones` | Todos os itens com ícone trocam `@phosphor-icons/react` por `@servi-ds/icons` (Servi Icons). `weight="fill"` vira `variant="solid"`; os outros pesos viram traço. No `App Sidebar`, `App Panel Layout` e `App Launcher`, a prop `icon` passa a receber ícone do Servi Icons: o sistema precisa trocar os ícones que envia a eles. |

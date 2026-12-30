@@ -45,7 +45,7 @@ const buttonVariantsBase = cva(
     "inline-flex shrink-0 items-center justify-center whitespace-nowrap border border-transparent",
     "transition-[color,background-color,border-color,box-shadow] duration-150 outline-none",
     "disabled:pointer-events-none aria-disabled:pointer-events-none",
-    "[&_svg]:pointer-events-none [&_svg]:shrink-0",
+    "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:[stroke-width:1.75]",
   ],
   {
     variants: {
